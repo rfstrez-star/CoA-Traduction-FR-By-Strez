@@ -1,0 +1,307 @@
+-- Fenetres du jeu. Trois moyens, du plus rapide au plus lent :
+--  1. des que le jeu ecrit un texte (SetText), on le traduit aussitot ;
+--  2. des qu'une fenetre s'ouvre, on la parcourt dans la meme image ;
+--  3. un parcours de fond rattrape le reste, hors combat.
+local _, ns = ...
+
+-- Jamais touche : discussion, portraits, barres d'action, autres addons, textes
+-- deja geres ailleurs, et boutons dont le jeu relit le texte pour agir.
+local EXCLUS = {
+  "^ChatFrame", "^GeneralDock", "^DropDownList", "Tooltip", "^PlayerFrame",
+  "^TargetFrame", "^FocusFrame", "^PartyMember", "^Raid", "^CompactRaid", "^PetFrame",
+  "^Boss%d", "^Arena", "^Buff", "^TemporaryEnchant", "^WatchFrame", "^QuestInfo",
+  "^QuestLogScrollFrame", "^QuestFrame", "^GossipFrame", "^ItemTextFrame", "^NamePlate",
+  "^Minimap", "^ZoneText", "^SubZone", "^UIErrors", "^CastingBar", "ActionButton",
+  "^MultiBar", "^MainMenuBar", "^BonusAction", "^PetAction", "^Shapeshift",
+  "^AuctionFilterButton", "^TicketStatus", "^Details", "^Auctionator", "^Atr_",
+  "^Postal", "^Bagnon", "^DragonUI", "^JetonsBazar", "^AscensionFR", "^CoABuff",
+  "^HealBot", "^_detalhes", "^CoAFR", "^Lib", "^RaidCheck", "^Inventaire",
+}
+-- Traduit mais jamais note : des noms de joueurs peuvent s'y trouver.
+local PRIVES = {
+  "friend", "guild", "mail", "inbox", "tradeframe", "inspect", "auction", "popup",
+  "lfr", "lfg", "lfd", "calendar", "pvp", "battlefield", "worldstate", "who", "channel", "macro",
+  "leaderboard", "ladder", "social", "roster", "invite", "recruit", "party", "chat",
+  "group", "achievement", "armory", "loot",
+}
+local TYPES_EXCLUS = {
+  EditBox = true, ScrollingMessageFrame = true, MessageFrame = true, SimpleHTML = true,
+  GameTooltip = true, WorldFrame = true, Minimap = true,
+}
+local PROFONDEUR, PAR_PASSAGE, PERIODE = 10, 250, 0.05
+
+local faible = { __mode = "k" }
+local sortes = setmetatable({}, faible)   -- cadre -> "exclu", "prive" ou "normal"
+local vus = setmetatable({}, faible)      -- texte -> dernier contenu examine
+
+function ns.SorteDeCadre(cadre)
+  local sorte = sortes[cadre]
+  if sorte then return sorte end
+  sorte = "normal"
+  local nom = cadre:GetName()
+  if TYPES_EXCLUS[cadre:GetObjectType()] then
+    sorte = "exclu"
+  elseif nom then
+    for _, motif in ipairs(EXCLUS) do
+      if nom:find(motif) then sorte = "exclu" end
+    end
+    if sorte == "normal" then
+      local bas = nom:lower()
+      for _, mot in ipairs(PRIVES) do
+        if bas:find(mot, 1, true) then sorte = "prive" end
+      end
+    end
+  end
+  sortes[cadre] = sorte
+  return sorte
+end
+
+local examines = 0
+
+local function textes(...)
+  for i = 1, select("#", ...) do
+    local region = select(i, ...)
+    if region:GetObjectType() == "FontString" and region:IsShown() then
+      examines = examines + 1
+      local t = region:GetText()
+      if t and vus[region] ~= t then
+        ns.Poser(region, "interface")
+        vus[region] = region:GetText()
+      end
+    end
+  end
+end
+
+local visiter
+
+local function enfants(profondeur, prive, ...)
+  for i = 1, select("#", ...) do
+    visiter((select(i, ...)), profondeur, prive)
+  end
+end
+
+function visiter(cadre, profondeur, prive)
+  if not cadre:IsShown() or profondeur > PROFONDEUR then return end
+  local sorte = ns.SorteDeCadre(cadre)
+  if sorte == "exclu" then return end
+  prive = prive or sorte == "prive"
+  ns.muet = prive
+  textes(cadre:GetRegions())
+  enfants(profondeur + 1, prive, cadre:GetChildren())
+end
+
+local racines, position, attente = {}, 1, 0
+
+function ns.RevoirInterface()
+  for k in pairs(vus) do vus[k] = nil end
+  if ns.OublierConnus then ns.OublierConnus() end
+end
+
+-- Un cadre sans nom vient souvent d'un autre addon : on ne note rien dedans.
+ns.PasserInterface = function()
+  if not ns.reglages.actif or InCombatLockdown() then return end
+  if position > #racines then
+    racines, position = { UIParent:GetChildren() }, 1
+  end
+  examines = 0
+  local fin = math.min(position + PAR_PASSAGE - 1, #racines)
+  while position <= fin and examines < 150 do
+    local cadre = racines[position]
+    position = position + 1
+    visiter(cadre, 1, cadre:GetName() == nil)
+  end
+end
+
+local passer = ns.Proteger(ns.PasserInterface)
+
+-- Infobulles des boutons de l'interface (ni objet, ni sort, ni personnage).
+local function infobulle(bulle)
+  if bulle:GetUnit() or bulle:GetItem() or bulle:GetSpell() then return end
+  local proprio = bulle:GetOwner()
+  local muet = true
+  if proprio and proprio ~= UIParent then
+    local sorte = ns.SorteDeCadre(proprio)
+    local nom = proprio:GetName()
+    muet = sorte ~= "normal" or nom == nil
+  end
+  ns.muet = muet
+  ns.LignesInfobulle(bulle, "interface", "interface")
+  ns.muet = false
+end
+
+-- 1. Traduction a l'ecriture ---------------------------------------------------
+
+local sortesTexte = setmetatable({}, faible)
+local connus, nbConnus = {}, 0     -- textes deja vus et sans traduction
+local occupe = false
+
+function ns.OublierConnus()
+  connus, nbConnus = {}, 0
+end
+
+-- Une zone de texte herite du statut des cadres qui la contiennent.
+local function sorteDeTexte(texte)
+  local sorte = sortesTexte[texte]
+  if sorte then return sorte end
+  sorte = "normal"
+  local cadre, racine = texte:GetParent(), nil
+  for _ = 1, 20 do
+    if not cadre or cadre == UIParent then break end
+    local s = ns.SorteDeCadre(cadre)
+    if s == "exclu" then
+      sortesTexte[texte] = "exclu"
+      return "exclu"
+    end
+    if s == "prive" then sorte = "prive" end
+    racine, cadre = cadre, cadre:GetParent()
+  end
+  if cadre ~= UIParent or not racine then return "exclu" end   -- pas encore rattache
+  if racine:GetName() == nil then sorte = "prive" end
+  sortesTexte[texte] = sorte
+  return sorte
+end
+
+local function ecrit(texte)
+  if occupe or not ns.reglages.actif then return end
+  local t = texte:GetText()
+  if not t or connus[t] or ns.poses[t] or not t:find("%a") then return end
+  -- En combat, les comptes a rebours changent sans arret : on les laisse.
+  local combat = InCombatLockdown()
+  if combat and t:find("%d") then return end
+  local sorte = sorteDeTexte(texte)
+  if sorte == "exclu" then return end
+  local muet = sorte == "prive" or combat or not texte:IsVisible()
+  local avant = ns.muet
+  ns.muet, occupe = muet and true or false, true
+  local ok, change = pcall(ns.Poser, texte, "interface")
+  ns.muet, occupe = avant, false
+  if ok and not change and not muet then
+    if nbConnus > 5000 then connus, nbConnus = {}, 0 end
+    connus[t], nbConnus = true, nbConnus + 1
+  end
+end
+
+local ecritTexte = ns.Proteger(ecrit)
+local ecritBouton = ns.Proteger(function(bouton)
+  local texte = bouton:GetFontString()
+  if texte then ecrit(texte) end
+end)
+
+local function surveiller(objet, fn)
+  local methodes = getmetatable(objet).__index
+  for _, nom in ipairs({ "SetText", "SetFormattedText" }) do
+    if type(methodes) == "table" and methodes[nom] then hooksecurefunc(methodes, nom, fn) end
+  end
+end
+
+-- 2. Fenetres qui s'ouvrent ------------------------------------------------------
+
+local ouverts = setmetatable({}, faible)
+
+local ouvrir = ns.Proteger(function(cadre)
+  local avant = ns.muet
+  visiter(cadre, 1, cadre:GetName() == nil)
+  ns.muet = avant
+end)
+
+-- A chaque image : les cadres qui viennent d'apparaitre sont traduits tout de suite.
+ns.GuetterOuvertures = function()
+  if not ns.reglages.actif or InCombatLockdown() then return end
+  for i = 1, #racines do
+    local cadre = racines[i]
+    local visible = cadre:IsShown() and true or false
+    if visible and not ouverts[cadre] then ouvrir(cadre) end
+    ouverts[cadre] = visible
+  end
+end
+
+-- Prepare d'avance les fenetres encore fermees, par petits paquets.
+local file = {}
+
+function ns.Preparer()
+  file = { UIParent:GetChildren() }
+end
+
+ns.PreparerSuite = function()
+  if #file == 0 or InCombatLockdown() or not ns.reglages.actif then return end
+  for _ = 1, 60 do
+    local cadre = table.remove(file)
+    if not cadre then return end
+    if ns.SorteDeCadre(cadre) ~= "exclu" then
+      for _, region in ipairs({ cadre:GetRegions() }) do
+        if region:GetObjectType() == "FontString" then
+          ns.muet = true
+          ns.Poser(region, "interface")
+        end
+      end
+      ns.muet = false
+      for _, enfant in ipairs({ cadre:GetChildren() }) do file[#file + 1] = enfant end
+    end
+  end
+end
+
+local guetter, preparer = ns.Proteger(ns.GuetterOuvertures), ns.Proteger(ns.PreparerSuite)
+
+-- Le jeu complete souvent une infobulle apres l'avoir remplie.
+local dansBulle = false
+local revoirBulle = ns.Proteger(function(bulle)
+  if dansBulle or not ns.reglages.actif then return end
+  dansBulle = true
+  local ok, err = pcall(function()
+    local avant = ns.muet
+    if bulle:GetUnit() then
+      ns.muet = true
+      ns.BulleUnite(bulle)
+    elseif bulle:GetItem() then
+      ns.LignesInfobulle(bulle, "objet")
+    elseif bulle:GetSpell() then
+      ns.LignesInfobulle(bulle, "sort")
+    else
+      infobulle(bulle)
+    end
+    ns.muet = avant
+  end)
+  dansBulle = false
+  if not ok then ns.muet = false; error(err) end
+end)
+
+ns.AuDemarrage(function()
+  ns.AuScript("GameTooltip", "OnShow", revoirBulle)
+  hooksecurefunc(GameTooltip, "Show", revoirBulle)
+  -- Filet de securite : une infobulle recrite sans prevenir (icones des portraits…).
+  local dernier
+  ns.AuScript("GameTooltip", "OnUpdate", function(bulle)
+    local titre, suite = GameTooltipTextLeft1, GameTooltipTextLeft2
+    local t = titre and titre:GetText() or ""
+    local s = bulle:NumLines() > 1 and suite and suite:GetText() or ""
+    if t == "" or t .. s == dernier then return end
+    revoirBulle(bulle)
+    dernier = (titre:GetText() or "") .. (s ~= "" and suite:GetText() or "")
+  end)
+  ns.Apres("ShowUIPanel", function(cadre)
+    if cadre and cadre.GetRegions then ouvrir(cadre) end
+  end)
+
+  local modele = CreateFrame("Frame")
+  surveiller(modele:CreateFontString(), ecritTexte)
+  surveiller(CreateFrame("Button"), ecritBouton)
+  surveiller(CreateFrame("CheckButton"), ecritBouton)
+
+  ns.Preparer()
+  local cadre = CreateFrame("Frame")
+  cadre:RegisterEvent("ADDON_LOADED")   -- fenetres que le jeu charge a la demande
+  cadre:SetScript("OnEvent", function()
+    ns.Preparer()
+    racines, position = { UIParent:GetChildren() }, 1
+  end)
+  cadre:SetScript("OnUpdate", function(_, ecoule)
+    guetter()
+    preparer()
+    attente = attente + ecoule
+    if attente >= PERIODE then
+      attente = 0
+      passer()
+    end
+    ns.muet = false
+  end)
+end)

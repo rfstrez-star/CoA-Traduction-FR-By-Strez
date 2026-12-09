@@ -1,0 +1,41 @@
+## Interface: 30300
+## Title: CoA_FR by |cff35d0a5Strez|r
+## Author: Strez
+## Notes: Conquest of Azeroth en français. Commande : /coafr
+## Version: 1.0.0
+## SavedVariables: CoAFR_Reglages, CoAFR_Releve
+
+Strez.lua
+Noyau.lua
+Donnees\O_desc1.lua
+Donnees\O_dialogue1.lua
+Donnees\O_dialogue2.lua
+Donnees\O_dialogue3.lua
+Donnees\O_dialogue4.lua
+Donnees\O_ensemble1.lua
+Donnees\O_faction1.lua
+Donnees\O_hautfait1.lua
+Donnees\O_infobulle1.lua
+Donnees\O_interface1.lua
+Donnees\O_monde1.lua
+Donnees\O_objet1.lua
+Donnees\O_objet2.lua
+Donnees\O_page1.lua
+Donnees\O_pnj1.lua
+Donnees\O_pnj2.lua
+Donnees\O_quete1.lua
+Donnees\O_quete2.lua
+Donnees\O_sort1.lua
+Donnees\O_sort2.lua
+Donnees\O_zone1.lua
+Donnees\Textes.lua
+Donnees\Auto.lua
+Quetes.lua
+Dialogues.lua
+Discussion.lua
+Infobulles.lua
+Interface.lua
+Monde.lua
+HautsFaits.lua
+Commandes.lua
+Config.lua

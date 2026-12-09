@@ -1,0 +1,373 @@
+-- CoA_FR : coeur de l'addon.
+-- Regle de base : un texte reconnu en entier s'affiche en francais ; sinon
+-- l'anglais reste intact et il est note dans le releve.
+local _, ns = ...
+CoAFR = ns
+
+ns.VERSION = "1.0.0"
+ns.MAX_RELEVE = 20000
+ns.textes = {}     -- [categorie][cle anglaise] = francais
+ns.regles = {}     -- [categorie] = liste de phrases composees
+-- Categories essayees ensuite quand la premiere ne connait pas le texte.
+ns.repli = { infobulle = { "quete", "objet", "sort", "interface", "pnj", "ensemble", "faction", "hautfait" },
+  objet = { "infobulle", "interface", "monde" }, sort = { "infobulle", "interface" },
+  quete = { "zone", "dialogue", "hautfait" }, dialogue = { "quete" }, replique = { "dialogue" }, objectif = { "quete", "hautfait" },
+  hautfait = { "interface", "quete", "pnj", "zone", "objet", "monde", "sort", "faction", "classe", "infobulle" },
+  interface = { "objet", "sort", "infobulle", "quete", "classe", "pnj", "zone", "monde",
+    "ensemble", "faction", "hautfait" } }
+-- Categories ou le jeu glisse la classe du personnage dans les phrases.
+ns.avecClasse = { quete = true, dialogue = true, replique = true, page = true }
+ns.poses = {}      -- textes francais deja affiches (a ne pas retraiter)
+ns.erreurs = {}
+ns.absents = {}    -- fenetres du jeu introuvables sur ce client
+ns.demarrages = {}
+
+-- Execution protegee --------------------------------------------------------
+
+function ns.Proteger(fn)
+  return function(...)
+    local ok, err = pcall(fn, ...)
+    if not ok and #ns.erreurs < 20 then
+      ns.erreurs[#ns.erreurs + 1] = tostring(err)
+    end
+  end
+end
+
+-- S'execute apres une fonction du jeu, sans la remplacer.
+function ns.Apres(nom, fn)
+  if type(_G[nom]) == "function" then
+    hooksecurefunc(nom, ns.Proteger(fn))
+  else
+    ns.absents[#ns.absents + 1] = nom
+  end
+end
+
+function ns.AuScript(nom, script, fn)
+  local cadre = _G[nom]
+  if cadre and cadre.HookScript then
+    cadre:HookScript(script, ns.Proteger(fn))
+  else
+    ns.absents[#ns.absents + 1] = nom
+  end
+end
+
+function ns.AuDemarrage(fn)
+  ns.demarrages[#ns.demarrages + 1] = fn
+end
+
+-- Cles ----------------------------------------------------------------------
+
+local function estLettre(c)
+  return c ~= "" and (c:find("%w") ~= nil or c:byte() >= 128)
+end
+
+-- Remplace un nom en mot entier (les lettres accentuees comptent).
+function ns.RemplacerNom(texte, nom, jeton)
+  if not nom or nom == "" then return texte end
+  local sortie, depuis = {}, 1
+  while true do
+    local a, b = texte:find(nom, depuis, true)
+    if not a then break end
+    local avant = a > 1 and texte:sub(a - 1, a - 1) or ""
+    local apres = texte:sub(b + 1, b + 1)
+    sortie[#sortie + 1] = texte:sub(depuis, a - 1)
+    if estLettre(avant) or estLettre(apres) then
+      sortie[#sortie + 1] = nom
+    else
+      sortie[#sortie + 1] = jeton
+    end
+    depuis = b + 1
+  end
+  sortie[#sortie + 1] = texte:sub(depuis)
+  return table.concat(sortie)
+end
+
+-- Nombres -> {1}, {2}... sauf dans les codes du jeu (couleurs, liens, icones).
+local CODES = { "^|c%x%x%x%x%x%x%x%x", "^|H.-|h", "^|T.-|t" }
+
+function ns.Gabarit(texte)
+  local sortie, nombres, i, n = {}, {}, 1, #texte
+  while i <= n do
+    local j = texte:find("[|%d]", i)
+    if not j then
+      sortie[#sortie + 1] = texte:sub(i)
+      break
+    end
+    sortie[#sortie + 1] = texte:sub(i, j - 1)
+    if texte:sub(j, j) == "|" then
+      local code
+      for k = 1, #CODES do
+        code = texte:sub(j):match(CODES[k])
+        if code then break end
+      end
+      code = code or texte:sub(j, j + 1)
+      sortie[#sortie + 1] = code
+      i = j + #code
+    else
+      local nombre = texte:match("^%d[%d%.,]*", j):gsub("[%.,]+$", "")
+      nombres[#nombres + 1] = nombre
+      sortie[#sortie + 1] = "{" .. #nombres .. "}"
+      i = j + #nombre
+    end
+  end
+  return table.concat(sortie), nombres
+end
+
+-- Descriptions de sorts : « 12 to 18 » ou « 8 sec » ne comptent que pour une valeur.
+local UNITES = { sec = "s", secs = "s", second = "s", seconds = "s", min = "min", mins = "min",
+  minute = "min", minutes = "min", hour = "h", hours = "h", hr = "h", hrs = "h",
+  day = "jour(s)", days = "jour(s)" }
+
+local function condenser(cle, nombres)
+  local sortie, valeurs, depuis = {}, {}, 1
+  while true do
+    local a, b, i = cle:find("{(%d+)}", depuis)
+    if not a then break end
+    sortie[#sortie + 1] = cle:sub(depuis, a - 1)
+    local valeur, fin = nombres[tonumber(i)], b
+    local _, b2, j = cle:find("^ to {(%d+)}", fin + 1)
+    if b2 then valeur, fin = valeur .. " à " .. nombres[tonumber(j)], b2 end
+    local _, b3, u = cle:find("^ (%a+)", fin + 1)
+    if b3 and UNITES[u] then valeur, fin = valeur .. " " .. UNITES[u], b3 end
+    valeurs[#valeurs + 1] = valeur
+    sortie[#sortie + 1] = "{" .. #valeurs .. "}"
+    depuis = fin + 1
+  end
+  sortie[#sortie + 1] = cle:sub(depuis)
+  return table.concat(sortie), valeurs
+end
+
+local DEBUTS = {
+  { "^Use: ", "Utiliser : " }, { "^Equip: ", "Équipé : " },
+  { "^Chance on hit: ", "Chances quand vous touchez : " },
+}
+local RECHARGES = { Sec = "s", Min = "min", Hr = "h", Hour = "h", Hrs = "h", Hours = "h", Day = "j", Days = "j" }
+
+-- cle : texte anglais deja passe par Gabarit. Renvoie la phrase francaise complete.
+function ns.Description(cle, nombres)
+  local liste = ns.textes.desc
+  if not liste then return end
+  local debut, fin = "", ""
+  for _, d in ipairs(DEBUTS) do
+    local reste, n = cle:gsub(d[1], "")
+    if n > 0 then cle, debut = reste, d[2] end
+  end
+  local corps, n, u = cle:match("^(.-) ?%({(%d+)} (%a+) Cooldown%)$")
+  if corps and RECHARGES[u] then
+    cle, fin = corps, " (" .. nombres[tonumber(n)] .. " " .. RECHARGES[u] .. " de recharge)"
+  end
+  local k, valeurs = condenser(cle, nombres)
+  local fr = liste[k]
+  if not fr and k:sub(-1) == "." then fr = liste[k:sub(1, -2)] end
+  if type(fr) ~= "string" then return end
+  return debut .. fr:gsub("{(%d+)}", function(i) return valeurs[tonumber(i)] end) .. fin
+end
+
+ns.avecDescription = { infobulle = true, interface = true, sort = true }
+
+-- Releve --------------------------------------------------------------------
+
+local function tropPersonnel(cle, cat)
+  return cle:find("^<Made by") or cle:find("^<Gift from") or cle:find("^<.+ by ")
+    or cat == "infobulle" and cle:find("^|c%x%x%x%x%x%x%x%x[^|{]+$")   -- nom d'un joueur a la couleur de sa classe
+    or cle:find("^Targeting:") or cle:find("^segment #")
+end
+
+local function sansCodes(cle)
+  return (cle:gsub("|T.-|t", ""):gsub("|c%x%x%x%x%x%x%x%x", ""))
+end
+
+function ns.Noter(cat, cle)
+  if not ns.reglages or not ns.reglages.releve or ns.conflit or ns.muet or tropPersonnel(cle, cat)
+    or cle == "$N" or not sansCodes(cle):find("[A-Za-z][A-Za-z]") then return end
+  local releve = CoAFR_Releve
+  if releve.total >= ns.MAX_RELEVE then return end
+  local liste = releve.textes[cat]
+  if not liste then
+    liste = {}
+    releve.textes[cat] = liste
+  end
+  if not liste[cle] then
+    liste[cle] = true
+    releve.total = releve.total + 1
+  end
+end
+
+-- Traduction ----------------------------------------------------------------
+
+local function chercher(cat, cle)
+  local liste = ns.textes[cat]
+  local fr = liste and liste[cle]
+  if fr then return fr end
+  for _, autre in ipairs(ns.repli[cat] or {}) do
+    fr = ns.textes[autre] and ns.textes[autre][cle]
+    if fr then return fr end
+  end
+end
+
+-- Phrases composees, par exemple « Use: ... » ou « Wolf slain: 3/10 ».
+-- Renvoie le francais, ou bien la categorie et le morceau qui manque.
+local parRegle
+function parRegle(cat, cle)
+  for _, regle in ipairs(ns.regles[cat] or {}) do
+    local dedans, suite = cle:match(regle.motif)
+    if dedans and not (dedans:find("{", 1, true) and not regle.nombres) then
+      -- suite : categorie du second morceau ; « ? » devant = facultatif.
+      local catSuite = regle.suite or "?zone"
+      local trouve = suite and chercher(catSuite:gsub("^%?", ""), suite)
+      if suite and not trouve and catSuite:sub(1, 1) ~= "?" then
+        suite = nil
+      else
+        if type(trouve) == "string" then suite = trouve end
+        suite = suite or ""
+      end
+      local manqueCat, manque
+      for _, c in ipairs(regle.dans) do
+        local fr = chercher(c, dedans)
+        if not fr and regle.nombres then fr, manqueCat, manque = parRegle(c, dedans) end
+        if fr == true then fr = dedans end
+        if fr and suite then
+          return (regle.fr:gsub("@(2?)", function(n)
+            return n == "2" and suite or fr
+          end))
+        end
+      end
+      if suite and regle.partiel then
+        ns.Noter(manqueCat or regle.dans[1], manque or dedans)
+        return (regle.fr:gsub("@(2?)", function(n)
+          return n == "2" and suite or dedans
+        end))
+      end
+      if suite then return nil, manqueCat or regle.dans[1], manque or dedans end
+    end
+  end
+end
+
+-- Case de la fenetre de reglages dont depend chaque categorie.
+ns.groupes = { quete = "quetes", objectif = "quetes", dialogue = "dialogues",
+  replique = "repliques", objet = "objets", sort = "sorts", pnj = "pnj",
+  infobulle = "infobulles", interface = "interface", hautfait = "interface", zone = "zones", page = "livres" }
+
+function ns.Traduire(texte, cat, cible)
+  if not ns.reglages or not ns.reglages.actif then return end
+  local groupe = ns.groupes[cat]
+  if groupe and ns.reglages.groupes[groupe] == false then return end
+  if type(texte) ~= "string" or not texte:find("%a") or ns.poses[texte] then return end
+
+  -- On met de cote les espaces et une couleur qui entoure tout le texte.
+  local avant, coeur, apres = texte:match("^(%s*)(.-)(%s*)$")
+  local couleur, dedans = coeur:match("^(|c%x%x%x%x%x%x%x%x)(.*)|r$")
+  if couleur and not dedans:find("|", 1, true) then
+    avant, coeur, apres = avant .. couleur, dedans, "|r" .. apres
+  end
+  if not coeur:find("%a") then return end
+  coeur = coeur:gsub("\r", ""):gsub("\194\160", " "):gsub(" +", " "):gsub(" ?\n ?", "\n")
+
+  local nom = ns.nomJoueur
+  local cle = ns.RemplacerNom(coeur, nom, "$N")
+  if cible and cible ~= nom then cle = ns.RemplacerNom(cle, cible, "$T") end
+  local nombres
+  cle, nombres = ns.Gabarit(cle)
+
+  local fr = chercher(cat, cle)
+  if not fr and ns.avecClasse[cat] and ns.classe then
+    local function race(t)
+      if not ns.race then return t end
+      t = ns.RemplacerNom(t, ns.race, "$R")
+      return ns.RemplacerNom(t, ns.race:lower(), "$r")
+    end
+    fr = chercher(cat, race(cle))
+    cle = ns.RemplacerNom(cle, ns.classe, "$C")
+    cle = ns.RemplacerNom(cle, ns.classe:lower(), "$c")
+    fr = fr or chercher(cat, cle) or chercher(cat, race(cle))
+  end
+  if fr == true then return end   -- identique dans les deux langues
+  if not fr and ns.avecDescription[cat] then
+    fr = ns.Description(cle, nombres)
+    if fr then nombres = {} end
+  end
+  if not fr then
+    local catManque, manque
+    fr, catManque, manque = parRegle(cat, cle)
+    if not fr then
+      ns.Noter(catManque or cat, manque or cle)
+      return
+    end
+  end
+
+  fr = fr:gsub("{(%d+)}", function(i) return nombres[tonumber(i)] end)
+  fr = fr:gsub("%$[gG]%s*([^:;]*):([^:;]*)[^;]*;", ns.femme and "%2" or "%1")
+  fr = fr:gsub("%$([NTCcRr])", function(j)
+    if j == "N" then return nom end
+    if j == "T" then return cible end
+    if j == "R" or j == "r" then
+      local r = ns.race and (chercher("race", ns.race) or ns.race)
+      return r and j == "r" and r:lower() or r
+    end
+    local classe = ns.classe and (chercher("classe", ns.classe) or ns.classe)
+    if j == "C" or not classe then return classe end
+    return classe:lower()
+  end)
+  local resultat = avant .. fr .. apres
+  ns.poses[resultat] = true
+  return resultat
+end
+
+-- Note un texte s'il manque au dictionnaire, sans rien afficher.
+function ns.Examiner(texte, cat)
+  if type(texte) ~= "string" or not texte:find("%a") then return end
+  texte = texte:match("^%s*(.-)%s*$"):gsub("\r", ""):gsub("\194\160", " "):gsub(" +", " "):gsub(" ?\n ?", "\n")
+  local cle, nombres = ns.Gabarit(ns.RemplacerNom(texte, ns.nomJoueur, "$N"))
+  if chercher(cat, cle) or ns.Description(cle, nombres) or parRegle(cat, cle) then return true end
+  ns.Noter(cat, cle)
+end
+
+-- Traduit un texte affiche a l'ecran. Renvoie true s'il a change.
+function ns.Poser(objet, cat, cible)
+  if type(objet) == "string" then objet = _G[objet] end
+  if not objet or not objet.GetText then return end
+  local fr = ns.Traduire(objet:GetText(), cat, cible)
+  if fr then
+    objet:SetText(fr)
+    return true
+  end
+end
+
+-- Demarrage -----------------------------------------------------------------
+
+function ns.Demarrer()
+  CoAFR_Reglages = CoAFR_Reglages or {}
+  ns.reglages = CoAFR_Reglages
+  if ns.reglages.actif == nil then ns.reglages.actif = true end
+  if ns.reglages.releve == nil then ns.reglages.releve = true end
+  ns.reglages.groupes = ns.reglages.groupes or {}
+  if ns.reglages.minicarte == nil then ns.reglages.minicarte = true end
+  if ns.reglages.anglaisAlt == nil then ns.reglages.anglaisAlt = true end
+  ns.reglages.angle = ns.reglages.angle or 200
+  CoAFR_Releve = CoAFR_Releve or {}
+  CoAFR_Releve.textes = CoAFR_Releve.textes or {}
+  ns.nomJoueur = UnitName("player")
+  ns.classe = UnitClass("player")
+  ns.race = UnitRace("player")
+  ns.femme = UnitSex("player") == 3
+  -- Un autre addon de traduction fausserait le releve : on le suspend.
+  for _, nom in ipairs({ "AscensionFR", "Azeroth_FR" }) do
+    if IsAddOnLoaded(nom) then ns.conflit = nom end
+  end
+
+  -- Ce qui a ete traduit depuis la derniere fois sort du releve.
+  local total = 0
+  for cat, liste in pairs(CoAFR_Releve.textes) do
+    for cle in pairs(liste) do
+      if chercher(cat, cle) or cat == "infobulle" and tropPersonnel(cle, cat) then liste[cle] = nil else total = total + 1 end
+    end
+  end
+  CoAFR_Releve.total = total
+  CoAFR_Releve.version = ns.VERSION
+
+  for _, fn in ipairs(ns.demarrages) do ns.Proteger(fn)() end
+end
+
+local cadre = CreateFrame("Frame")
+cadre:RegisterEvent("PLAYER_LOGIN")
+cadre:SetScript("OnEvent", ns.Demarrer)

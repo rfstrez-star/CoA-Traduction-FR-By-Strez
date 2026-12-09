@@ -1,0 +1,161 @@
+-- Tchat : noms dans les liens (objets, sorts, quetes...) et messages du jeu.
+-- Seul l'affichage change. Un lien francais recopie dans la zone de saisie
+-- redevient anglais avant l'envoi, car le serveur verifie le nom des liens.
+local _, ns = ...
+
+local GENRES = { item = "objet", spell = "sort", enchant = "sort", talent = "sort", glyph = "sort",
+  quest = "quete", achievement = "hautfait", trade = "infobulle" }
+
+local MAX = 2000
+local origine, nbOrigine = {}, 0     -- lien affiche en francais -> lien d'origine
+
+local function lien(debut, genre, reste, nom)
+  local cat = GENRES[genre]
+  local fr = cat and ns.Traduire(nom, cat)
+  if not fr then return end
+  local tete = "|H" .. genre .. reste .. "|h["
+  local affiche = tete .. fr .. "]|h"
+  if not origine[affiche] then
+    if nbOrigine >= MAX then origine, nbOrigine = {}, 0 end
+    origine[affiche], nbOrigine = tete .. nom .. "]|h", nbOrigine + 1
+  end
+  return affiche
+end
+
+function ns.TraduireLiens(message)
+  if not message:find("|H", 1, true) then return message end
+  return (message:gsub("(|H)(%a+)(:[^|]*)|h%[([^%]|]*)%]|h", lien))
+end
+
+function ns.LiensOrigine(texte)
+  return (texte:gsub("|H[^|]*|h%[[^%]|]*%]|h", origine))
+end
+
+-- Messages du jeu --------------------------------------------------------------
+-- ns.messages[nom] : phrase francaise d'un message que le client connait sous le
+-- meme nom, en anglais, dans ses propres textes (« You receive loot: %s. »).
+
+local FORMAT = "%%(%d?)%$?[%+%-]?[%d%.]*([sdiuf])"
+local modeles
+
+local function modele(anglais, francais)
+  if anglais:find("|4", 1, true) then return end
+  local ordre, motif, depuis, lettres = {}, {}, 1, 0
+  while true do
+    local a, b, place, genre = anglais:find(FORMAT, depuis)
+    local brut = anglais:sub(depuis, (a or 0) - 1)
+    lettres = lettres + #brut:gsub("[^%a]", "")
+    motif[#motif + 1] = (brut:gsub("%%%%", "%%"):gsub("[%^%$%(%)%%%.%[%]%*%+%-%?]", "%%%0"))
+    if not a then break end
+    ordre[#ordre + 1] = tonumber(place) or (#ordre + 1)
+    motif[#motif + 1] = genre == "s" and "(.-)" or "([%+%-]?[%d%.,]+)"
+    depuis = b + 1
+  end
+  if lettres < 8 then return end     -- trop vague pour etre sur
+  return { motif = "^" .. table.concat(motif) .. "$", ordre = ordre, fr = francais, lettres = lettres }
+end
+
+local function preparer()
+  modeles = {}
+  for nom, fr in pairs(ns.messages or {}) do
+    local en = _G[nom]
+    if type(en) == "string" then
+      local m = modele(en, fr)
+      if m then
+        -- Ces messages citent une quete, une creature, un metier... jamais un joueur.
+        for _, d in ipairs({ "ERR_QUEST", "COMBATLOG_XPGAIN", "FACTION_STANDING", "ERR_SKILL",
+            "ERR_LEARN", "ERR_SPELL", "ERR_ZONE" }) do
+          if nom:sub(1, #d) == d then m.traduire = true end
+        end
+        modeles[#modeles + 1] = m
+      end
+    end
+  end
+  table.sort(modeles, function(a, b) return a.lettres > b.lettres end)
+end
+
+local function remplir(m, ...)
+  local valeurs = {}
+  for i = 1, select("#", ...) do
+    local v = (select(i, ...))
+    if m.traduire and not v:find("|", 1, true) then
+      local avant = ns.muet
+      ns.muet = true
+      v = ns.Traduire(v, "interface") or v
+      ns.muet = avant
+    end
+    valeurs[m.ordre[i] or i] = v
+  end
+  local rang, complet = 0, true
+  local sortie = m.fr:gsub("%%%%", "\1"):gsub(FORMAT, function(place)
+    rang = rang + 1
+    local v = valeurs[tonumber(place) or rang]
+    if not v then complet = false end
+    return v
+  end):gsub("\1", "%%")
+  return complet and sortie or nil
+end
+
+function ns.TraduireMessage(message)
+  if not modeles then preparer() end
+  for _, m in ipairs(modeles) do
+    if #m.ordre == 0 then
+      if message:find(m.motif) then return m.fr end
+    elseif message:find(m.motif) then
+      local fr = remplir(m, message:match(m.motif))
+      if fr then return fr end
+    end
+  end
+end
+
+-- Branchement ------------------------------------------------------------------
+
+local function actif()
+  return ns.reglages.actif and ns.reglages.groupes.discussion ~= false
+end
+
+local function filtre(systeme)
+  return function(_, _, message, ...)
+    if not actif() or type(message) ~= "string" then return false end
+    local ok, fr = pcall(function()
+      local m = systeme and ns.TraduireMessage(message) or message
+      return ns.TraduireLiens(m)
+    end)
+    if ok and fr ~= message then return false, fr, ... end
+    return false
+  end
+end
+
+local JOUEURS = { "SAY", "YELL", "GUILD", "OFFICER", "PARTY", "PARTY_LEADER", "RAID", "RAID_LEADER",
+  "RAID_WARNING", "BATTLEGROUND", "BATTLEGROUND_LEADER", "WHISPER", "WHISPER_INFORM", "CHANNEL",
+  "EMOTE", "AFK", "DND", "BN_WHISPER", "BN_WHISPER_INFORM" }
+local JEU = { "SYSTEM", "LOOT", "MONEY", "CURRENCY", "SKILL", "TRADESKILLS", "OPENING", "COMBAT_XP_GAIN",
+  "COMBAT_HONOR_GAIN", "COMBAT_FACTION_CHANGE", "ACHIEVEMENT", "GUILD_ACHIEVEMENT" }
+
+ns.AuDemarrage(function()
+  local joueurs, jeu = filtre(false), filtre(true)
+  for _, e in ipairs(JOUEURS) do ChatFrame_AddMessageEventFilter("CHAT_MSG_" .. e, joueurs) end
+  for _, e in ipairs(JEU) do ChatFrame_AddMessageEventFilter("CHAT_MSG_" .. e, jeu) end
+
+  local function saisie(zone)
+    local t = zone:GetText()
+    if not t or not t:find("|H", 1, true) then return end
+    local propre = ns.LiensOrigine(t)
+    if propre ~= t then zone:SetText(propre) end
+  end
+  local vues = {}
+  for _, nom in ipairs({ "ChatFrameEditBox", "ChatFrame1EditBox", "ChatFrame2EditBox", "ChatFrame3EditBox",
+      "ChatFrame4EditBox", "ChatFrame5EditBox", "ChatFrame6EditBox", "ChatFrame7EditBox",
+      "ChatFrame8EditBox", "ChatFrame9EditBox", "ChatFrame10EditBox", "SendMailBodyEditBox" }) do
+    local zone = _G[nom]
+    if zone and not vues[zone] then
+      vues[zone] = true
+      zone:HookScript("OnTextChanged", ns.Proteger(saisie))
+    end
+  end
+  -- Si aucune zone de saisie n'est surveillee, on ne prend pas le risque.
+  if not next(vues) then
+    ns.absents[#ns.absents + 1] = "zone de saisie du tchat"
+    ns.reglages.groupes.discussion = false
+  end
+end)
