@@ -1,4 +1,5 @@
 *.zip
+!Telechargement/CoA_FR.zip
 WTF/
 SavedVariables/
 .DS_Store

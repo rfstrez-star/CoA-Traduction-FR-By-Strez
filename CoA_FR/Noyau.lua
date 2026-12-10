@@ -212,7 +212,7 @@ end
 
 function ns.Noter(cat, cle)
   if not ns.reglages or not ns.reglages.releve or ns.conflit or ns.muet or tropPersonnel(cle, cat)
-    or cle == "$N" or not sansCodes(cle):find("[A-Za-z][A-Za-z]") then return end
+    or cle == "$N" or cat == "objectif" and cle:find("|n", 1, true) or not sansCodes(cle):find("[A-Za-z][A-Za-z]") then return end
   local releve = CoAFR_Releve
   if releve.total >= ns.MAX_RELEVE then return end
   local liste = releve.textes[cat]
@@ -397,7 +397,7 @@ function ns.Demarrer()
   end
   CoAFR_Releve.total = total
   CoAFR_Releve.version = ns.VERSION
-  CoAFR_Releve.diag = nil   -- reste d'un ancien diagnostic
+  CoAFR_Releve.diag, CoAFR_Releve.carte, CoAFR_Releve.carte2 = nil, nil, nil   -- restes d'anciens diagnostics
 
   for _, fn in ipairs(ns.demarrages) do ns.Proteger(fn)() end
 end

@@ -6,7 +6,7 @@
 local _, ns = ...
 
 local PREFIXE = "CoAFR"
-ns.PAGE = "github.com/rfstrez-star/CoA-Traduction-FR-By-Strez/releases"
+ns.PAGE = "github.com/rfstrez-star/CoA-Traduction-FR-By-Strez"
 ns.MAIL = "addons.coa.strez@gmail.com"
 local TAILLE_PARTIE = 20000      -- caracteres par partie du releve
 

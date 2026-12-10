@@ -7,6 +7,7 @@
 - Nouveau bouton **Envoyer mon relevé** (`/coafr envoyer`) : copiez le relevé des textes non traduits et envoyez-le par mail à addons.coa.strez@gmail.com.
 - Date de la mise à jour affichée dans le titre de l'addon, visible dans la liste des AddOns.
 - Traduction des objets du décor survolés (arbres, filons, plantes, coffres) et de leur métier requis (« Requiert Bûcheronnage »…). Ceux qui manquent sont notés dans le relevé.
+- Objectifs des quêtes traduits sur la carte du monde (liste de droite et infobulles des numéros).
 - Plus de 180 nouvelles traductions : quêtes de Scadeald et de l'arène des gladiateurs, dialogues de la marche de l'Ouest et de Sombre-Comté, sorts, objets, infobulles.
 
 ## 1.0.0 — première version publique

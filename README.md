@@ -10,19 +10,19 @@ Il affiche le jeu en français : quêtes, dialogues, infobulles, sorts, objets, 
 
 ## Installation
 
-1. Téléchargez le fichier `CoA_FR-x.y.z.zip` de la dernière version, dans la page **[Releases](../../releases)** à droite.
+1. Téléchargez la dernière version : **[⬇ CoA_FR.zip](https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez/raw/main/Telechargement/CoA_FR.zip)**. Ce lien donne toujours la version la plus récente.
 2. Décompressez-le dans le dossier des addons du jeu, par exemple :
    `D:\ascension\CoA\CoA2\Interface\AddOns\`
    Vous devez obtenir `Interface\AddOns\CoA_FR\CoA_FR.toc` (pas de dossier en double comme `CoA_FR\CoA_FR\`).
 3. Lancez le jeu et vérifiez que **CoA_FR by Strez** est coché dans la liste des addons de l'écran de sélection des personnages.
 
-> N'utilisez pas le bouton vert « Code → Download ZIP » : il contient tout le dépôt. Prenez le zip de la page Releases.
+> N'utilisez pas le bouton vert « Code → Download ZIP » : il contient tout le dépôt. Prenez le lien ci-dessus.
 
 ### Mise à jour
 
 La version et la date de la dernière mise à jour sont affichées dans la fenêtre des réglages (`/coafr config`) et dans l'infobulle du bouton de la minicarte.
 
-Le bouton **Vérifier les mises à jour** indique si une version plus récente existe. Le jeu n'a pas accès à internet : l'addon compare sa version avec celle des joueurs de votre guilde et de votre groupe qui utilisent aussi CoA_FR, et vous prévient dans la discussion dès qu'il en croise une plus récente. Pour être sûr, consultez la page **[Releases](../../releases)**.
+Le bouton **Vérifier les mises à jour** indique si une version plus récente existe. Le jeu n'a pas accès à internet : l'addon compare sa version avec celle des joueurs de votre guilde et de votre groupe qui utilisent aussi CoA_FR, et vous prévient dans la discussion dès qu'il en croise une plus récente. Pour être sûr, comparez avec la version indiquée dans le **[CHANGELOG](CHANGELOG.md)**.
 
 Pour mettre à jour, supprimez l'ancien dossier `CoA_FR`, puis décompressez la nouvelle version au même endroit. Vos réglages sont conservés.
 

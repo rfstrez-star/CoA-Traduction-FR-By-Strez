@@ -61,7 +61,98 @@ local function suivi()
   end
 end
 
+-- Plusieurs objectifs dans un seul texte, une ligne chacun, souvent precedes
+-- d'un tiret (« - 5/8 Goretusk Liver »).
+local function objectifs(texte)
+  if type(texte) ~= "string" or ns.poses[texte] then return end
+  local lignes, change = {}, false
+  -- La carte separe les lignes par « |n » plutot que par un vrai retour.
+  local sep = texte:find("|n", 1, true) and "|n" or "\n"
+  for ligne in (texte .. sep):gmatch("(.-)" .. sep) do
+    -- Couleur eventuelle, puis tiret, puis l'objectif.
+    local debut, reste = ligne:match("^(%s*|c%x%x%x%x%x%x%x%x%s*[%-•]?%s*)(.*)$")
+    if not debut then debut, reste = ligne:match("^(%s*[%-•]%s*)(.*)$") end
+    reste = reste or ligne
+    local fin = ""
+    if reste:sub(-2) == "|r" then reste, fin = reste:sub(1, -3), "|r" end
+    local fr = ns.Traduire(reste, "objectif")
+    if fr then change = true end
+    lignes[#lignes + 1] = fr and ((debut or "") .. fr .. fin) or ligne
+  end
+  if change then
+    local resultat = table.concat(lignes, sep)
+    ns.poses[resultat] = true
+    return resultat
+  end
+end
+
+-- Liste des quetes a droite de la carte du monde. Les noms des cadres varient
+-- selon le client : on parcourt donc la carte a la recherche des lignes
+-- d'objectifs (« - 3/10 … »).
+local function poserObjectifs(texte)
+  local fr = objectifs(texte:GetText())
+  if not fr then return end
+  local avant = texte:GetHeight()
+  texte:SetText(fr)
+  -- Le francais est souvent plus long : on agrandit le cadre d'autant.
+  local ecart = texte:GetHeight() - avant
+  local parent = texte:GetParent()
+  if ecart > 0 and parent and parent ~= WorldMapFrame and parent.SetHeight then
+    parent:SetHeight(parent:GetHeight() + ecart)
+  end
+end
+
+local function parcourir(cadre, profondeur)
+  if profondeur > 8 or not cadre:IsShown() then return end
+  for _, region in ipairs({ cadre:GetRegions() }) do
+    if region:GetObjectType() == "FontString" and region:IsShown() then
+      local t = region:GetText()
+      if t and t:find("%d+/%d+") and not ns.poses[t] then
+        poserObjectifs(region)
+      end
+    end
+  end
+  for _, enfant in ipairs({ cadre:GetChildren() }) do parcourir(enfant, profondeur + 1) end
+end
+
+local function carte()
+  if WorldMapFrame and WorldMapFrame:IsShown() and ns.reglages.actif then parcourir(WorldMapFrame, 0) end
+end
+
+-- Infobulle d'un numero de quete sur la carte : titre puis objectifs.
+local function bulleCarte(bulle)
+  if not ns.reglages.actif then return end
+  local nom = bulle:GetName()
+  local change = false
+  for i = 1, bulle:NumLines() do
+    local ligne = _G[nom .. "TextLeft" .. i]
+    if ligne then
+      if i == 1 then
+        if ns.Poser(ligne, "quete") then change = true end
+      else
+        local fr = objectifs(ligne:GetText())
+        if fr then ligne:SetText(fr); change = true end
+      end
+    end
+  end
+  if change then bulle:Show() end
+end
+
 ns.AuDemarrage(function()
+  if WorldMapFrame_UpdateQuests then hooksecurefunc("WorldMapFrame_UpdateQuests", ns.Proteger(carte)) end
+  ns.AuScript("WorldMapFrame", "OnShow", carte)
+  -- La liste change quand on choisit une quete ou une zone : on repasse
+  -- regulierement tant que la carte est ouverte.
+  local attente = 0
+  ns.AuScript("WorldMapFrame", "OnUpdate", function(_, ecoule)
+    attente = attente + (ecoule or 0)
+    if attente < 0.25 then return end
+    attente = 0
+    carte()
+  end)
+  ns.AuScript("WorldMapTooltip", "OnShow", bulleCarte)
+  -- Le jeu ajoute les objectifs puis rappelle Show alors que l'infobulle est deja visible.
+  if WorldMapTooltip then hooksecurefunc(WorldMapTooltip, "Show", ns.Proteger(bulleCarte)) end
   ns.Apres("QuestInfo_Display", detail)
   ns.AuScript("QuestFrameProgressPanel", "OnShow", progression)
   ns.AuScript("QuestFrameGreetingPanel", "OnShow", accueil)
@@ -71,3 +162,4 @@ ns.AuDemarrage(function()
   end
   ns.Apres("WatchFrame_Update", suivi)
 end)
+
