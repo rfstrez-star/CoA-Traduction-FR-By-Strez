@@ -27,12 +27,14 @@ actions.off = function()
 end
 actions["releve on"] = function() ns.reglages.releve = true; dire("relevé activé.") end
 actions["releve off"] = function() ns.reglages.releve = false; dire("relevé coupé.") end
+actions.maj = function() ns.Appeler("OuvrirMiseAJour") end
+actions.envoyer = function() ns.Appeler("OuvrirEnvoi") end
 actions.vider = function()
   CoAFR_Releve.textes, CoAFR_Releve.total = {}, 0
   dire("relevé vidé.")
 end
 actions.stats = function()
-  dire("version " .. ns.VERSION .. ", " .. compter() .. " textes français, "
+  dire("version " .. ns.VERSION .. " du " .. ns.DateFr(ns.DATE) .. ", " .. compter() .. " textes français, "
     .. CoAFR_Releve.total .. " textes anglais relevés.")
   if #ns.absents > 0 then
     dire("fenêtres introuvables : " .. table.concat(ns.absents, ", "))
@@ -58,6 +60,6 @@ SlashCmdList["COAFR"] = function(msg)
     action()
     ns.ReglagesModifies()
   else
-    dire("/coafr config, minimap, on, off, stats, erreurs, releve on, releve off, vider")
+    dire("/coafr config, maj, envoyer, minimap, on, off, stats, erreurs, releve on, releve off, vider")
   end
 end

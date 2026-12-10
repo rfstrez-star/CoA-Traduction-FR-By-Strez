@@ -118,6 +118,12 @@ local passer = ns.Proteger(ns.PasserInterface)
 local function infobulle(bulle)
   if bulle:GetUnit() or bulle:GetItem() or bulle:GetSpell() then return end
   local proprio = bulle:GetOwner()
+  -- Objet du monde survole (arbre, filon, coffre…) : la souris est sur le decor.
+  if (not proprio or proprio == UIParent) and GetMouseFocus and GetMouseFocus() == WorldFrame then
+    ns.muet = false
+    ns.LignesInfobulle(bulle, "monde", "monde")
+    return
+  end
   local muet = true
   if proprio and proprio ~= UIParent then
     local sorte = ns.SorteDeCadre(proprio)

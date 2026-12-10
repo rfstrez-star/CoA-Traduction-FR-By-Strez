@@ -4,14 +4,16 @@
 local _, ns = ...
 CoAFR = ns
 
-ns.VERSION = "1.0.0"
+ns.VERSION = "1.1.0"
+ns.DATE = "2026-12-10"     -- date de la derniere mise a jour (AAAA-MM-JJ)
 ns.MAX_RELEVE = 20000
 ns.textes = {}     -- [categorie][cle anglaise] = francais
 ns.regles = {}     -- [categorie] = liste de phrases composees
 -- Categories essayees ensuite quand la premiere ne connait pas le texte.
 ns.repli = { infobulle = { "quete", "objet", "sort", "interface", "pnj", "ensemble", "faction", "hautfait" },
   objet = { "infobulle", "interface", "monde" }, sort = { "infobulle", "interface" },
-  quete = { "zone", "dialogue", "hautfait" }, dialogue = { "quete" }, replique = { "dialogue" }, objectif = { "quete", "hautfait" },
+  quete = { "zone", "dialogue", "hautfait" },
+  monde = { "objet", "interface", "zone", "pnj", "infobulle" }, dialogue = { "quete" }, replique = { "dialogue" }, objectif = { "quete", "hautfait" },
   hautfait = { "interface", "quete", "pnj", "zone", "objet", "monde", "sort", "faction", "classe", "infobulle" },
   interface = { "objet", "sort", "infobulle", "quete", "classe", "pnj", "zone", "monde",
     "ensemble", "faction", "hautfait" } }
@@ -21,6 +23,30 @@ ns.poses = {}      -- textes francais deja affiches (a ne pas retraiter)
 ns.erreurs = {}
 ns.absents = {}    -- fenetres du jeu introuvables sur ce client
 ns.demarrages = {}
+
+-- Versions ------------------------------------------------------------------
+
+-- "1.2.3" -> 10203, pour comparer facilement.
+local function rang(v)
+  local a, b, c = tostring(v or ""):match("^(%d+)%.(%d+)%.?(%d*)$")
+  if not a then return 0 end
+  return tonumber(a) * 10000 + tonumber(b) * 100 + (tonumber(c) or 0)
+end
+ns.RangVersion = rang
+
+-- "2026-12-10" -> "10/12/2026"
+local function dateFr(d)
+  local a, m, j = tostring(d or ""):match("^(%d+)-(%d+)-(%d+)$")
+  if not a then return d or "?" end
+  return j .. "/" .. m .. "/" .. a
+end
+ns.DateFr = dateFr
+
+-- Plus recente version vue chez un autre joueur, ou nil.
+function ns.NouvelleVersion()
+  local n = ns.reglages and ns.reglages.nouvelle
+  if n and rang(n.version) > rang(ns.VERSION) then return n end
+end
 
 -- Execution protegee --------------------------------------------------------
 
@@ -49,6 +75,13 @@ function ns.AuScript(nom, script, fn)
   else
     ns.absents[#ns.absents + 1] = nom
   end
+end
+
+-- Fonction d'un autre fichier de l'addon. Un fichier ajoute par une mise a
+-- jour n'est charge qu'au lancement du jeu, pas par /reload.
+function ns.Appeler(nom)
+  if ns[nom] then return ns[nom]() end
+  DEFAULT_CHAT_FRAME:AddMessage("|cff66aaffCoA_FR|r : |cffff6060fermez complètement le jeu et relancez-le|r pour terminer la mise à jour de l'addon (/reload ne suffit pas).")
 end
 
 function ns.AuDemarrage(fn)
@@ -364,6 +397,7 @@ function ns.Demarrer()
   end
   CoAFR_Releve.total = total
   CoAFR_Releve.version = ns.VERSION
+  CoAFR_Releve.diag = nil   -- reste d'un ancien diagnostic
 
   for _, fn in ipairs(ns.demarrages) do ns.Proteger(fn)() end
 end
@@ -371,3 +405,4 @@ end
 local cadre = CreateFrame("Frame")
 cadre:RegisterEvent("PLAYER_LOGIN")
 cadre:SetScript("OnEvent", ns.Demarrer)
+

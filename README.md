@@ -20,7 +20,11 @@ Il affiche le jeu en français : quêtes, dialogues, infobulles, sorts, objets, 
 
 ### Mise à jour
 
-Supprimez l'ancien dossier `CoA_FR`, puis décompressez la nouvelle version au même endroit. Vos réglages sont conservés.
+La version et la date de la dernière mise à jour sont affichées dans la fenêtre des réglages (`/coafr config`) et dans l'infobulle du bouton de la minicarte.
+
+Le bouton **Vérifier les mises à jour** indique si une version plus récente existe. Le jeu n'a pas accès à internet : l'addon compare sa version avec celle des joueurs de votre guilde et de votre groupe qui utilisent aussi CoA_FR, et vous prévient dans la discussion dès qu'il en croise une plus récente. Pour être sûr, consultez la page **[Releases](../../releases)**.
+
+Pour mettre à jour, supprimez l'ancien dossier `CoA_FR`, puis décompressez la nouvelle version au même endroit. Vos réglages sont conservés.
 
 ## Commandes en jeu
 
@@ -30,19 +34,27 @@ Supprimez l'ancien dossier `CoA_FR`, puis décompressez la nouvelle version au m
 | `/coafr config` | Ouvre la fenêtre des réglages |
 | `/coafr on` / `/coafr off` | Active ou coupe la traduction |
 | `/coafr minimap` | Affiche ou masque le bouton de la minicarte |
+| `/coafr maj` | Fenêtre des mises à jour |
+| `/coafr envoyer` | Fenêtre pour envoyer votre relevé par mail |
 | `/coafr stats` | Version, nombre de textes traduits et textes relevés |
 | `/coafr releve on` / `off` | Active ou coupe le relevé des textes manquants |
 | `/coafr vider` | Vide le relevé |
 
 ## Aider à compléter la traduction
 
-Quand l'addon rencontre un texte qu'il ne sait pas encore traduire, il le laisse en anglais et le note dans un **relevé**. Ce relevé est enregistré quand vous quittez le jeu, dans :
+Quand l'addon rencontre un texte qu'il ne sait pas encore traduire, il le laisse en anglais et le note dans un **relevé**. Envoyez-le pour qu'il soit traduit dans la version suivante :
+
+1. En jeu, ouvrez les réglages (`/coafr config`) et cliquez sur **Envoyer mon relevé** (ou tapez `/coafr envoyer`).
+2. Cliquez dans le grand cadre, puis faites **Ctrl+A** et **Ctrl+C**.
+3. Écrivez un mail à **addons.coa.strez@gmail.com**, objet « Relevé CoA_FR », et collez avec **Ctrl+V**. Si le relevé est long, il est coupé en plusieurs parties : envoyez-les toutes.
+
+Vous pouvez aussi joindre directement au mail le fichier du relevé :
 
 ```
-Interface\..\WTF\Account\<VOTRE_COMPTE>\SavedVariables\CoA_FR.lua
+WTF\Account\<VOTRE_COMPTE>\SavedVariables\CoA_FR.lua
 ```
 
-Pour aider, envoyez ce fichier `CoA_FR.lua` à Strez : sur Discord, ou en ouvrant un ticket dans l'onglet **[Issues](../../issues)** avec le fichier joint. Les textes seront traduits dans la version suivante. Le fichier ne contient que des textes du jeu : ni mot de passe, ni information de compte.
+Le relevé ne contient que des textes du jeu : ni mot de passe, ni information de compte, ni nom de personnage.
 
 Vous avez vu une traduction fausse ou bizarre ? Ouvrez un ticket dans **Issues** avec une capture d'écran ou le texte exact.
 
@@ -55,6 +67,10 @@ Vous avez vu une traduction fausse ou bizarre ? Ouvrez un ticket dans **Issues**
 **Le launcher signale des fichiers « set aside ».** CoA_FR doit se trouver uniquement dans `Interface\AddOns\CoA_FR`. Ne copiez aucun fichier ailleurs dans le dossier du jeu.
 
 **J'ai un autre addon de traduction.** Désactivez-le : deux traductions en même temps se gênent. CoA_FR vous prévient s'il en détecte un.
+
+## Contact
+
+Une question, un problème, une idée ? Écrivez à **addons.coa.strez@gmail.com**, ou ouvrez un ticket dans l'onglet **[Issues](../../issues)**.
 
 ## Crédits
 

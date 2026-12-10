@@ -1,5 +1,14 @@
 # Historique des versions
 
+## 1.1.0 — 10/12/2026
+
+- Date de la dernière mise à jour affichée dans les réglages, l'infobulle de la minicarte et `/coafr stats`.
+- Nouveau bouton **Vérifier les mises à jour** (`/coafr maj`) : l'addon compare sa version avec les joueurs de votre guilde et de votre groupe, et vous prévient quand une version plus récente existe.
+- Nouveau bouton **Envoyer mon relevé** (`/coafr envoyer`) : copiez le relevé des textes non traduits et envoyez-le par mail à addons.coa.strez@gmail.com.
+- Date de la mise à jour affichée dans le titre de l'addon, visible dans la liste des AddOns.
+- Traduction des objets du décor survolés (arbres, filons, plantes, coffres) et de leur métier requis (« Requiert Bûcheronnage »…). Ceux qui manquent sont notés dans le relevé.
+- Plus de 180 nouvelles traductions : quêtes de Scadeald et de l'arène des gladiateurs, dialogues de la marche de l'Ouest et de Sombre-Comté, sorts, objets, infobulles.
+
 ## 1.0.0 — première version publique
 
 - Traduction des quêtes, dialogues, infobulles, sorts, objets, ensembles, factions, zones, hauts faits et interface.

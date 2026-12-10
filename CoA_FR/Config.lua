@@ -72,6 +72,9 @@ end
 local function bulleBouton(self)
   GameTooltip:SetOwner(self, "ANCHOR_LEFT")
   GameTooltip:AddDoubleLine(NOM, ns.VERSION, 1, 1, 1, 0.5, 0.5, 0.5)
+  GameTooltip:AddLine("Mise à jour du " .. ns.DateFr(ns.DATE), 0.7, 0.7, 0.7)
+  local n = ns.NouvelleVersion()
+  if n then GameTooltip:AddLine("Nouvelle version " .. n.version .. " disponible !", 1, 0.82, 0) end
   GameTooltip:AddLine(ns.reglages.actif and "Traduction activée" or "Traduction coupée", 1, 1, 1)
   GameTooltip:AddLine("Clic gauche : réglages", 0.7, 0.7, 0.7)
   GameTooltip:AddLine("Clic droit : activer ou couper", 0.7, 0.7, 0.7)
@@ -170,12 +173,12 @@ local function case(def, groupe, x, y)
   cases[#cases + 1] = { bouton = c, cle = def[1], groupe = groupe }
 end
 
-local function poussoir(nom, texte, largeur, x, action)
+local function poussoir(nom, texte, largeur, x, action, y)
   local b = CreateFrame("Button", "CoAFR_" .. nom, fenetre, "UIPanelButtonTemplate")
   StrezStyle.Bouton(b)
   b:SetWidth(largeur)
   b:SetHeight(22)
-  b:SetPoint("BOTTOMLEFT", x, 20)
+  b:SetPoint("BOTTOMLEFT", x, y or 20)
   b:SetText(texte)
   b:SetScript("OnClick", ns.Proteger(action))
 end
@@ -192,7 +195,7 @@ local function creerFenetre()
   local f = CreateFrame("Frame", "CoAFR_Reglages_Fenetre", UIParent)
   fenetre = f
   f:SetWidth(420)
-  f:SetHeight(492)
+  f:SetHeight(524)
   f:SetPoint("CENTER")
   f:SetFrameStrata("DIALOG")
   StrezStyle.Fond(f)
@@ -212,7 +215,7 @@ local function creerFenetre()
   local entete = f:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
   entete:SetPoint("TOPLEFT", 44, -10)
   entete:SetTextColor(1, 1, 1)
-  entete:SetText(NOM)
+  entete:SetText(NOM .. " |cffa0a0a0— MAJ du " .. ns.DateFr(ns.DATE) .. "|r")
 
   case({ "actif", "Activer la traduction", "Coupe ou remet toute la traduction." }, false, 24, -44)
 
@@ -233,6 +236,8 @@ local function creerFenetre()
   f.infos:SetWidth(368)
   f.infos:SetJustifyH("LEFT")
 
+  poussoir("MiseAJour", "Vérifier les mises à jour", 190, 24, function() ns.Appeler("OuvrirMiseAJour") end, 50)
+  poussoir("Envoyer", "Envoyer mon relevé", 182, 218, function() ns.Appeler("OuvrirEnvoi") end, 50)
   poussoir("Recharger", "Recharger l'interface", 160, 24, function() ReloadUI() end)
   poussoir("Vider", "Vider le relevé", 120, 190, function() StaticPopup_Show("COAFR_VIDER") end)
   poussoir("Fermer", "Fermer", 80, 316, function() f:Hide() end)
@@ -245,8 +250,12 @@ local function creerFenetre()
         if ns.reglages.actif then c.bouton:Enable() else c.bouton:Disable() end
       end
     end
-    local t = "Version " .. ns.VERSION .. ", " .. total .. " textes français.\n"
+    local t = "Version " .. ns.VERSION .. " du " .. ns.DateFr(ns.DATE) .. ", " .. total .. " textes français.\n"
       .. CoAFR_Releve.total .. " textes anglais relevés, " .. #ns.erreurs .. " erreur(s)."
+    local n = ns.NouvelleVersion()
+    if n then
+      t = t .. "\n|cffffd200Nouvelle version " .. n.version .. " disponible : cliquez sur « Vérifier les mises à jour ».|r"
+    end
     if ns.conflit then
       t = t .. "\n|cffff6060" .. ns.conflit .. " est aussi activé : décochez-le dans les AddOns.|r"
     end
