@@ -244,6 +244,8 @@ local parRegle
 function parRegle(cat, cle)
   for _, regle in ipairs(ns.regles[cat] or {}) do
     local dedans, suite = cle:match(regle.motif)
+    -- « inverse » : le morceau a traduire est la seconde capture.
+    if regle.inverse then dedans, suite = suite, dedans end
     if dedans and not (dedans:find("{", 1, true) and not regle.nombres) then
       -- suite : categorie du second morceau ; « ? » devant = facultatif.
       local catSuite = regle.suite or "?zone"

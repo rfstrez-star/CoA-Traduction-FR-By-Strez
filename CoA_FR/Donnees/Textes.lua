@@ -16696,6 +16696,7 @@ t["Witherbark Village"]="Village fanécorce"
 t["the Warrior's Terrace"]="Terrasse des Guerriers"
 t["the Wetlands"]="Les Paluns"
 ns.regles["infobulle"] = {
+  { motif = "^Transmogrified to: (|T[^|]-|t |c%x%x%x%x%x%x%x%x)(.-)|r$", fr = "Transmogrifié en : @2@|r", dans = { "objet" }, nombres = false, partiel = true, suite = "?icone", inverse = true },
   { motif = "^Returns you to (.+) in (.+)%.\n\n|cFF66CCFFOnly usable by Alliance Characters%.|r$", fr = "Vous ramène à : @ (@2).\n\n|cFF66CCFFRéservé aux personnages de l'Alliance.|r", dans = { "zone" }, nombres = false, partiel = false, suite = nil },
   { motif = "^Returns you to (.+) in ([^\n]+)%.$", fr = "Vous ramène à : @ (@2).", dans = { "zone" }, nombres = false, partiel = false, suite = nil },
   { motif = "^Use this whistle to tame a (.+)%.$", fr = "Utilisez ce sifflet pour apprivoiser : @.", dans = { "pnj" }, nombres = false, partiel = false, suite = nil },
