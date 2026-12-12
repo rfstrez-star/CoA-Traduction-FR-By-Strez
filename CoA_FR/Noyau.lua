@@ -4,8 +4,8 @@
 local _, ns = ...
 CoAFR = ns
 
-ns.VERSION = "1.1.0"
-ns.DATE = "2026-12-10"     -- date de la derniere mise a jour (AAAA-MM-JJ)
+ns.VERSION = "1.2.0"
+ns.DATE = "2026-12-12"     -- date de la derniere mise a jour (AAAA-MM-JJ)
 ns.MAX_RELEVE = 20000
 ns.textes = {}     -- [categorie][cle anglaise] = francais
 ns.regles = {}     -- [categorie] = liste de phrases composees
@@ -13,7 +13,8 @@ ns.regles = {}     -- [categorie] = liste de phrases composees
 ns.repli = { infobulle = { "quete", "objet", "sort", "interface", "pnj", "ensemble", "faction", "hautfait" },
   objet = { "infobulle", "interface", "monde" }, sort = { "infobulle", "interface" },
   quete = { "zone", "dialogue", "hautfait" },
-  monde = { "objet", "interface", "zone", "pnj", "infobulle" }, dialogue = { "quete" }, replique = { "dialogue" }, objectif = { "quete", "hautfait" },
+  monde = { "objet", "interface", "zone", "pnj", "infobulle" },
+  courrier = { "quete", "dialogue", "interface", "objet" }, dialogue = { "quete" }, replique = { "dialogue" }, objectif = { "quete", "hautfait" },
   hautfait = { "interface", "quete", "pnj", "zone", "objet", "monde", "sort", "faction", "classe", "infobulle" },
   interface = { "objet", "sort", "infobulle", "quete", "classe", "pnj", "zone", "monde",
     "ensemble", "faction", "hautfait" } }
@@ -281,7 +282,7 @@ end
 -- Case de la fenetre de reglages dont depend chaque categorie.
 ns.groupes = { quete = "quetes", objectif = "quetes", dialogue = "dialogues",
   replique = "repliques", objet = "objets", sort = "sorts", pnj = "pnj",
-  infobulle = "infobulles", interface = "interface", hautfait = "interface", zone = "zones", page = "livres" }
+  infobulle = "infobulles", interface = "interface", courrier = "dialogues", hautfait = "interface", zone = "zones", page = "livres" }
 
 function ns.Traduire(texte, cat, cible)
   if not ns.reglages or not ns.reglages.actif then return end

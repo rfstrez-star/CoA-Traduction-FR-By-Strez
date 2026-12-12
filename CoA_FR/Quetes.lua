@@ -89,17 +89,29 @@ end
 -- Liste des quetes a droite de la carte du monde. Les noms des cadres varient
 -- selon le client : on parcourt donc la carte a la recherche des lignes
 -- d'objectifs (« - 3/10 … »).
-local function poserObjectifs(texte)
-  local fr = objectifs(texte:GetText())
-  if not fr then return end
-  local avant = texte:GetHeight()
-  texte:SetText(fr)
-  -- Le francais est souvent plus long : on agrandit le cadre d'autant.
-  local ecart = texte:GetHeight() - avant
-  local parent = texte:GetParent()
-  if ecart > 0 and parent and parent ~= WorldMapFrame and parent.SetHeight then
-    parent:SetHeight(parent:GetHeight() + ecart)
+local lignesCarte = {}
+
+-- Le francais est souvent plus long (titre ou objectif sur deux lignes) :
+-- on agrandit chaque quete de la liste jusqu'au bas de son dernier texte.
+local function ajusterLigne(ligne)
+  if not (ligne.GetTop and ligne.GetBottom and ligne.GetRegions) then return end
+  local haut, basCadre = ligne:GetTop(), ligne:GetBottom()
+  if not (haut and basCadre) then return end
+  local bas = basCadre
+  for _, r in ipairs({ ligne:GetRegions() }) do
+    if r:GetObjectType() == "FontString" and r:IsShown() and (r:GetText() or "") ~= "" then
+      local b = r:GetBottom()
+      if b and b < bas then bas = b end
+    end
   end
+  if bas < basCadre - 0.5 then ligne:SetHeight(ligne:GetHeight() + (basCadre - bas) + 2) end
+end
+
+local function poserObjectifs(texte)
+  local parent = texte:GetParent()
+  if parent and parent ~= WorldMapFrame and parent.SetHeight then lignesCarte[parent] = true end
+  local fr = objectifs(texte:GetText())
+  if fr then texte:SetText(fr) end
 end
 
 local function parcourir(cadre, profondeur)
@@ -116,7 +128,12 @@ local function parcourir(cadre, profondeur)
 end
 
 local function carte()
-  if WorldMapFrame and WorldMapFrame:IsShown() and ns.reglages.actif then parcourir(WorldMapFrame, 0) end
+  if WorldMapFrame and WorldMapFrame:IsShown() and ns.reglages.actif then
+    parcourir(WorldMapFrame, 0)
+    for ligne in pairs(lignesCarte) do
+      if ligne:IsShown() then ajusterLigne(ligne) end
+    end
+  end
 end
 
 -- Infobulle d'un numero de quete sur la carte : titre puis objectifs.

@@ -109,3 +109,17 @@ ns.AuDemarrage(function()
   end
   ns.AuScript("GameTooltip", "OnTooltipSetUnit", unite)
 end)
+
+-- « Sell Price: » devant le prix de vente des objets (cadre d'argent ajoute a
+-- l'infobulle par le jeu).
+local function prixInfobulle(bulle)
+  if not ns.reglages.actif or not bulle or not bulle.GetName then return end
+  local nom = bulle:GetName()
+  for i = 1, bulle.numMoneyFrames or 0 do
+    ns.Poser(nom .. "MoneyFrame" .. i .. "PrefixText", "interface")
+  end
+end
+
+ns.AuDemarrage(function()
+  if SetTooltipMoney then hooksecurefunc("SetTooltipMoney", ns.Proteger(prixInfobulle)) end
+end)

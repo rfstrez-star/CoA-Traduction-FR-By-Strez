@@ -16800,6 +16800,8 @@ ns.regles["infobulle"] = {
   { motif = "^(.+) %({1}/{2}%)$", fr = "@ ({1}/{2})", dans = { "infobulle" }, nombres = false, partiel = false, suite = nil },
 }
 ns.regles["interface"] = {
+  { motif = "^(.+) Begins$", fr = "Début : @", dans = { "interface", "faction", "quete", "hautfait", "zone" }, nombres = false, partiel = false, suite = nil },
+  { motif = "^(.+) Ends$", fr = "Fin : @", dans = { "interface", "faction", "quete", "hautfait", "zone" }, nombres = false, partiel = false, suite = nil },
   { motif = "^%[Beastmaster's Whistle: (.+)%]$", fr = "[Sifflet du maître des bêtes : @]", dans = { "pnj" }, nombres = false, partiel = true, suite = nil },
   { motif = "^Beastmaster's Whistle: (.+)$", fr = "Sifflet du maître des bêtes : @", dans = { "pnj" }, nombres = false, partiel = true, suite = nil },
   { motif = "^Making Ends Meat: (.+)$", fr = "Joindre les deux bouts : @", dans = { "objet" }, nombres = false, partiel = false, suite = nil },
@@ -16954,6 +16956,7 @@ ns.regles["interface"] = {
   { motif = "^Level {1} (Witch Hunter)$", fr = "@ de niveau {1}", dans = { "classe" }, nombres = false, partiel = false, suite = nil },
 }
 ns.regles["objectif"] = {
+  { motif = "^Destination: (.+)$", fr = "Destination : @", dans = { "zone", "monde" }, nombres = false, partiel = false, suite = nil },
   { motif = "^(.+) slain: {1}/{2} %(Complete%)$", fr = "@ tué(s) : {1}/{2} (Terminé)", dans = { "pnj" }, nombres = false, partiel = false, suite = nil },
   { motif = "^(.+): {1}/{2} %(Complete%)$", fr = "@ : {1}/{2} (Terminé)", dans = { "objet", "pnj" }, nombres = false, partiel = false, suite = nil },
   { motif = "^(.+) %(Complete%)$", fr = "@ (Terminé)", dans = { "quete" }, nombres = false, partiel = false, suite = nil },
@@ -17021,6 +17024,7 @@ ns.regles["objet"] = {
   { motif = "^Scroll of Retreat: (.+)$", fr = "Parchemin de retraite : @", dans = { "zone" }, nombres = false, partiel = false, suite = nil },
 }
 ns.regles["quete"] = {
+  { motif = "^Stone of Retreat: (.+)$", fr = "Pierre de retraite : @", dans = { "zone", "monde", "quete" }, nombres = false, partiel = false, suite = nil },
   { motif = "^Making Ends Meat: (.+)$", fr = "Joindre les deux bouts : @", dans = { "objet" }, nombres = false, partiel = false, suite = nil },
   { motif = "^Short on Supplies: (.+)$", fr = "À court de provisions : @", dans = { "objet" }, nombres = false, partiel = false, suite = nil },
   { motif = "^Wrapping Things Up: (.+)$", fr = "Tout emballer : @", dans = { "objet" }, nombres = false, partiel = false, suite = nil },

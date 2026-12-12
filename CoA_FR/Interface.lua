@@ -311,3 +311,33 @@ ns.AuDemarrage(function()
     ns.muet = false
   end)
 end)
+
+-- Noms des cadres d'unite (cible, focalisation, cible de la cible…).
+-- Les joueurs gardent leur nom ; les familiers et invocations sont traduits
+-- sans etre notes (leur nom peut etre choisi par le joueur).
+local function nomUnite(cadre)
+  local unite = cadre and cadre.unit
+  local nom = cadre and cadre.name
+  if not (unite and nom and nom.GetText and ns.reglages.actif) or not UnitExists(unite) or UnitIsPlayer(unite) then return end
+  local avant = ns.muet
+  ns.muet = UnitPlayerControlled(unite) and true or false
+  ns.Poser(nom, "pnj")
+  ns.muet = avant
+end
+ns.NomUnite = nomUnite
+
+ns.AuDemarrage(function()
+  if UnitFrame_Update then hooksecurefunc("UnitFrame_Update", ns.Proteger(nomUnite)) end
+  -- Le nom est aussi rafraichi seul quand il change.
+  local cadres = { "TargetFrame", "FocusFrame", "TargetFrameToT", "FocusFrameToT", "PetFrame" }
+  local e = CreateFrame("Frame")
+  e:RegisterEvent("PLAYER_TARGET_CHANGED")
+  e:RegisterEvent("PLAYER_FOCUS_CHANGED")
+  e:RegisterEvent("UNIT_NAME_UPDATE")
+  e:SetScript("OnEvent", ns.Proteger(function()
+    for _, n in ipairs(cadres) do
+      local c = _G[n]
+      if c and c:IsShown() then nomUnite(c) end
+    end
+  end))
+end)

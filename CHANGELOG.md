@@ -1,5 +1,17 @@
 # Historique des versions
 
+## 1.2.0 — 12/12/2026
+
+- Noms des monstres et PNJ traduits dans le cadre de la cible, de la focalisation et de la cible de la cible (les joueurs gardent leur nom).
+- Noms au-dessus des personnages (barres de vie) traduits.
+- Courrier envoyé par le jeu traduit (objet, expéditeur, texte). Les lettres des joueurs ne sont jamais notées dans le relevé.
+- Calendrier : noms des fêtes et événements, « Début : » et « Fin : ».
+- « Prix de vente : » dans les infobulles des objets.
+- Nom du lieu traduit aussi quand un autre addon remplace le cadre de la minicarte.
+- Carte du monde : les quêtes de la liste ne se chevauchent plus quand le titre français passe sur deux lignes.
+- Règles automatiques pour « Pierre de retraite : », « Destination : » et « Transmogrifié en : ».
+- Plus de 500 nouvelles traductions : Maison des nobles et Scadeald, bois de la Pénombre, Chevalier de Xoroth, Cultiste et vallée des Épreuves, options d'interface de Descension, casques et capuches.
+
 ## 1.1.0 — 10/12/2026
 
 - Date de la dernière mise à jour affichée dans les réglages, l'infobulle de la minicarte et `/coafr stats`.
