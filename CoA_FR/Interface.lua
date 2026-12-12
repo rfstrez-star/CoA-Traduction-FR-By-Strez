@@ -20,7 +20,7 @@ local EXCLUS = {
 -- Traduit mais jamais note : des noms de joueurs peuvent s'y trouver.
 local PRIVES = {
   "friend", "guild", "mail", "inbox", "tradeframe", "inspect", "auction", "popup",
-  "lfr", "lfg", "lfd", "calendar", "pvp", "battlefield", "worldstate", "who", "channel", "macro",
+  "lfrparent", "lfrqueue", "lfrbrowse", "lfg", "lfd", "calendar", "pvp", "battlefield", "worldstate", "who", "channel", "macro",
   "leaderboard", "ladder", "social", "roster", "invite", "recruit", "party", "chat",
   "group", "achievement", "armory", "loot",
 }
@@ -28,7 +28,7 @@ local TYPES_EXCLUS = {
   EditBox = true, ScrollingMessageFrame = true, MessageFrame = true, SimpleHTML = true,
   GameTooltip = true, WorldFrame = true, Minimap = true,
 }
-local PROFONDEUR, PAR_PASSAGE, PERIODE = 10, 250, 0.05
+local PROFONDEUR, PAR_PASSAGE, PERIODE = 16, 250, 0.05
 
 local faible = { __mode = "k" }
 local sortes = setmetatable({}, faible)   -- cadre -> "exclu", "prive" ou "normal"
@@ -80,8 +80,69 @@ local function enfants(profondeur, prive, ...)
   end
 end
 
+-- Textes HTML (guides de Descension…) : on traduit chaque morceau de texte
+-- entre les balises, a chaque fois que le jeu les ecrit.
+local htmlBranches = setmetatable({}, faible)
+
+local function traduireHTML(html)
+  if type(html) ~= "string" or ns.poses[html] then return end
+  -- Texte simple, sans balises.
+  if not html:find("<", 1, true) then
+    local fr = ns.Traduire(html, "interface")
+    if fr and fr ~= html then ns.poses[fr] = true; return fr end
+    return
+  end
+  local change = false
+  local fr = html:gsub(">([^<]+)<", function(t)
+    if not t:find("%a") then return end
+    local x = ns.Traduire(t, "interface")
+    if x and x ~= t then change = true; return ">" .. x .. "<" end
+  end)
+  if change then
+    ns.poses[fr] = true
+    return fr
+  end
+end
+ns.TraduireHTML = traduireHTML
+
+local occupeHTML = false
+local function poserHTML(self, html)
+  if occupeHTML or not (ns.reglages and ns.reglages.actif) then return end
+  local parent = self:GetParent()
+  local avant = ns.muet
+  ns.muet = not (self:GetName() and parent and ns.SorteDeCadre(parent) == "normal")
+  local fr = traduireHTML(html)
+  ns.muet = avant
+  if fr then
+    occupeHTML = true
+    self:SetText(fr)
+    occupeHTML = false
+  end
+end
+
+-- Un seul crochet pour tous les cadres HTML : on attrape aussi le texte
+-- ecrit avant que le cadre soit visite (premiere page d'un guide…).
+local htmlGlobal = false
+do
+  local ok, proto = pcall(function() return getmetatable(CreateFrame("SimpleHTML")).__index end)
+  if ok and type(proto) == "table" and proto.SetText then
+    hooksecurefunc(proto, "SetText", ns.Proteger(poserHTML))
+    htmlGlobal = true
+  end
+end
+
+local function brancherHTML(cadre)
+  if htmlBranches[cadre] or not cadre.SetText then return end
+  htmlBranches[cadre] = true
+  if not htmlGlobal then hooksecurefunc(cadre, "SetText", ns.Proteger(poserHTML)) end
+  -- Texte deja affiche : certains cadres en gardent une copie cachee.
+  local cache = cadre:GetName() and _G[cadre:GetName() .. "HiddenText"]
+  if cache and cache.GetText and cache:GetText() then ns.Proteger(poserHTML)(cadre, cache:GetText()) end
+end
+
 function visiter(cadre, profondeur, prive)
   if not cadre:IsShown() or profondeur > PROFONDEUR then return end
+  if cadre:GetObjectType() == "SimpleHTML" then brancherHTML(cadre) end
   local sorte = ns.SorteDeCadre(cadre)
   if sorte == "exclu" then return end
   prive = prive or sorte == "prive"

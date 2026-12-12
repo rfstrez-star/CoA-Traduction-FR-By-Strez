@@ -1,5 +1,14 @@
 # Historique des versions
 
+## 1.3.0 — 12/12/2026
+
+- Panneau Voie de la Descension traduit : Premiers pas, Lexique (toutes les entrées) et objectifs.
+- Panneau Épreuves traduit : noms, descriptions, objectifs (« Vous devez tuer… avant le niveau… »), restrictions et conditions des épreuves et défis.
+- Textes des fenêtres HTML (guides de Descension) traduits, y compris la première page affichée.
+- Sort en cours d'incantation traduit dans les barres d'incantation (joueur, familier, cible, focalisation).
+- Correction : certaines fenêtres à défilement n'étaient plus traduites.
+- Plus de 1 000 nouvelles traductions.
+
 ## 1.2.0 — 12/12/2026
 
 - Noms des monstres et PNJ traduits dans le cadre de la cible, de la focalisation et de la cible de la cible (les joueurs gardent leur nom).

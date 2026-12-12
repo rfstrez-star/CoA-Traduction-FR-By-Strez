@@ -4,7 +4,7 @@
 local _, ns = ...
 CoAFR = ns
 
-ns.VERSION = "1.2.0"
+ns.VERSION = "1.3.0"
 ns.DATE = "2026-12-12"     -- date de la derniere mise a jour (AAAA-MM-JJ)
 ns.MAX_RELEVE = 20000
 ns.textes = {}     -- [categorie][cle anglaise] = francais
@@ -400,7 +400,7 @@ function ns.Demarrer()
   end
   CoAFR_Releve.total = total
   CoAFR_Releve.version = ns.VERSION
-  CoAFR_Releve.diag, CoAFR_Releve.carte, CoAFR_Releve.carte2 = nil, nil, nil   -- restes d'anciens diagnostics
+  CoAFR_Releve.diag, CoAFR_Releve.carte, CoAFR_Releve.carte2, CoAFR_Releve.guide, CoAFR_Releve.guide2 = nil, nil, nil, nil, nil   -- restes d'anciens diagnostics
 
   for _, fn in ipairs(ns.demarrages) do ns.Proteger(fn)() end
 end
@@ -408,4 +408,5 @@ end
 local cadre = CreateFrame("Frame")
 cadre:RegisterEvent("PLAYER_LOGIN")
 cadre:SetScript("OnEvent", ns.Demarrer)
+
 

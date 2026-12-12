@@ -123,3 +123,21 @@ end
 ns.AuDemarrage(function()
   if SetTooltipMoney then hooksecurefunc("SetTooltipMoney", ns.Proteger(prixInfobulle)) end
 end)
+
+-- Nom du sort dans les barres d'incantation (joueur, cible, focalisation).
+local function barreIncantation(barre)
+  if not ns.reglages.actif or not barre then return end
+  local texte = barre.text or (barre.GetName and barre:GetName() and _G[barre:GetName() .. "Text"])
+  if texte and texte.GetText then ns.Poser(texte, "sort") end
+end
+
+ns.AuDemarrage(function()
+  for _, nom in ipairs({ "CastingBarFrame", "PetCastingBarFrame", "TargetFrameSpellBar", "FocusFrameSpellBar" }) do
+    local barre = _G[nom]
+    if barre and barre.HookScript then
+      barre:HookScript("OnEvent", ns.Proteger(function(self) barreIncantation(self) end))
+      barre:HookScript("OnShow", ns.Proteger(function(self) barreIncantation(self) end))
+    end
+  end
+  if CastingBarFrame_OnEvent then hooksecurefunc("CastingBarFrame_OnEvent", ns.Proteger(barreIncantation)) end
+end)

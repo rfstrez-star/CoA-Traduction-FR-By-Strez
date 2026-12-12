@@ -2,7 +2,7 @@
 ## Title: CoA_FR by |cff35d0a5Strez|r |cffa0a0a0(MAJ du 12/12/2026)|r
 ## Author: Strez
 ## Notes: Conquest of Azeroth en français. Commande : /coafr
-## Version: 1.2.0
+## Version: 1.3.0
 ## X-Date: 2026-12-12
 ## SavedVariables: CoAFR_Reglages, CoAFR_Releve
 
