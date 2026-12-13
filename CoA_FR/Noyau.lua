@@ -4,7 +4,7 @@
 local _, ns = ...
 CoAFR = ns
 
-ns.VERSION = "1.3.1"
+ns.VERSION = "1.3.2"
 ns.DATE = "2026-12-13"     -- date de la derniere mise a jour (AAAA-MM-JJ)
 ns.MAX_RELEVE = 20000
 ns.textes = {}     -- [categorie][cle anglaise] = francais
@@ -239,6 +239,48 @@ local function chercher(cat, cle)
   end
 end
 
+-- Dernier recours : le meme texte a peut-etre ete traduit ailleurs
+-- (un nom de quete vu d'abord dans une infobulle, un objet vu comme sort…).
+local ORDRE_TOUT = { "interface", "quete", "objet", "sort", "pnj", "zone", "monde", "infobulle",
+  "objectif", "hautfait", "dialogue", "replique", "courrier", "ensemble", "faction", "classe", "page" }
+local function chercherPartout(cle)
+  for _, c in ipairs(ORDRE_TOUT) do
+    local fr = ns.textes[c] and ns.textes[c][cle]
+    if fr then return fr end
+  end
+end
+
+-- Les couleurs changent parfois (niveau d'une zone selon le personnage) :
+-- on retrouve le texte en ignorant les couleurs, puis on remet les bonnes.
+local sansCouleur
+local function neutre(t) return (t:gsub("|c%x%x%x%x%x%x%x%x", "|c")) end
+local function chercherCouleurs(cle)
+  if not cle:find("|c%x%x%x%x%x%x%x%x") then return end
+  if not sansCouleur then
+    sansCouleur = {}
+    for _, liste in pairs(ns.textes) do
+      if type(liste) == "table" then
+        for en, fr in pairs(liste) do
+          if type(en) == "string" and (fr == true or type(fr) == "string") and en:find("|c%x%x%x%x%x%x%x%x") then
+            sansCouleur[neutre(en)] = sansCouleur[neutre(en)] or fr
+          end
+        end
+      end
+    end
+  end
+  local fr = sansCouleur[neutre(cle)]
+  if not fr or fr == true then return fr end
+  local couleurs = {}
+  for c in cle:gmatch("|c%x%x%x%x%x%x%x%x") do couleurs[#couleurs + 1] = c end
+  local i = 0
+  return (fr:gsub("|c%x%x%x%x%x%x%x%x", function()
+    i = i + 1
+    return couleurs[i]
+  end))
+end
+ns.ChercherPartout = chercherPartout
+function ns.OublierCouleurs() sansCouleur = nil end
+
 -- Phrases composees, par exemple « Use: ... » ou « Wolf slain: 3/10 ».
 -- Renvoie le francais, ou bien la categorie et le morceau qui manque.
 local parRegle
@@ -317,6 +359,7 @@ function ns.Traduire(texte, cat, cible)
     cle = ns.RemplacerNom(cle, ns.classe:lower(), "$c")
     fr = fr or chercher(cat, cle) or chercher(cat, race(cle))
   end
+  if not fr then fr = chercherPartout(cle) or chercherCouleurs(cle) end
   if fr == true then return end   -- identique dans les deux langues
   if not fr and ns.avecDescription[cat] then
     fr = ns.Description(cle, nombres)

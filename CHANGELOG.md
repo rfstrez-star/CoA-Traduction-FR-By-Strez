@@ -1,5 +1,12 @@
 # Historique des versions
 
+## 1.3.2 — 13/12/2026
+
+- Correction : un texte déjà traduit restait en anglais quand il s'affichait dans une autre fenêtre que celle où il avait été relevé (par exemple un objet vu comme sort, un nom de quête dans le journal).
+- Correction : les noms de zones avec leur tranche de niveau repassaient en anglais quand la couleur du niveau changeait.
+- Quêtes d'Austrivage et de Fort-de-Durn, de Gentepression et de Baie-du-Butin, nouveaux ordres de mission de l'Alliance, lieux de voyage.
+- Nécromancien (suite), Prestige, défis, fiche du personnage et environ 1 200 nouvelles traductions.
+
 ## 1.3.1 — 13/12/2026
 
 - Barre d'incantation de DragonUI traduite (joueur, cible, focalisation), avec raccourci « … » si le nom est trop long ; « Interrupted » devient « Interrompu ».
