@@ -1,5 +1,13 @@
 # Historique des versions
 
+## 1.3.1 — 13/12/2026
+
+- Barre d'incantation de DragonUI traduite (joueur, cible, focalisation), avec raccourci « … » si le nom est trop long ; « Interrupted » devient « Interrompu ».
+- Classes traduites : classe gangrenée (Furie gangrenée), Pyromancien (Draconique, Tisseflamme) et Nécromancien (Mort, Frimas, peste).
+- Guide de fin de jeu traduit : puissance JcE/JcJ, niveau d'objet, Bloodforge, arènes, spécialisations.
+- Fenêtre d'aide (MJ, déblocage, bugs), services de récupération, fenêtre des talents et fiche du personnage traduites.
+- Quêtes de Gentepression, ordres de mission de l'Alliance, livre de Nesingwary et environ 1 150 nouvelles traductions.
+
 ## 1.3.0 — 12/12/2026
 
 - Panneau Voie de la Descension traduit : Premiers pas, Lexique (toutes les entrées) et objectifs.

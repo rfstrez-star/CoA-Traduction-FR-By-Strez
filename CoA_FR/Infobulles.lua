@@ -141,3 +141,71 @@ ns.AuDemarrage(function()
   end
   if CastingBarFrame_OnEvent then hooksecurefunc("CastingBarFrame_OnEvent", ns.Proteger(barreIncantation)) end
 end)
+
+-- Barres d'incantation de DragonUI : ses textes sont crees par l'addon et
+-- raccourcis avec « ... » quand ils debordent ; on raccourcit le francais pareil.
+local occupeBarre = false
+local textesBarre = setmetatable({}, { __mode = "k" })
+local branchees = setmetatable({}, { __mode = "k" })
+
+local function raccourcir(fs, fr, largeur)
+  fs:SetText(fr)
+  if fs:GetStringWidth() <= largeur then return end
+  for i = #fr - 1, 1, -1 do
+    local b = fr:byte(i + 1)
+    if not b or b < 0x80 or b >= 0xC0 then
+      fs:SetText(fr:sub(1, i) .. "...")
+      if fs:GetStringWidth() <= largeur then return end
+    end
+  end
+  fs:SetText("...")
+end
+
+local function texteBarre(fs, texte)
+  if occupeBarre or type(texte) ~= "string" or not ns.reglages.actif then return end
+  local connu = textesBarre[fs]
+  if connu and texte:sub(-3) == "..." then
+    local debut = texte:sub(1, -4)
+    if debut ~= "" and connu.en:sub(1, #debut) == debut then
+      occupeBarre = true
+      raccourcir(fs, connu.fr, fs:GetStringWidth())
+      occupeBarre = false
+    end
+    return
+  end
+  local fr = texte == "Interrupted" and "Interrompu" or ns.Traduire(texte, "sort")
+  if fr then
+    textesBarre[fs] = { en = texte, fr = fr }
+    occupeBarre = true
+    fs:SetText(fr)
+    occupeBarre = false
+  else
+    textesBarre[fs] = nil
+  end
+end
+
+local function brancherDragonUI()
+  for _, unite in ipairs({ "Player", "Target", "Focus" }) do
+    local fond = _G["DragonUI" .. unite .. "CastbarTextBG"]
+    if fond and fond.GetRegions then
+      for _, r in ipairs({ fond:GetRegions() }) do
+        if r.GetObjectType and r:GetObjectType() == "FontString" and not branchees[r] then
+          branchees[r] = true
+          hooksecurefunc(r, "SetText", ns.Proteger(texteBarre))
+        end
+      end
+    end
+  end
+end
+ns.BrancherDragonUI = brancherDragonUI
+
+ns.AuDemarrage(function()
+  local attente = 0
+  local f = CreateFrame("Frame")
+  f:SetScript("OnUpdate", function(self, ecoule)
+    attente = attente + ecoule
+    if attente < 2 then return end
+    attente = 0
+    ns.Proteger(brancherDragonUI)()
+  end)
+end)
