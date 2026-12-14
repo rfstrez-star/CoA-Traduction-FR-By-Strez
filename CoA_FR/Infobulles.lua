@@ -30,9 +30,83 @@ ns.LignesInfobulle = lignes
 local function objet(bulle) lignes(bulle, "objet") end
 local function sort(bulle) lignes(bulle, "sort") end
 
+-- Joueurs et familiers : on garde les noms (ligne 1, guilde, proprietaire)
+-- et on traduit le reste : niveau, race, classe, etats…
+local RACES = {
+  ["Night Elf"] = "Elfe de la nuit", ["Blood Elf"] = "Elfe de sang", Human = "Humain", Dwarf = "Nain",
+  Gnome = "Gnome", Draenei = "Draeneï", Orc = "Orc", Undead = "Mort-vivant", Tauren = "Tauren",
+  Troll = "Troll", Goblin = "Gobelin", Worgen = "Worgen", Vulpera = "Vulpérin", Pandaren = "Pandaren",
+}
+local CLASSES = {
+  Warrior = "Guerrier", Paladin = "Paladin", Hunter = "Chasseur", Rogue = "Voleur", Priest = "Prêtre",
+  Shaman = "Chaman", Mage = "Mage", Warlock = "Démoniste", Druid = "Druide", ["Death Knight"] = "Chevalier de la mort",
+  Barbarian = "Barbare", Bloodmage = "Mage de sang", Chronomancer = "Chronomancien", Cultist = "Cultiste",
+  Felsworn = "Gangrelié", Guardian = "Gardien", ["Knight of Xoroth"] = "Chevalier de Xoroth",
+  Necromancer = "Nécromancien", Primalist = "Primaliste", Pyromancer = "Pyromancien", Ranger = "Rôdeur",
+  Reaper = "Faucheur", Runemaster = "Maître des runes", ["Son of Arugal"] = "Fils d'Arugal",
+  Starcaller = "Astromancien", Stormbringer = "Porte-foudre", ["Sun Cleric"] = "Clerc du soleil",
+  Templar = "Templier", Tinker = "Bricoleur", Venomancer = "Venimancien", ["Witch Doctor"] = "Féticheur",
+  ["Witch Hunter"] = "Chasseur de sorcières", Hero = "Héros",
+}
+local PROPRIO = { Pet = "Familier", Minion = "Serviteur", Guardian = "Gardien", Companion = "Compagnon",
+  Totem = "Totem", Mount = "Monture" }
+ns.RacesFr, ns.ClassesFr = RACES, CLASSES
+
+local function niveauJoueur(texte)
+  local niv, reste = texte:match("^Level (%S+) (.+)$")
+  if not niv then return end
+  local joueur = reste:match("^(.-) %(Player%)$")
+  if joueur then reste = joueur end
+  local race, classe
+  for en, fr in pairs(RACES) do
+    if reste == en then race = fr; classe = "" break end
+    if reste:sub(1, #en + 1) == en .. " " then
+      local c = reste:sub(#en + 2)
+      if CLASSES[c] then race, classe = fr, CLASSES[c] break end
+    end
+  end
+  if not race then
+    if CLASSES[reste] then race, classe = "", CLASSES[reste] else return end
+  end
+  local corps = (race .. " " .. classe):gsub("^ +", ""):gsub(" +$", "")
+  return "Niveau " .. niv .. " " .. corps .. (joueur and " (Joueur)" or "")
+end
+ns.NiveauJoueur = niveauJoueur
+
+local function uniteJoueur(bulle, u)
+  local nom = bulle:GetName()
+  local guilde = GetGuildInfo and GetGuildInfo(u)
+  local avant = ns.muet
+  for i = 2, bulle:NumLines() do
+    local fs = _G[nom .. "TextLeft" .. i]
+    local t = fs and fs:GetText()
+    if t and t ~= "" and t ~= guilde and not ns.poses[t] then
+      local fr = niveauJoueur(t)
+      if not fr then
+        local qui, quoi = t:match("^(.+)'s (%a+)$")
+        if qui and PROPRIO[quoi] then fr = PROPRIO[quoi] .. " de " .. qui end
+      end
+      if fr then
+        ns.poses[fr] = true
+        fs:SetText(fr)
+      else
+        ns.muet = true   -- textes de joueurs : on ne remplit pas le releve
+        ns.Poser(fs, "infobulle")
+        ns.muet = avant
+      end
+    end
+  end
+  bulle:Show()
+end
+
 local function unite(bulle)
   local _, u = bulle:GetUnit()
-  if not u or UnitIsPlayer(u) or UnitPlayerControlled(u) then return end
+  if not u then return end
+  if ns.reglages.anglaisAlt and IsAltKeyDown() then return end
+  if UnitIsPlayer(u) or UnitPlayerControlled(u) then
+    uniteJoueur(bulle, u)
+    return
+  end
   lignes(bulle, "pnj")
 end
 

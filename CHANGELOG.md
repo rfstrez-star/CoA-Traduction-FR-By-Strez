@@ -1,5 +1,13 @@
 # Historique des versions
 
+## 1.3.4 — 14/12/2026
+
+- Infobulle de cible traduite : « Niveau N Race Classe (Joueur) », familiers, serviteurs, gardiens et montures des joueurs.
+- Section Options traduite : caméra, barres de nom, graphismes, qualité vidéo, signalements, perte de contrôle, notifications, aide.
+- Quêtes de la vallée des Épreuves : Esgramor, Anjali, Swa'li, Hirsutta la Sorcière, l'Antre sinistre et la Triade sinistre.
+- Folie / Folie totale, tentacules des Dieux très anciens, objets d'aventurier, pierres de retraite, recettes d'ingénierie.
+- 461 nouvelles traductions (7 489 au total).
+
 ## 1.3.3 — 14/12/2026
 
 - Quêtes de Gentepression (Snazzy Boomsprocket, livraisons, géants des mers), récompenses de défi par courrier.
