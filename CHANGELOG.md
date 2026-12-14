@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 1.3.3 — 14/12/2026
+
+- Quêtes de Gentepression (Snazzy Boomsprocket, livraisons, géants des mers), récompenses de défi par courrier.
+- Nécromancien (Cimetière, Colosse en décomposition, mandats supérieurs), Tempête de mana (marchand de gadgets, boulons de Bonzo, lingots du chaos).
+- Fiche du personnage (puissance JcE/JcJ), jetons de palier, ensembles de gladiateur impitoyable et environ 330 nouvelles traductions.
+
 ## 1.3.2 — 13/12/2026
 
 - Correction : un texte déjà traduit restait en anglais quand il s'affichait dans une autre fenêtre que celle où il avait été relevé (par exemple un objet vu comme sort, un nom de quête dans le journal).
