@@ -1,0 +1,16 @@
+## Interface: 30300
+## Title: CoA_FR by |cff35d0a5Strez|r |cffa0a0a0- Português|r
+## Author: Strez
+## Notes: Pacote de português para o CoA_FR. Deixe ativado: só é carregado se você escolher o português.
+## Version: 1.4.0
+## Dependencies: CoA_FR
+## LoadOnDemand: 1
+
+Langue.lua
+Donnees\O_interface1.lua
+Donnees\O_monde1.lua
+Donnees\O_objet1.lua
+Donnees\O_objet2.lua
+Donnees\O_pnj1.lua
+Donnees\O_quete1.lua
+Donnees\O_zone1.lua

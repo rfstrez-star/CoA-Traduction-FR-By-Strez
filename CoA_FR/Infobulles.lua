@@ -54,6 +54,8 @@ ns.RacesFr, ns.ClassesFr = RACES, CLASSES
 
 local function niveauJoueur(texte)
   local niv, reste = texte:match("^Level (%S+) (.+)$")
+  local u = ns.unites or {}
+  local RACES, CLASSES = u.races or RACES, u.classes or CLASSES
   if not niv then return end
   local joueur = reste:match("^(.-) %(Player%)$")
   if joueur then reste = joueur end
@@ -69,7 +71,7 @@ local function niveauJoueur(texte)
     if CLASSES[reste] then race, classe = "", CLASSES[reste] else return end
   end
   local corps = (race .. " " .. classe):gsub("^ +", ""):gsub(" +$", "")
-  return "Niveau " .. niv .. " " .. corps .. (joueur and " (Joueur)" or "")
+  return (u.niveau or "Niveau %s %s"):format(niv, corps) .. (joueur and (u.joueur or " (Joueur)") or "")
 end
 ns.NiveauJoueur = niveauJoueur
 
@@ -84,7 +86,9 @@ local function uniteJoueur(bulle, u)
       local fr = niveauJoueur(t)
       if not fr then
         local qui, quoi = t:match("^(.+)'s (%a+)$")
-        if qui and PROPRIO[quoi] then fr = PROPRIO[quoi] .. " de " .. qui end
+        local u = ns.unites or {}
+        local proprio = u.proprio or PROPRIO
+        if qui and proprio[quoi] then fr = (u.de or "%s de %s"):format(proprio[quoi], qui) end
       end
       if fr then
         ns.poses[fr] = true
@@ -247,7 +251,7 @@ local function texteBarre(fs, texte)
     end
     return
   end
-  local fr = texte == "Interrupted" and "Interrompu" or ns.Traduire(texte, "sort")
+  local fr = texte == "Interrupted" and ns.T("Interrompu") or ns.Traduire(texte, "sort")
   if fr then
     textesBarre[fs] = { en = texte, fr = fr }
     occupeBarre = true

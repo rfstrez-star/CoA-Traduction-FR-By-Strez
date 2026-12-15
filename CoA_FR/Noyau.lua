@@ -4,7 +4,7 @@
 local _, ns = ...
 CoAFR = ns
 
-ns.VERSION = "1.3.6"
+ns.VERSION = "1.4.0"
 ns.DATE = "2026-12-15"     -- date de la derniere mise a jour (AAAA-MM-JJ)
 ns.MAX_RELEVE = 20000
 ns.textes = {}     -- [categorie][cle anglaise] = francais
@@ -24,6 +24,77 @@ ns.poses = {}      -- textes francais deja affiches (a ne pas retraiter)
 ns.erreurs = {}
 ns.absents = {}    -- fenetres du jeu introuvables sur ce client
 ns.demarrages = {}
+
+-- Langues ---------------------------------------------------------------------
+-- Le francais est dans l'addon lui-meme ; les autres langues sont des addons
+-- « CoA_FR_xxXX » charges a la demande. Au chargement, le paquet remplit
+-- ns.paquet ; on bascule alors dessus et le francais est libere.
+ns.LANGUES = {
+  { "frFR", "Français" }, { "deDE", "Deutsch" }, { "esES", "Español" },
+  { "ruRU", "Русский" }, { "itIT", "Italiano" }, { "ptBR", "Português" },
+}
+ns.langue = "frFR"
+ns.L = {}          -- phrases de l'addon dans la langue choisie (cle : le francais)
+ns.mots = {}       -- petits mots du moteur (unites, « Utiliser : »…)
+
+-- Phrase de l'addon dans la langue choisie. Les %s, %d restent a leur place.
+function ns.T(s, ...)
+  local t = ns.L[s] or s
+  if select("#", ...) > 0 then return t:format(...) end
+  return t
+end
+
+-- Icone de l'addon : bulle avec les lettres de la langue (FR, DE, ES…).
+-- Chemin complet : l'habillage StrezStyle peut venir d'un autre addon
+-- « by Strez » charge avant, dont le dossier Media n'a pas ces icones.
+function ns.Icone() return "Interface\\AddOns\\CoA_FR\\Media\\" .. ns.langue:sub(1, 2):lower() end
+
+-- Icone en haut a gauche d'une fenetre (meme place que StrezStyle.Entete).
+function ns.IconeEntete(cadre, hauteur)
+  local t = cadre:CreateTexture(nil, "ARTWORK")
+  t:SetTexture(ns.Icone())
+  t:SetWidth(hauteur - 6)
+  t:SetHeight(hauteur - 6)
+  t:SetPoint("TOPLEFT", 8, -4)
+  return t
+end
+
+function ns.NomLangue(code)
+  for _, l in ipairs(ns.LANGUES) do if l[1] == code then return l[2] end end
+  return code
+end
+
+-- Alphabet absent des polices du client anglais (cyrillique) : le paquet
+-- fournit sa police et on l'applique a toutes les polices du jeu.
+local function appliquerPolice(police)
+  STANDARD_TEXT_FONT, UNIT_NAME_FONT, DAMAGE_TEXT_FONT, NAMEPLATE_FONT = police, police, police, police
+  for _, objet in pairs(_G) do
+    if type(objet) == "table" and type(objet.GetFont) == "function" and type(objet.SetFont) == "function"
+      and type(objet.IsObjectType) == "function" and objet:IsObjectType("Font") then
+      local _, taille, options = objet:GetFont()
+      if taille then objet:SetFont(police, taille, options) end
+    end
+  end
+end
+
+local function chargerLangue()
+  CoAFR_Reglages = CoAFR_Reglages or {}
+  local code = CoAFR_Reglages.langue or "frFR"
+  if code == "frFR" then return end
+  ns.paquet = { textes = {}, regles = {}, L = {}, mots = {}, messages = {} }
+  local ok, raison = LoadAddOn("CoA_FR_" .. code)
+  if ok and next(ns.paquet.textes) then
+    ns.langue = code
+    ns.textes, ns.regles, ns.L, ns.mots = ns.paquet.textes, ns.paquet.regles, ns.paquet.L, ns.paquet.mots
+    ns.messages = ns.paquet.messages   -- jamais les messages francais dans une autre langue
+    ns.unites = ns.paquet.unites
+    if ns.paquet.police then ns.Proteger(appliquerPolice)(ns.paquet.police) end
+    collectgarbage("collect")
+  else
+    ns.langueAbsente = { code = code, raison = raison }
+  end
+  ns.paquet = nil
+end
 
 -- Versions ------------------------------------------------------------------
 
@@ -152,6 +223,8 @@ local UNITES = { sec = "s", secs = "s", second = "s", seconds = "s", min = "min"
   minute = "min", minutes = "min", hour = "h", hours = "h", hr = "h", hrs = "h",
   day = "jour(s)", days = "jour(s)" }
 
+local function mot(cle, defaut) return ns.mots[cle] or defaut end
+
 local function condenser(cle, nombres)
   local sortie, valeurs, depuis = {}, {}, 1
   while true do
@@ -160,9 +233,10 @@ local function condenser(cle, nombres)
     sortie[#sortie + 1] = cle:sub(depuis, a - 1)
     local valeur, fin = nombres[tonumber(i)], b
     local _, b2, j = cle:find("^ to {(%d+)}", fin + 1)
-    if b2 then valeur, fin = valeur .. " à " .. nombres[tonumber(j)], b2 end
+    if b2 then valeur, fin = valeur .. mot("a", " à ") .. nombres[tonumber(j)], b2 end
     local _, b3, u = cle:find("^ (%a+)", fin + 1)
-    if b3 and UNITES[u] then valeur, fin = valeur .. " " .. UNITES[u], b3 end
+    local unites = ns.mots.unites or UNITES
+    if b3 and unites[u] then valeur, fin = valeur .. " " .. unites[u], b3 end
     valeurs[#valeurs + 1] = valeur
     sortie[#sortie + 1] = "{" .. #valeurs .. "}"
     depuis = fin + 1
@@ -182,13 +256,14 @@ function ns.Description(cle, nombres)
   local liste = ns.textes.desc
   if not liste then return end
   local debut, fin = "", ""
-  for _, d in ipairs(DEBUTS) do
+  for _, d in ipairs(ns.mots.debuts or DEBUTS) do
     local reste, n = cle:gsub(d[1], "")
     if n > 0 then cle, debut = reste, d[2] end
   end
   local corps, n, u = cle:match("^(.-) ?%({(%d+)} (%a+) Cooldown%)$")
-  if corps and RECHARGES[u] then
-    cle, fin = corps, " (" .. nombres[tonumber(n)] .. " " .. RECHARGES[u] .. " de recharge)"
+  local recharges = ns.mots.recharges or RECHARGES
+  if corps and recharges[u] then
+    cle, fin = corps, mot("recharge", " (%s %s de recharge)"):format(nombres[tonumber(n)], recharges[u])
   end
   local k, valeurs = condenser(cle, nombres)
   local fr = liste[k]
@@ -327,7 +402,7 @@ ns.groupes = { quete = "quetes", objectif = "quetes", dialogue = "dialogues",
   infobulle = "infobulles", interface = "interface", courrier = "dialogues", hautfait = "interface", zone = "zones", page = "livres" }
 
 function ns.Traduire(texte, cat, cible)
-  if not ns.reglages or not ns.reglages.actif then return end
+  if not ns.reglages or not ns.reglages.actif or ns.suspendu then return end
   local groupe = ns.groupes[cat]
   if groupe and ns.reglages.groupes[groupe] == false then return end
   if type(texte) ~= "string" or not texte:find("%a") or ns.poses[texte] then return end
@@ -405,26 +480,62 @@ end
 function ns.Poser(objet, cat, cible)
   if type(objet) == "string" then objet = _G[objet] end
   if not objet or not objet.GetText then return end
-  local fr = ns.Traduire(objet:GetText(), cat, cible)
+  local en = objet:GetText()
+  local fr = ns.Traduire(en, cat, cible)
   if fr then
     objet:SetText(fr)
+    ns.Retenir(objet, en, fr)
     return true
   end
+end
+
+-- ALT maintenu : les textes traduits a l'ecran repassent en anglais ----------
+
+local retenus = setmetatable({}, { __mode = "k" })   -- objet -> { en, fr }
+function ns.Retenir(objet, en, fr)
+  if type(objet) == "table" and objet.SetText then retenus[objet] = { en, fr } end
+end
+
+function ns.MontrerAnglais(anglais)
+  ns.suspendu = true
+  for objet, v in pairs(retenus) do
+    local ok, actuel = pcall(objet.GetText, objet)
+    if not ok then
+      retenus[objet] = nil
+    elseif anglais and actuel == v[2] then
+      objet:SetText(v[1])
+    elseif not anglais and actuel == v[1] then
+      objet:SetText(v[2])
+    elseif actuel ~= v[1] and actuel ~= v[2] then
+      retenus[objet] = nil   -- le cadre affiche autre chose maintenant
+    end
+  end
+  ns.suspendu = false
 end
 
 -- Demarrage -----------------------------------------------------------------
 
 function ns.Demarrer()
   CoAFR_Reglages = CoAFR_Reglages or {}
+  -- Premiere installation : on proposera de choisir la langue.
+  ns.premiereFois = next(CoAFR_Reglages) == nil
   ns.reglages = CoAFR_Reglages
   if ns.reglages.actif == nil then ns.reglages.actif = true end
+  if ns.reglages.salon == nil then ns.reglages.salon = true end
   if ns.reglages.releve == nil then ns.reglages.releve = true end
   ns.reglages.groupes = ns.reglages.groupes or {}
   if ns.reglages.minicarte == nil then ns.reglages.minicarte = true end
   if ns.reglages.anglaisAlt == nil then ns.reglages.anglaisAlt = true end
   ns.reglages.angle = ns.reglages.angle or 200
   CoAFR_Releve = CoAFR_Releve or {}
+  -- Le releve note ce qui manque dans la langue choisie : on repart de zero
+  -- quand on change de langue.
+  if CoAFR_Releve.langue and CoAFR_Releve.langue ~= ns.langue then
+    CoAFR_Releve.textes, CoAFR_Releve.propositions = nil, nil
+  end
+  CoAFR_Releve.langue = ns.langue
   CoAFR_Releve.textes = CoAFR_Releve.textes or {}
+  CoAFR_Releve.propositions = CoAFR_Releve.propositions or {}
   ns.nomJoueur = UnitName("player")
   ns.classe = UnitClass("player")
   ns.race = UnitRace("player")
@@ -449,7 +560,22 @@ function ns.Demarrer()
 end
 
 local cadre = CreateFrame("Frame")
+cadre:RegisterEvent("ADDON_LOADED")
 cadre:RegisterEvent("PLAYER_LOGIN")
-cadre:SetScript("OnEvent", ns.Demarrer)
+cadre:RegisterEvent("MODIFIER_STATE_CHANGED")
+local altBas = false
+cadre:SetScript("OnEvent", function(_, evenement, arg1)
+  if evenement == "ADDON_LOADED" then
+    if arg1 == "CoA_FR" then ns.Proteger(chargerLangue)() end
+  elseif evenement == "PLAYER_LOGIN" then
+    ns.Demarrer()
+  elseif ns.reglages and ns.reglages.anglaisAlt and ns.reglages.actif then
+    local bas = IsAltKeyDown() and true or false
+    if bas ~= altBas then
+      altBas = bas
+      ns.Proteger(ns.MontrerAnglais)(bas)
+    end
+  end
+end)
 
 

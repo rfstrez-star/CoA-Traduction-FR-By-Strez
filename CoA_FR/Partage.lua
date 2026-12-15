@@ -10,7 +10,7 @@ ns.PAGE = "github.com/rfstrez-star/CoA-Traduction-FR-By-Strez"
 ns.MAIL = "addons.coa.strez@gmail.com"
 local TAILLE_PARTIE = 20000      -- caracteres par partie du releve
 
-local rang, dateFr = ns.RangVersion, ns.DateFr
+local rang, dateFr, T = ns.RangVersion, ns.DateFr, ns.T
 
 local function dire(t)
   DEFAULT_CHAT_FRAME:AddMessage("|cff66aaffCoA_FR|r : " .. t)
@@ -26,8 +26,8 @@ local function vu(version, date, joueur)
   ns.reglages.nouvelle = { version = version, date = date, joueur = joueur }
   if not prevenu then
     prevenu = true
-    dire("|cffffd200la version " .. version .. " (du " .. dateFr(date) .. ") est disponible.|r "
-      .. "Vous avez la " .. ns.VERSION .. ". Téléchargez-la sur " .. ns.PAGE)
+    dire("|cffffd200" .. T("la version %s (du %s) est disponible.", version, dateFr(date)) .. "|r "
+      .. T("Vous avez la %s. Téléchargez-la sur %s", ns.VERSION, ns.PAGE))
   end
   if ns.ReglagesModifies then ns.ReglagesModifies() end
 end
@@ -116,7 +116,7 @@ ns.AuDemarrage(function()
       local m = ns.NouvelleVersion()
       if m then
         prevenu = true
-        dire("|cffffd200la version " .. m.version .. " est disponible.|r Téléchargez-la sur " .. ns.PAGE)
+        dire("|cffffd200" .. T("la version %s est disponible.", m.version) .. "|r " .. T("Téléchargez-la sur %s", ns.PAGE))
       end
     end)
   end
@@ -131,7 +131,8 @@ local function fenetre(nom, titre, largeur, hauteur)
   f:SetPoint("CENTER", 0, 40)
   f:SetFrameStrata("FULLSCREEN_DIALOG")
   StrezStyle.Fond(f)
-  StrezStyle.Entete(f, 30, "fr")
+  StrezStyle.Entete(f, 30)
+  ns.IconeEntete(f, 30)
   f:SetMovable(true)
   f:SetClampedToScreen(true)
   f:EnableMouse(true)
@@ -149,6 +150,7 @@ local function fenetre(nom, titre, largeur, hauteur)
   t:SetText(titre)
   return f
 end
+ns.UI = { fenetre = fenetre }
 
 local function texte(f, y, largeur)
   local t = f:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
@@ -190,36 +192,35 @@ end
 local maj
 
 local function majTexte()
-  local t = "Votre version : |cffffffff" .. ns.VERSION .. "|r du |cffffffff" .. dateFr(ns.DATE) .. "|r\n\n"
+  local t = T("Votre version : %s du %s", "|cffffffff" .. ns.VERSION .. "|r", "|cffffffff" .. dateFr(ns.DATE) .. "|r") .. "\n\n"
   local n = ns.NouvelleVersion()
   if n then
-    t = t .. "|cffffd200Une nouvelle version est disponible : " .. n.version
-      .. " du " .. dateFr(n.date) .. ".|r\nTéléchargez-la sur la page ci-dessous, puis remplacez le dossier CoA_FR."
+    t = t .. "|cffffd200" .. T("Une nouvelle version est disponible : %s du %s.", n.version, dateFr(n.date))
+      .. "|r\n" .. T("Téléchargez-la sur la page ci-dessous, puis remplacez les dossiers CoA_FR.")
   elseif maj.recherche then
-    t = t .. "|cffa0a0a0Recherche auprès des joueurs de votre guilde et de votre groupe…|r"
+    t = t .. "|cffa0a0a0" .. T("Recherche auprès des joueurs de votre guilde et de votre groupe…") .. "|r"
   else
-    t = t .. "|cff35d0a5Aucune version plus récente vue chez les autres joueurs.|r\n"
-      .. "|cffa0a0a0L'addon ne voit que les joueurs de votre guilde et de votre groupe qui l'utilisent. "
-      .. "Pour être sûr, consultez la page ci-dessous.|r"
+    t = t .. "|cff35d0a5" .. T("Aucune version plus récente vue chez les autres joueurs.") .. "|r\n"
+      .. "|cffa0a0a0" .. T("L'addon ne voit que les joueurs de votre guilde et de votre groupe qui l'utilisent. Pour être sûr, consultez la page ci-dessous.") .. "|r"
   end
   maj.etat:SetText(t)
 end
 
 local function creerMaj()
-  maj = fenetre("CoAFR_MiseAJour", "Mises à jour", 400, 250)
+  maj = fenetre("CoAFR_MiseAJour", T("Mises à jour"), 400, 250)
   maj.etat = texte(maj, -48, 364)
   local l = texte(maj, -142, 364)
-  l:SetText("Page de téléchargement (cliquez dedans puis Ctrl+C) :")
+  l:SetText(T("Page de téléchargement (cliquez dedans puis Ctrl+C) :"))
   l:SetTextColor(StrezStyle.jade[1], StrezStyle.jade[2], StrezStyle.jade[3])
   champ(maj, "CoAFR_MiseAJour_Lien", "https://" .. ns.PAGE, -162, 352)
-  bouton(maj, "CoAFR_MiseAJour_Verifier", "Vérifier maintenant", 170, 18, function()
+  bouton(maj, "CoAFR_MiseAJour_Verifier", T("Vérifier maintenant"), 170, 18, function()
     maj.recherche = true
     annoncer("Q")
     annoncer()
     majTexte()
     plusTard(6, function() maj.recherche = false; if maj:IsShown() then majTexte() end end)
   end)
-  bouton(maj, "CoAFR_MiseAJour_Fermer", "Fermer", 90, 292, function() maj:Hide() end)
+  bouton(maj, "CoAFR_MiseAJour_Fermer", T("Fermer"), 90, 292, function() maj:Hide() end)
   maj:SetScript("OnShow", ns.Proteger(majTexte))
 end
 
@@ -248,6 +249,14 @@ function ns.ExporterReleve()
     table.sort(cles)
     for _, cle in ipairs(cles) do lignes[#lignes + 1] = cat .. " = " .. coder(cle) end
   end
+  -- Traductions proposees par le joueur : « +categorie = anglais => traduction ».
+  for cat, liste in pairs(CoAFR_Releve.propositions or {}) do
+    for en, fr in pairs(liste) do
+      if type(en) == "string" and type(fr) == "string" then
+        lignes[#lignes + 1] = "+" .. cat .. " = " .. coder(en) .. " => " .. coder(fr)
+      end
+    end
+  end
   -- Decoupage en parties d'environ TAILLE_PARTIE caracteres.
   local parties, partie, taille = {}, {}, 0
   for _, l in ipairs(lignes) do
@@ -261,7 +270,7 @@ function ns.ExporterReleve()
   if #partie > 0 then parties[#parties + 1] = partie end
   local textes = {}
   for i, p in ipairs(parties) do
-    textes[i] = "### Relevé CoA_FR " .. ns.VERSION .. " — partie " .. i .. "/" .. #parties .. " ###\n"
+    textes[i] = "### Relevé CoA_FR " .. ns.VERSION .. " " .. ns.langue .. " — partie " .. i .. "/" .. #parties .. " ###\n"
       .. table.concat(p, "\n") .. "\n### Fin de la partie " .. i .. " ###"
   end
   return textes, #lignes
@@ -277,20 +286,20 @@ local function montrerPartie()
   envoi.boite:SetFocus()
   envoi.defile:SetVerticalScroll(0)
   if n > 1 then
-    envoi.compteur:SetText("Partie " .. i .. " sur " .. n .. " : envoyez chaque partie (un mail par partie, ou tout dans le même mail).")
+    envoi.compteur:SetText(T("Partie %d sur %d : envoyez chaque partie (un mail par partie, ou tout dans le même mail).", i, n))
   else
-    envoi.compteur:SetText(envoi.total .. " texte(s) à envoyer.")
+    envoi.compteur:SetText(T("%d texte(s) à envoyer.", envoi.total))
   end
   if i > 1 then envoi.prec:Enable() else envoi.prec:Disable() end
   if i < n then envoi.suiv:Enable() else envoi.suiv:Disable() end
 end
 
 local function creerEnvoi()
-  envoi = fenetre("CoAFR_Envoi", "Envoyer mon relevé", 520, 470)
+  envoi = fenetre("CoAFR_Envoi", T("Envoyer mon relevé"), 520, 470)
   local aide = texte(envoi, -46, 484)
-  aide:SetText("Merci ! Les textes encore en anglais que vous avez croisés seront traduits dans la prochaine version.\n\n"
-    .. "|cff35d0a51.|r Cliquez dans le grand cadre, faites |cffffffffCtrl+A|r puis |cffffffffCtrl+C|r.\n"
-    .. "|cff35d0a52.|r Écrivez un mail à l'adresse ci-dessous, objet « Relevé CoA_FR », et collez avec |cffffffffCtrl+V|r.")
+  aide:SetText(T("Merci ! Les textes encore en anglais que vous avez croisés seront traduits dans la prochaine version.") .. "\n\n"
+    .. "|cff35d0a51.|r " .. T("Cliquez dans le grand cadre, faites Ctrl+A puis Ctrl+C.") .. "\n"
+    .. "|cff35d0a52.|r " .. T("Écrivez un mail à l'adresse ci-dessous, objet « Relevé CoA_FR », et collez avec Ctrl+V."))
   champ(envoi, "CoAFR_Envoi_Mail", ns.MAIL, -128, 260)
 
   envoi.compteur = texte(envoi, -156, 484)
@@ -329,19 +338,19 @@ local function creerEnvoi()
   fond:SetScript("OnMouseUp", function() boite:SetFocus(); boite:HighlightText() end)
   envoi.boite = boite
 
-  envoi.prec = bouton(envoi, "CoAFR_Envoi_Prec", "< Partie précédente", 150, 18, function()
+  envoi.prec = bouton(envoi, "CoAFR_Envoi_Prec", T("< Partie précédente"), 150, 18, function()
     envoi.partie = envoi.partie - 1; montrerPartie()
   end)
-  envoi.suiv = bouton(envoi, "CoAFR_Envoi_Suiv", "Partie suivante >", 150, 176, function()
+  envoi.suiv = bouton(envoi, "CoAFR_Envoi_Suiv", T("Partie suivante >"), 150, 176, function()
     envoi.partie = envoi.partie + 1; montrerPartie()
   end)
-  bouton(envoi, "CoAFR_Envoi_Fermer", "Fermer", 90, 412, function() envoi:Hide() end)
+  bouton(envoi, "CoAFR_Envoi_Fermer", T("Fermer"), 90, 412, function() envoi:Hide() end)
 end
 
 function ns.OuvrirEnvoi()
   local parties, total = ns.ExporterReleve()
   if total == 0 then
-    dire("le relevé est vide : aucun texte à envoyer pour l'instant. Merci !")
+    dire(T("le relevé est vide : aucun texte à envoyer pour l'instant. Merci !"))
     return
   end
   if not envoi then creerEnvoi() end

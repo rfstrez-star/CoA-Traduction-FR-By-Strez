@@ -5,6 +5,7 @@ Addon de traduction française pour **Conquest of Azeroth** (serveur WoW 3.3.5a,
 Il affiche le jeu en français : quêtes, dialogues, infobulles, sorts, objets, hauts faits, zones et interface. Il reprend les **textes officiels français de Blizzard** pour tout le contenu d'origine, et traduit à la main le **contenu propre à CoA** : classes, talents, objets et systèmes du serveur.
 
 - Plus de 250 000 textes en français
+- **Nouveau (1.4.0)** : aussi en allemand, espagnol, russe, italien et portugais (voir plus bas)
 - Aucune dépendance : l'addon fonctionne seul
 - Ne touche qu'au dossier `Interface\AddOns` (aucun risque avec le launcher)
 
@@ -14,6 +15,7 @@ Il affiche le jeu en français : quêtes, dialogues, infobulles, sorts, objets, 
 2. Décompressez-le dans le dossier des addons du jeu, par exemple :
    `D:\ascension\CoA\CoA2\Interface\AddOns\`
    Vous devez obtenir `Interface\AddOns\CoA_FR\CoA_FR.toc` (pas de dossier en double comme `CoA_FR\CoA_FR\`).
+   Le zip contient aussi les dossiers des autres langues (`CoA_FR_deDE`, `CoA_FR_esES`…) : gardez-les, ils ne sont chargés que si vous choisissez leur langue.
 3. Lancez le jeu et vérifiez que **CoA_FR by Strez** est coché dans la liste des addons de l'écran de sélection des personnages.
 
 > N'utilisez pas le bouton vert « Code → Download ZIP » : il contient tout le dépôt. Prenez le lien ci-dessus.
@@ -24,21 +26,44 @@ La version et la date de la dernière mise à jour sont affichées dans la fenê
 
 Le bouton **Vérifier les mises à jour** indique si une version plus récente existe. Le jeu n'a pas accès à internet : l'addon compare sa version avec celle des joueurs de votre guilde et de votre groupe qui utilisent aussi CoA_FR, et vous prévient dans la discussion dès qu'il en croise une plus récente. Pour être sûr, comparez avec la version indiquée dans le **[CHANGELOG](CHANGELOG.md)**.
 
-Pour mettre à jour, supprimez l'ancien dossier `CoA_FR`, puis décompressez la nouvelle version au même endroit. Vos réglages sont conservés.
+Pour mettre à jour, supprimez les anciens dossiers `CoA_FR` et `CoA_FR_…`, puis décompressez la nouvelle version au même endroit. Vos réglages sont conservés.
 
 ## Commandes en jeu
 
 | Commande | Effet |
 |---|---|
 | `/coafr` | Liste des commandes |
-| `/coafr config` | Ouvre la fenêtre des réglages |
+| `/coafr config` | Ouvre la fenêtre des réglages (dont le choix de la langue) |
+| `/coafr langue de` | Change de langue : `fr`, `de`, `es`, `ru`, `it`, `pt` |
+| `/coafr salon` | Rejoint ou quitte le salon de discussion de votre langue (CoAFrancais, CoADeutsch…) |
+| `/coafr proposer` | Proposer votre traduction des textes encore en anglais |
+| `/coafr lexique <mot>` | Cherche la traduction d'un nom (classe, sort, zone, PNJ, objet…) |
+| `/coafr nouveautes` | Ce qui a changé dans cette version |
+| `/coafr merci` | Les joueurs qui ont aidé à la traduction |
 | `/coafr on` / `/coafr off` | Active ou coupe la traduction |
 | `/coafr minimap` | Affiche ou masque le bouton de la minicarte |
 | `/coafr maj` | Fenêtre des mises à jour |
 | `/coafr envoyer` | Fenêtre pour envoyer votre relevé par mail |
-| `/coafr stats` | Version, nombre de textes traduits et textes relevés |
+| `/coafr stats` | Version et nombre de textes traduits, par catégorie |
 | `/coafr releve on` / `off` | Active ou coupe le relevé des textes manquants |
 | `/coafr vider` | Vide le relevé |
+
+Maintenez **ALT** pour revoir l'anglais d'origine : dans les infobulles, mais aussi dans les fenêtres de quêtes et de dialogues.
+
+## Autres langues / Other languages
+
+À la première installation, une fenêtre demande la langue. Ensuite, choisissez-la dans `/coafr config` (boutons FR, DE, ES, RU, IT, PT) ou avec `/coafr langue de`, puis rechargez l'interface.
+
+| Langue | Textes de base de WoW | Contenu propre à CoA |
+|---|---|---|
+| Français | officiels (quêtes, objets, PNJ, sorts, dialogues…) | traduit à la main |
+| Deutsch | offiziell: Quests, Gegenstände, NPCs, Dialoge, Erfolge, Interface | nach und nach |
+| Español | oficial: misiones, objetos, PNJ, diálogos, logros, interfaz | poco a poco |
+| Русский | официально: задания, предметы, НИП, заклинания, диалоги, интерфейс (шрифт с кириллицей включён) | постепенно |
+| Italiano | interfaccia di WoW | poco a poco |
+| Português | interface, itens, PNJs, parte das missões | aos poucos |
+
+Les relevés et propositions envoyés depuis une autre langue servent à traduire le contenu de CoA dans cette langue.
 
 ## Aider à compléter la traduction
 
@@ -55,6 +80,8 @@ WTF\Account\<VOTRE_COMPTE>\SavedVariables\CoA_FR.lua
 ```
 
 Le relevé ne contient que des textes du jeu : ni mot de passe, ni information de compte, ni nom de personnage.
+
+Vous pouvez aussi **proposer vos propres traductions** : `/coafr proposer` affiche un à un les textes encore en anglais que vous avez croisés ; vos propositions partent avec le relevé.
 
 Vous avez vu une traduction fausse ou bizarre ? Ouvrez un ticket dans **Issues** avec une capture d'écran ou le texte exact.
 

@@ -1,5 +1,19 @@
 # Historique des versions
 
+## 1.4.0 — 15/12/2026
+
+- **Nouvelles langues** : allemand, espagnol, russe, italien et portugais, dans le même téléchargement (dossiers `CoA_FR_xxXX`, chargés seulement pour la langue choisie). Choix dans `/coafr config` ou avec `/coafr langue de`.
+  - Textes officiels de WoW : environ 200 000 en allemand et en espagnol, 235 000 en russe (avec les sorts), 59 000 en portugais, l'interface en italien.
+  - L'interface de l'addon est traduite dans les six langues.
+  - Russe : police avec l'alphabet cyrillique incluse.
+  - Le contenu propre à CoA sera traduit dans ces langues au fil des relevés.
+- **Choix de la langue à la première installation**, et icône de l'addon aux lettres de la langue (FR, DE, ES…).
+- **Salon de discussion par langue** (CoAFrancais, CoADeutsch, CoAEspanol, CoARusskiy, CoAItaliano, CoAPortugues), rejoint automatiquement ; `/coafr salon` pour le quitter ou le rejoindre.
+- **ALT** fait aussi revenir l'anglais dans les fenêtres de quêtes et de dialogues.
+- **Proposer une traduction** (`/coafr proposer`) : vos propositions partent avec le relevé.
+- **Lexique** (`/coafr lexique <mot>`) et **statistiques par catégorie** (`/coafr stats`).
+- Fenêtre **Quoi de neuf ?** à la première connexion après une mise à jour, et remerciements aux contributeurs (`/coafr merci`).
+
 ## 1.3.6 — 15/12/2026
 
 - Chevalier de Xoroth : arbre de talents presque complet (Feu démoniaque, Sang de démon, diablotins des flammes infernales, Pestilences, spécialisations Flammes infernales, Guerre et Défi).

@@ -2,6 +2,7 @@
 local _, ns = ...
 
 local NOM = "CoA_FR" .. StrezStyle.signature
+local T = ns.T
 
 -- Ce que l'on peut traduire ou non. Cle du reglage, libelle, explication.
 local GROUPES = {
@@ -25,9 +26,14 @@ local OPTIONS = {
     "Affiche en gris le nom d'origine sous la description. Pratique pour chercher sur un wiki ou à l'hôtel des ventes." },
   { "releve", "Noter les textes encore en anglais",
     "Sert à préparer les prochaines traductions. Le nom de votre personnage n'est pas noté." },
+  { "salon", "Rejoindre le salon de discussion de ma langue",
+    "Rejoint automatiquement un salon de discussion avec les autres joueurs qui utilisent l'addon dans la même langue." },
   { "minicarte", "Afficher le bouton de la minicarte",
     "Si vous le masquez, tapez /coafr config pour rouvrir cette fenêtre." },
 }
+
+-- Les libelles sont traduits au moment de l'affichage.
+local function L(def, i) return T(def[i]) end
 
 local function lire(cle, groupe)
   if groupe then return ns.reglages.groupes[cle] ~= false end
@@ -72,13 +78,13 @@ end
 local function bulleBouton(self)
   GameTooltip:SetOwner(self, "ANCHOR_LEFT")
   GameTooltip:AddDoubleLine(NOM, ns.VERSION, 1, 1, 1, 0.5, 0.5, 0.5)
-  GameTooltip:AddLine("Mise à jour du " .. ns.DateFr(ns.DATE), 0.7, 0.7, 0.7)
+  GameTooltip:AddLine(T("Mise à jour du %s", ns.DateFr(ns.DATE)) .. " — " .. ns.NomLangue(ns.langue), 0.7, 0.7, 0.7)
   local n = ns.NouvelleVersion()
-  if n then GameTooltip:AddLine("Nouvelle version " .. n.version .. " disponible !", 1, 0.82, 0) end
-  GameTooltip:AddLine(ns.reglages.actif and "Traduction activée" or "Traduction coupée", 1, 1, 1)
-  GameTooltip:AddLine("Clic gauche : réglages", 0.7, 0.7, 0.7)
-  GameTooltip:AddLine("Clic droit : activer ou couper", 0.7, 0.7, 0.7)
-  GameTooltip:AddLine("Glisser : déplacer le bouton", 0.7, 0.7, 0.7)
+  if n then GameTooltip:AddLine(T("Nouvelle version %s disponible !", n.version), 1, 0.82, 0) end
+  GameTooltip:AddLine(ns.reglages.actif and T("Traduction activée") or T("Traduction coupée"), 1, 1, 1)
+  GameTooltip:AddLine(T("Clic gauche : réglages"), 0.7, 0.7, 0.7)
+  GameTooltip:AddLine(T("Clic droit : activer ou couper"), 0.7, 0.7, 0.7)
+  GameTooltip:AddLine(T("Glisser : déplacer le bouton"), 0.7, 0.7, 0.7)
   GameTooltip:Show()
 end
 
@@ -94,6 +100,7 @@ local function creerBouton()
 
   local icone = bouton:CreateTexture(nil, "BACKGROUND")
   StrezStyle.Minicarte(bouton, icone, "fr")
+  icone:SetTexture(ns.Icone())
   bouton.icone = icone
 
   bouton:SetScript("OnClick", ns.Proteger(function(_, clic)
@@ -133,6 +140,7 @@ local function changer(cle, groupe, valeur)
     ns.reglages[cle] = valeur
   end
   if cle == "minicarte" then ns.MontrerBouton() end
+  if cle == "salon" then ns.Appeler("RejoindreSalon") end
   if valeur then
     ns.RevoirInterface()
   end
@@ -158,15 +166,15 @@ local function case(def, groupe, x, y)
   c:SetPoint("TOPLEFT", x, y)
   local t = c:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
   t:SetPoint("LEFT", c, "RIGHT", 2, 0)
-  t:SetText(def[2])
+  t:SetText(L(def, 2))
   c:SetHitRectInsets(0, -150, 0, 0)
   c:SetScript("OnClick", ns.Proteger(function(self)
     changer(def[1], groupe, self:GetChecked() and true or false)
   end))
   c:SetScript("OnEnter", ns.Proteger(function(self)
     GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-    GameTooltip:AddLine(def[2])
-    GameTooltip:AddLine(def[3], 1, 1, 1, true)
+    GameTooltip:AddLine(L(def, 2))
+    GameTooltip:AddLine(L(def, 3), 1, 1, 1, true)
     GameTooltip:Show()
   end))
   c:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -184,22 +192,41 @@ local function poussoir(nom, texte, largeur, x, action, y)
 end
 
 local function compter()
-  local n = 0
-  for _, liste in pairs(ns.textes) do
-    for _ in pairs(liste) do n = n + 1 end
+  local _, total = ns.Statistiques()
+  return total
+end
+
+-- Langue ---------------------------------------------------------------------
+
+function ns.ChoisirLangue(code)
+  code = (code or ""):lower()
+  for _, l in ipairs(ns.LANGUES) do
+    if code == l[1]:lower() or code == l[1]:sub(1, 2):lower() or code == l[2]:lower() then
+      if l[1] == (ns.reglages.langue or "frFR") then
+        DEFAULT_CHAT_FRAME:AddMessage("|cff66aaffCoA_FR|r : " .. T("langue déjà choisie : %s.", l[2]))
+        return
+      end
+      ns.reglages.langue = l[1]
+      StaticPopup_Show("COAFR_LANGUE", l[2])
+      rafraichir()
+      return
+    end
   end
-  return n
+  local noms = {}
+  for _, l in ipairs(ns.LANGUES) do noms[#noms + 1] = l[1]:sub(1, 2) .. " (" .. l[2] .. ")" end
+  DEFAULT_CHAT_FRAME:AddMessage("|cff66aaffCoA_FR|r : /coafr langue " .. table.concat(noms, ", "))
 end
 
 local function creerFenetre()
   local f = CreateFrame("Frame", "CoAFR_Reglages_Fenetre", UIParent)
   fenetre = f
   f:SetWidth(420)
-  f:SetHeight(524)
+  f:SetHeight(636)
   f:SetPoint("CENTER")
   f:SetFrameStrata("DIALOG")
   StrezStyle.Fond(f)
-  StrezStyle.Entete(f, 34, "fr")
+  StrezStyle.Entete(f, 34)
+  ns.IconeEntete(f, 34)
   f:SetMovable(true)
   f:SetClampedToScreen(true)
   f:EnableMouse(true)
@@ -215,32 +242,54 @@ local function creerFenetre()
   local entete = f:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
   entete:SetPoint("TOPLEFT", 44, -10)
   entete:SetTextColor(1, 1, 1)
-  entete:SetText(NOM .. " |cffa0a0a0— MAJ du " .. ns.DateFr(ns.DATE) .. "|r")
+  entete:SetText(NOM .. " |cffa0a0a0— " .. T("MAJ du %s", ns.DateFr(ns.DATE)) .. "|r")
 
   case({ "actif", "Activer la traduction", "Coupe ou remet toute la traduction." }, false, 24, -44)
 
-  titre("Ce qui est traduit", 26, -80)
+  -- Choix de la langue : un bouton par langue, la langue choisie en jade.
+  titre(T("Langue"), 26, -78)
+  f.langues = {}
+  for i, l in ipairs(ns.LANGUES) do
+    local b = CreateFrame("Button", "CoAFR_Langue_" .. l[1], f, "UIPanelButtonTemplate")
+    StrezStyle.Bouton(b)
+    b:SetWidth(58)
+    b:SetHeight(20)
+    b:SetPoint("TOPLEFT", 24 + (i - 1) * 62, -96)
+    b:SetText(l[1]:sub(1, 2):upper())
+    b:SetScript("OnClick", ns.Proteger(function() ns.ChoisirLangue(l[1]) end))
+    b:SetScript("OnEnter", function(self)
+      GameTooltip:SetOwner(self, "ANCHOR_TOP")
+      GameTooltip:AddLine(l[2])
+      GameTooltip:Show()
+    end)
+    b:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    f.langues[l[1]] = b
+  end
+
+  titre(T("Ce qui est traduit"), 26, -128)
   for i, def in ipairs(GROUPES) do
     local colonne = (i - 1) % 2
     local ligne = math.floor((i - 1) / 2)
-    case(def, true, 24 + colonne * 190, -98 - ligne * 24)
+    case(def, true, 24 + colonne * 190, -146 - ligne * 24)
   end
 
-  titre("Options", 26, -256)
+  titre(T("Options"), 26, -300)
   for i, def in ipairs(OPTIONS) do
-    case(def, false, 24, -274 - (i - 1) * 24)
+    case(def, false, 24, -318 - (i - 1) * 24)
   end
 
   f.infos = f:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
-  f.infos:SetPoint("TOPLEFT", 26, -382)
+  f.infos:SetPoint("TOPLEFT", 26, -444)
   f.infos:SetWidth(368)
   f.infos:SetJustifyH("LEFT")
 
-  poussoir("MiseAJour", "Vérifier les mises à jour", 190, 24, function() ns.Appeler("OuvrirMiseAJour") end, 50)
-  poussoir("Envoyer", "Envoyer mon relevé", 182, 218, function() ns.Appeler("OuvrirEnvoi") end, 50)
-  poussoir("Recharger", "Recharger l'interface", 160, 24, function() ReloadUI() end)
-  poussoir("Vider", "Vider le relevé", 120, 190, function() StaticPopup_Show("COAFR_VIDER") end)
-  poussoir("Fermer", "Fermer", 80, 316, function() f:Hide() end)
+  poussoir("Proposer", T("Proposer une traduction"), 190, 24, function() ns.Appeler("OuvrirPropositions") end, 80)
+  poussoir("Nouveautes", T("Quoi de neuf ?"), 182, 218, function() ns.Appeler("OuvrirNouveautes") end, 80)
+  poussoir("MiseAJour", T("Vérifier les mises à jour"), 190, 24, function() ns.Appeler("OuvrirMiseAJour") end, 50)
+  poussoir("Envoyer", T("Envoyer mon relevé"), 182, 218, function() ns.Appeler("OuvrirEnvoi") end, 50)
+  poussoir("Recharger", T("Recharger l'interface"), 160, 24, function() ReloadUI() end)
+  poussoir("Vider", T("Vider le relevé"), 120, 190, function() StaticPopup_Show("COAFR_VIDER") end)
+  poussoir("Fermer", T("Fermer"), 80, 316, function() f:Hide() end)
 
   local total = compter()
   function f.maj()
@@ -250,16 +299,28 @@ local function creerFenetre()
         if ns.reglages.actif then c.bouton:Enable() else c.bouton:Disable() end
       end
     end
-    local t = "Version " .. ns.VERSION .. " du " .. ns.DateFr(ns.DATE) .. ", " .. total .. " textes français.\n"
-      .. CoAFR_Releve.total .. " textes anglais relevés, " .. #ns.erreurs .. " erreur(s)."
+    local choisie = ns.reglages.langue or "frFR"
+    for code, b in pairs(f.langues) do
+      if code == choisie then
+        b:SetBackdropBorderColor(StrezStyle.jade[1], StrezStyle.jade[2], StrezStyle.jade[3], 1)
+      else
+        b:SetBackdropBorderColor(StrezStyle.trait[1], StrezStyle.trait[2], StrezStyle.trait[3], 1)
+      end
+    end
+    local t = T("Version %s du %s, %s textes traduits (%s).", ns.VERSION, ns.DateFr(ns.DATE), ns.Nombre(total), ns.NomLangue(ns.langue)) .. "\n"
+      .. T("%d textes anglais relevés, %d erreur(s).", CoAFR_Releve.total, #ns.erreurs)
+    if choisie ~= ns.langue then
+      t = t .. "\n|cffffd200" .. T("Rechargez l'interface pour passer en %s.", ns.NomLangue(choisie)) .. "|r"
+    end
     local n = ns.NouvelleVersion()
     if n then
-      t = t .. "\n|cffffd200Nouvelle version " .. n.version .. " disponible : cliquez sur « Vérifier les mises à jour ».|r"
+      t = t .. "\n|cffffd200" .. T("Nouvelle version %s disponible : cliquez sur « Vérifier les mises à jour ».", n.version) .. "|r"
     end
     if ns.conflit then
-      t = t .. "\n|cffff6060" .. ns.conflit .. " est aussi activé : décochez-le dans les AddOns.|r"
+      t = t .. "\n|cffff6060" .. T("%s est aussi activé : décochez-le dans les AddOns.", ns.conflit) .. "|r"
     end
-    f.infos:SetText(t .. "\n|cffa0a0a0Après avoir décoché une case, rechargez l'interface pour revoir l'anglais partout.|r")
+    t = t .. "\n|cffa0a0a0" .. T("Merci à : %s", ns.TexteMerci()) .. "|r"
+    f.infos:SetText(t .. "\n|cffa0a0a0" .. T("Après avoir décoché une case, rechargez l'interface pour revoir l'anglais partout.") .. "|r")
   end
   f:SetScript("OnShow", ns.Proteger(function() f.maj() end))
 end
@@ -272,9 +333,15 @@ end
 ns.ReglagesModifies = rafraichir
 
 ns.AuDemarrage(function()
+  StaticPopupDialogs["COAFR_LANGUE"] = {
+    text = T("Langue choisie : %s. Recharger l'interface maintenant pour l'appliquer ?"),
+    button1 = T("Recharger"), button2 = T("Plus tard"),
+    OnAccept = function() ReloadUI() end,
+    timeout = 0, whileDead = 1, hideOnEscape = 1,
+  }
   StaticPopupDialogs["COAFR_VIDER"] = {
-    text = "Vider le relevé des textes anglais ? Ceux qui n'ont pas encore été envoyés seront perdus.",
-    button1 = "Vider", button2 = "Annuler",
+    text = T("Vider le relevé des textes anglais ? Ceux qui n'ont pas encore été envoyés seront perdus."),
+    button1 = T("Vider"), button2 = T("Annuler"),
     OnAccept = function()
       CoAFR_Releve.textes, CoAFR_Releve.total = {}, 0
       rafraichir()
