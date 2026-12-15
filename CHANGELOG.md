@@ -1,5 +1,13 @@
 # Historique des versions
 
+## 1.3.5 — 15/12/2026
+
+- Cultiste : arbre de talents presque complet (talents, passifs de niveau, Présences, Tentacules, Folie et Démence, spécialisations Corruption, Cuirassé, Lame divine et Hérétique).
+- « Eldritch » harmonisé en « mystique » (Guérison mystique, Choc mystique…).
+- Hauts faits : sièges des capitales de l'Alliance, campagnes du Bois des Chants éternels et des Terres fantômes, points de vol de la Horde, Pics-Jumeaux.
+- Objets divers (Brumeffroi en lambeaux, Tabard adaptatif…) et Lune-d'argent.
+- 552 nouvelles traductions (8 044 au total).
+
 ## 1.3.4 — 14/12/2026
 
 - Infobulle de cible traduite : « Niveau N Race Classe (Joueur) », familiers, serviteurs, gardiens et montures des joueurs.
