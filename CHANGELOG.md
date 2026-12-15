@@ -1,5 +1,12 @@
 # Historique des versions
 
+## 1.3.6 — 15/12/2026
+
+- Chevalier de Xoroth : arbre de talents presque complet (Feu démoniaque, Sang de démon, diablotins des flammes infernales, Pestilences, spécialisations Flammes infernales, Guerre et Défi).
+- Quêtes de Dun Morogh (Kharanos, distillerie Tonnebière, robot Nylrisa) et du Voile d'hiver (Griffe-de-givre, Grincheux).
+- Objectifs de zones (Azshara, Maleterres, Gangrebois, Silithus, Berceau-de-l'Hiver), titres de quêtes, objets et recettes de fête.
+- 592 nouvelles traductions (8 658 au total).
+
 ## 1.3.5 — 15/12/2026
 
 - Cultiste : arbre de talents presque complet (talents, passifs de niveau, Présences, Tentacules, Folie et Démence, spécialisations Corruption, Cuirassé, Lame divine et Hérétique).
