@@ -1,5 +1,19 @@
 # CoA_FR — Conquest of Azeroth en français, par Strez
 
+> **🇬🇧 English** — **CoA_FR** translates **Conquest of Azeroth** (WoW 3.3.5a) into **French, German, Spanish, Russian, Italian and Portuguese**: quests, dialogues, tooltips, spells, items, achievements, zones and interface. Original WoW content uses **Blizzard's official translations**; CoA's own content (classes, talents, new quests) is translated by hand, in French first, then in other languages from player feedback.
+>
+> - **Download:** [⬇ CoA_FR.zip](https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez/raw/main/Telechargement/CoA_FR.zip) (always the latest version). Unzip into `Interface\AddOns\` and keep every `CoA_FR…` folder: only your language is loaded.
+> - **Choose your language** in the window shown on first launch, or later with `/coafr config` or `/coafr langue de` (`fr`, `de`, `es`, `ru`, `it`, `pt`).
+> - Hold **ALT** to see the original English text. Join other players of your language in the chat channel created by the addon (`/coafr salon`).
+> - Still English text? Suggest your translation in game with `/coafr proposer`, then send it with `/coafr envoyer`.
+>
+> - 🇩🇪 **Deutsch:** CoA auf Deutsch – Sprache mit `/coafr langue de` wählen.
+> - 🇪🇸 **Español:** CoA en español – elige el idioma con `/coafr langue es`.
+> - 🇷🇺 **Русский:** CoA на русском (шрифт с кириллицей включён) – выберите язык командой `/coafr langue ru`.
+> - 🇮🇹 **Italiano:** CoA in italiano – scegli la lingua con `/coafr langue it`.
+> - 🇧🇷 **Português:** CoA em português – escolha o idioma com `/coafr langue pt`.
+
+
 Addon de traduction française pour **Conquest of Azeroth** (serveur WoW 3.3.5a, client CoA).
 
 Il affiche le jeu en français : quêtes, dialogues, infobulles, sorts, objets, hauts faits, zones et interface. Il reprend les **textes officiels français de Blizzard** pour tout le contenu d'origine, et traduit à la main le **contenu propre à CoA** : classes, talents, objets et systèmes du serveur.
