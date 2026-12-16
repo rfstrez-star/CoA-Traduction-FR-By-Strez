@@ -13,6 +13,16 @@
 > - 🇮🇹 **Italiano:** CoA in italiano – scegli la lingua con `/coafr langue it`.
 > - 🇧🇷 **Português:** CoA em português – escolha o idioma com `/coafr langue pt`.
 
+![Le même journal de quêtes en français, en allemand et en russe](Images/langues.jpg)
+
+<p align="center">
+  <img src="Images/reglages_fr.jpg" alt="Réglages de CoA_FR en français" width="320">
+  <img src="Images/reglages_de.jpg" alt="CoA_FR-Einstellungen auf Deutsch" width="320">
+</p>
+<p align="center">
+  <img src="Images/infobulle_fr.jpg" alt="Infobulle d'un sort de CoA traduite en français" width="340">
+</p>
+
 
 Addon de traduction française pour **Conquest of Azeroth** (serveur WoW 3.3.5a, client CoA).
 
