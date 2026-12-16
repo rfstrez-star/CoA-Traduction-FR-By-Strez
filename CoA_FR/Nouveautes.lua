@@ -2,6 +2,7 @@
 local _, ns = ...
 ns.NOUVEAUTES = {
   frFR = {
+    "L'addon s'appelle désormais CoA Translate by Strez (le dossier reste CoA_FR).",
     "1.4.1 : classe Clerc du soleil et quêtes du domaine Cain (clairières de Tirisfal) traduites.",
     "Nouvelles langues : allemand, espagnol, russe, italien et portugais (boutons « Langue » dans /coafr config).",
     "Maintenez ALT : les fenêtres de quêtes et de dialogues repassent aussi en anglais.",
@@ -10,6 +11,7 @@ ns.NOUVEAUTES = {
     "Statistiques par catégorie : /coafr stats.",
   },
   deDE = {
+    "Das Addon heißt jetzt CoA Translate by Strez (der Ordner bleibt CoA_FR).",
     "Neu: Deutsch als Sprache von CoA_FR. Die Grundtexte von WoW sind offiziell übersetzt; die CoA-eigenen Texte folgen nach und nach.",
     "Halte ALT gedrückt: Quest- und Dialogfenster zeigen wieder das Englische.",
     "Schlage eigene Übersetzungen vor: /coafr proposer.",
@@ -17,6 +19,7 @@ ns.NOUVEAUTES = {
     "Statistik nach Kategorien: /coafr stats.",
   },
   esES = {
+    "El addon ahora se llama CoA Translate by Strez (la carpeta sigue siendo CoA_FR).",
     "Novedad: el español como idioma de CoA_FR. Los textos básicos de WoW tienen su traducción oficial; los textos propios de CoA llegarán poco a poco.",
     "Mantén ALT: las ventanas de misiones y diálogos vuelven al inglés.",
     "Propón tus propias traducciones: /coafr proposer.",
@@ -24,6 +27,7 @@ ns.NOUVEAUTES = {
     "Estadísticas por categoría: /coafr stats.",
   },
   ruRU = {
+    "Модификация теперь называется CoA Translate by Strez (папка по-прежнему CoA_FR).",
     "Новое: русский язык в CoA_FR. Основные тексты WoW переведены официально; собственные тексты CoA будут добавляться постепенно.",
     "Удерживайте ALT: окна заданий и диалогов снова показывают английский текст.",
     "Предлагайте свои переводы: /coafr proposer.",
@@ -31,6 +35,7 @@ ns.NOUVEAUTES = {
     "Статистика по категориям: /coafr stats.",
   },
   itIT = {
+    "L'addon ora si chiama CoA Translate by Strez (la cartella resta CoA_FR).",
     "Novità: l'italiano come lingua di CoA_FR. Per ora sono tradotte l'interfaccia di WoW e quella dell'addon; il resto arriverà poco a poco.",
     "Tieni premuto ALT: le finestre delle missioni e dei dialoghi tornano in inglese.",
     "Proponi le tue traduzioni: /coafr proposer.",
@@ -38,6 +43,7 @@ ns.NOUVEAUTES = {
     "Statistiche per categoria: /coafr stats.",
   },
   ptBR = {
+    "O addon agora se chama CoA Translate by Strez (a pasta continua CoA_FR).",
     "Novidade: português como idioma do CoA_FR. Já estão traduzidos a interface do WoW, itens, PNJs e parte das missões; o resto virá aos poucos.",
     "Segure ALT: as janelas de missões e diálogos voltam ao inglês.",
     "Sugira suas próprias traduções: /coafr proposer.",

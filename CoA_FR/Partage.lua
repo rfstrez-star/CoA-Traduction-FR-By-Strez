@@ -13,7 +13,7 @@ local TAILLE_PARTIE = 20000      -- caracteres par partie du releve
 local rang, dateFr, T = ns.RangVersion, ns.DateFr, ns.T
 
 local function dire(t)
-  DEFAULT_CHAT_FRAME:AddMessage("|cff66aaffCoA_FR|r : " .. t)
+  DEFAULT_CHAT_FRAME:AddMessage("|cff66aaffCoA Translate|r : " .. t)
 end
 
 -- Versions --------------------------------------------------------------------

@@ -1,6 +1,6 @@
-# CoA_FR — Conquest of Azeroth en français, par Strez
+# CoA Translate by Strez — Conquest of Azeroth en français (et en 5 autres langues)
 
-> **🇬🇧 English** — **CoA_FR** translates **Conquest of Azeroth** (WoW 3.3.5a) into **French, German, Spanish, Russian, Italian and Portuguese**: quests, dialogues, tooltips, spells, items, achievements, zones and interface. Original WoW content uses **Blizzard's official translations**; CoA's own content (classes, talents, new quests) is translated by hand, in French first, then in other languages from player feedback.
+> **🇬🇧 English** — **CoA Translate by Strez** (folder `CoA_FR`) translates **Conquest of Azeroth** (WoW 3.3.5a) into **French, German, Spanish, Russian, Italian and Portuguese**: quests, dialogues, tooltips, spells, items, achievements, zones and interface. Original WoW content uses **Blizzard's official translations**; CoA's own content (classes, talents, new quests) is translated by hand, in French first, then in other languages from player feedback.
 >
 > - **Download:** [⬇ CoA_FR.zip](https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez/raw/main/Telechargement/CoA_FR.zip) (always the latest version). Unzip into `Interface\AddOns\` and keep every `CoA_FR…` folder: only your language is loaded.
 > - **Choose your language** in the window shown on first launch, or later with `/coafr config` or `/coafr langue de` (`fr`, `de`, `es`, `ru`, `it`, `pt`).
@@ -24,7 +24,7 @@
 </p>
 
 
-Addon de traduction française pour **Conquest of Azeroth** (serveur WoW 3.3.5a, client CoA).
+Addon de traduction (anciennement « CoA_FR », le dossier garde ce nom) pour **Conquest of Azeroth** (serveur WoW 3.3.5a, client CoA).
 
 Il affiche le jeu en français : quêtes, dialogues, infobulles, sorts, objets, hauts faits, zones et interface. Il reprend les **textes officiels français de Blizzard** pour tout le contenu d'origine, et traduit à la main le **contenu propre à CoA** : classes, talents, objets et systèmes du serveur.
 
@@ -40,7 +40,7 @@ Il affiche le jeu en français : quêtes, dialogues, infobulles, sorts, objets, 
    `D:\ascension\CoA\CoA2\Interface\AddOns\`
    Vous devez obtenir `Interface\AddOns\CoA_FR\CoA_FR.toc` (pas de dossier en double comme `CoA_FR\CoA_FR\`).
    Le zip contient aussi les dossiers des autres langues (`CoA_FR_deDE`, `CoA_FR_esES`…) : gardez-les, ils ne sont chargés que si vous choisissez leur langue.
-3. Lancez le jeu et vérifiez que **CoA_FR by Strez** est coché dans la liste des addons de l'écran de sélection des personnages.
+3. Lancez le jeu et vérifiez que **CoA Translate by Strez** est coché dans la liste des addons de l'écran de sélection des personnages.
 
 > N'utilisez pas le bouton vert « Code → Download ZIP » : il contient tout le dépôt. Prenez le lien ci-dessus.
 

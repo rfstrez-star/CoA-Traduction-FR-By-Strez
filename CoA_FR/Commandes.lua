@@ -3,7 +3,7 @@ local _, ns = ...
 local T = ns.T
 
 local function dire(t)
-  DEFAULT_CHAT_FRAME:AddMessage("|cff66aaffCoA_FR|r : " .. t)
+  DEFAULT_CHAT_FRAME:AddMessage("|cff66aaffCoA Translate|r : " .. t)
 end
 
 local actions = {}

@@ -4,7 +4,7 @@
 local _, ns = ...
 CoAFR = ns
 
-ns.VERSION = "1.4.1"
+ns.VERSION = "1.4.2"
 ns.DATE = "2026-12-16"     -- date de la derniere mise a jour (AAAA-MM-JJ)
 ns.MAX_RELEVE = 20000
 ns.textes = {}     -- [categorie][cle anglaise] = francais
@@ -153,7 +153,7 @@ end
 -- jour n'est charge qu'au lancement du jeu, pas par /reload.
 function ns.Appeler(nom)
   if ns[nom] then return ns[nom]() end
-  DEFAULT_CHAT_FRAME:AddMessage("|cff66aaffCoA_FR|r : |cffff6060fermez complètement le jeu et relancez-le|r pour terminer la mise à jour de l'addon (/reload ne suffit pas).")
+  DEFAULT_CHAT_FRAME:AddMessage("|cff66aaffCoA Translate|r : |cffff6060fermez complètement le jeu et relancez-le|r pour terminer la mise à jour de l'addon (/reload ne suffit pas).")
 end
 
 function ns.AuDemarrage(fn)

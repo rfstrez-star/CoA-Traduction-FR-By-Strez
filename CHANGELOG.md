@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 1.4.2 — 16/12/2026
+
+- L'addon s'appelle désormais **CoA Translate by Strez**, plus parlant pour les joueurs des autres langues. Le dossier reste `CoA_FR` : rien à changer dans l'installation, réglages et relevé conservés.
+
 ## 1.4.1 — 16/12/2026
 
 - Clerc du soleil : Vœux, Aube, Dévotions, Maillets, Invocation solaire, Puissance solaire.

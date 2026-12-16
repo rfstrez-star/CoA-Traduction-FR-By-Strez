@@ -3,7 +3,7 @@ local _, ns = ...
 local T = ns.T
 
 local function dire(t)
-  DEFAULT_CHAT_FRAME:AddMessage("|cff66aaffCoA_FR|r : " .. t)
+  DEFAULT_CHAT_FRAME:AddMessage("|cff66aaffCoA Translate|r : " .. t)
 end
 
 -- Remerciements : joueurs qui ont envoye leur releve ou propose des traductions.
@@ -312,7 +312,7 @@ local choix
 
 function ns.OuvrirChoixLangue()
   if not choix then
-    choix = ns.UI.fenetre("CoAFR_ChoixLangue", "CoA_FR", 340, 330)
+    choix = ns.UI.fenetre("CoAFR_ChoixLangue", "CoA Translate", 340, 330)
     local t = choix:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
     t:SetPoint("TOPLEFT", 20, -44)
     t:SetWidth(300)

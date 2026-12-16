@@ -1,7 +1,7 @@
 -- Bouton de minicarte et fenetre de reglages.
 local _, ns = ...
 
-local NOM = "CoA_FR" .. StrezStyle.signature
+local NOM = "CoA Translate" .. StrezStyle.signature
 local T = ns.T
 
 -- Ce que l'on peut traduire ou non. Cle du reglage, libelle, explication.
@@ -203,7 +203,7 @@ function ns.ChoisirLangue(code)
   for _, l in ipairs(ns.LANGUES) do
     if code == l[1]:lower() or code == l[1]:sub(1, 2):lower() or code == l[2]:lower() then
       if l[1] == (ns.reglages.langue or "frFR") then
-        DEFAULT_CHAT_FRAME:AddMessage("|cff66aaffCoA_FR|r : " .. T("langue déjà choisie : %s.", l[2]))
+        DEFAULT_CHAT_FRAME:AddMessage("|cff66aaffCoA Translate|r : " .. T("langue déjà choisie : %s.", l[2]))
         return
       end
       ns.reglages.langue = l[1]
@@ -214,7 +214,7 @@ function ns.ChoisirLangue(code)
   end
   local noms = {}
   for _, l in ipairs(ns.LANGUES) do noms[#noms + 1] = l[1]:sub(1, 2) .. " (" .. l[2] .. ")" end
-  DEFAULT_CHAT_FRAME:AddMessage("|cff66aaffCoA_FR|r : /coafr langue " .. table.concat(noms, ", "))
+  DEFAULT_CHAT_FRAME:AddMessage("|cff66aaffCoA Translate|r : /coafr langue " .. table.concat(noms, ", "))
 end
 
 local function creerFenetre()
