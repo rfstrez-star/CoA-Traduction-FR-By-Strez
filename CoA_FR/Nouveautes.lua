@@ -2,6 +2,7 @@
 local _, ns = ...
 ns.NOUVEAUTES = {
   frFR = {
+    "1.4.1 : classe Clerc du soleil et quêtes du domaine Cain (clairières de Tirisfal) traduites.",
     "Nouvelles langues : allemand, espagnol, russe, italien et portugais (boutons « Langue » dans /coafr config).",
     "Maintenez ALT : les fenêtres de quêtes et de dialogues repassent aussi en anglais.",
     "Proposez vos propres traductions : /coafr proposer.",

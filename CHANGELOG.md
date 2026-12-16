@@ -1,5 +1,12 @@
 # Historique des versions
 
+## 1.4.1 — 16/12/2026
+
+- Clerc du soleil : Vœux, Aube, Dévotions, Maillets, Invocation solaire, Puissance solaire.
+- Quêtes du Glas et du domaine de la famille Cain (clairières de Tirisfal) : Ligue de l'Héritage, Riscell Cain, l'apothicaire Flemer, la crypte et le laboratoire de Priscilla.
+- Objets, PNJ et répliques de ces zones.
+- 408 nouvelles traductions (9 098 au total).
+
 ## 1.4.0 — 15/12/2026
 
 - **Nouvelles langues** : allemand, espagnol, russe, italien et portugais, dans le même téléchargement (dossiers `CoA_FR_xxXX`, chargés seulement pour la langue choisie). Choix dans `/coafr config` ou avec `/coafr langue de`.
