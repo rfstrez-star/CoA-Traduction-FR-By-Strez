@@ -1,5 +1,14 @@
 # Historique des versions
 
+## 1.4.5 — 17/12/2026
+
+- Fenêtre de discussion traduite : noms des onglets (Général, Journal de combat), menu du clic droit, fenêtre Réglages, « Dire : » dans la zone de saisie, « X dit : / crie : / chuchote : » dans les messages, annonces des files de champ de bataille.
+- Fenêtres de raid (texte, recherche de raid) et Joueur contre joueur (points d'honneur, rang de gloire, règles JcJ, donjons mythiques+), désormais traduites.
+- Collections de DragonUI (montures, mascottes) traduites, garde-robe (environ 300 noms d'armes), étapes de la Voie de la Descension.
+- Nouvelle commande `/coafr fenetres` : note pendant 3 secondes tous les textes des fenêtres ouvertes pour compléter la traduction.
+- Autres langues : textes de la discussion, des fenêtres de raid, JcJ et donjons traduits en allemand, espagnol, russe, italien et portugais.
+- 480 nouvelles traductions (10 222 au total en français).
+
 ## 1.4.4 — 17/12/2026
 
 - Clerc du soleil : le reste des talents (Forme sacrée, Lever et Coucher du soleil, Marques brûlantes, Rayon de soleil, Lances de gloire, Appel de la Val'kyr, Pendentif du soleil, Tempête solaire…).

@@ -4,7 +4,7 @@
 local _, ns = ...
 CoAFR = ns
 
-ns.VERSION = "1.4.4"
+ns.VERSION = "1.4.5"
 ns.DATE = "2026-12-17"     -- date de la derniere mise a jour (AAAA-MM-JJ)
 ns.MAX_RELEVE = 20000
 ns.textes = {}     -- [categorie][cle anglaise] = francais

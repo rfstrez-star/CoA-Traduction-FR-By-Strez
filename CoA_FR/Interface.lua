@@ -8,7 +8,7 @@ local _, ns = ...
 -- deja geres ailleurs, et boutons dont le jeu relit le texte pour agir.
 local EXCLUS = {
   "^ChatFrame", "^GeneralDock", "^DropDownList", "Tooltip", "^PlayerFrame",
-  "^TargetFrame", "^FocusFrame", "^PartyMember", "^Raid", "^CompactRaid", "^PetFrame",
+  "^TargetFrame", "^FocusFrame", "^PartyMember", "^RaidGroup", "^RaidPullout", "^RaidClass", "^RaidWarning", "^RaidBoss", "^CompactRaid", "^PetFrame",
   "^Boss%d", "^Arena", "^Buff", "^TemporaryEnchant", "^WatchFrame", "^QuestInfo",
   "^QuestLogScrollFrame", "^QuestFrame", "^GossipFrame", "^ItemTextFrame", "^NamePlate",
   "^Minimap", "^ZoneText", "^SubZone", "^UIErrors", "^CastingBar", "ActionButton",
@@ -17,6 +17,8 @@ local EXCLUS = {
   "^Postal", "^Bagnon", "^DragonUI", "^JetonsBazar", "^AscensionFR", "^CoABuff",
   "^HealBot", "^_detalhes", "^CoAFR", "^Lib", "^RaidCheck", "^Inventaire",
 }
+-- Fenetres d'autres addons qu'on traduit quand meme (collections de DragonUI…).
+local PERMIS = { "^DragonUICollections" }
 -- Traduit mais jamais note : des noms de joueurs peuvent s'y trouver.
 local PRIVES = {
   "friend", "guild", "mail", "inbox", "tradeframe", "inspect", "auction", "popup",
@@ -42,8 +44,12 @@ function ns.SorteDeCadre(cadre)
   if TYPES_EXCLUS[cadre:GetObjectType()] then
     sorte = "exclu"
   elseif nom then
+    local permis = false
+    for _, motif in ipairs(PERMIS) do
+      if nom:find(motif) then permis = true end
+    end
     for _, motif in ipairs(EXCLUS) do
-      if nom:find(motif) then sorte = "exclu" end
+      if not permis and nom:find(motif) then sorte = "exclu" end
     end
     if sorte == "normal" then
       local bas = nom:lower()
@@ -146,7 +152,7 @@ function visiter(cadre, profondeur, prive)
   local sorte = ns.SorteDeCadre(cadre)
   if sorte == "exclu" then return end
   prive = prive or sorte == "prive"
-  ns.muet = prive
+  ns.muet = prive and not ns.toutNoter
   textes(cadre:GetRegions())
   enfants(profondeur + 1, prive, cadre:GetChildren())
 end

@@ -13,9 +13,10 @@ actions.minimap = function()
   ns.MontrerBouton()
   dire(ns.reglages.minicarte and T("bouton affiché.") or T("bouton masqué."))
 end
-actions.on = function() ns.reglages.actif = true; ns.RevoirInterface(); dire(T("traduction activée.")) end
+actions.on = function() ns.reglages.actif = true; ns.RevoirInterface(); if ns.RafraichirOnglets then ns.RafraichirOnglets() end; dire(T("traduction activée.")) end
 actions.off = function()
   ns.reglages.actif = false
+  if ns.RafraichirOnglets then ns.RafraichirOnglets() end
   dire(T("traduction coupée. Rouvrez les fenêtres pour revoir l'anglais."))
 end
 actions["releve on"] = function() ns.reglages.releve = true; dire(T("relevé activé.")) end
@@ -39,6 +40,23 @@ actions.stats = function()
     dire(T("fenêtres introuvables : %s", table.concat(ns.absents, ", ")))
   end
   dire(T("%d erreur(s).", #ns.erreurs))
+end
+-- Note pendant 3 secondes tous les textes des fenetres ouvertes, meme celles
+-- qu'on ne note jamais d'habitude (pour completer la traduction a la demande).
+actions.fenetres = function()
+  local avant = CoAFR_Releve.total
+  ns.toutNoter = true
+  ns.RevoirInterface()
+  local f, duree = CreateFrame("Frame"), 0
+  f:SetScript("OnUpdate", function(self, e)
+    duree = duree + e
+    ns.Proteger(ns.PasserInterface)()
+    if duree > 3 then
+      self:SetScript("OnUpdate", nil)
+      ns.toutNoter = false
+      dire(T("%d nouveaux textes notés dans les fenêtres ouvertes.", CoAFR_Releve.total - avant))
+    end
+  end)
 end
 actions.erreurs = function()
   if #ns.erreurs == 0 then dire(T("aucune erreur.")) end
@@ -68,6 +86,6 @@ SlashCmdList["COAFR"] = function(msg)
   elseif verbe and avecMot[verbe:lower()] then
     avecMot[verbe:lower()](reste)
   else
-    dire("/coafr config, langue, salon, proposer, lexique <" .. T("mot") .. ">, stats, nouveautes, merci, maj, envoyer, minimap, on, off, erreurs, releve on, releve off, vider")
+    dire("/coafr config, langue, salon, proposer, lexique <" .. T("mot") .. ">, stats, nouveautes, merci, maj, envoyer, minimap, on, off, erreurs, fenetres, releve on, releve off, vider")
   end
 end

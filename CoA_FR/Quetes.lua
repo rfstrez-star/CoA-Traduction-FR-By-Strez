@@ -21,6 +21,7 @@ local function detail()
   ns.Poser("QuestInfoObjectivesText", "quete")
   ns.Poser("QuestInfoRewardText", "quete")
   ns.Poser("QuestInfoGroupSize", "interface")
+  ns.Poser("QuestInfoXPFrameReceiveText", "interface")
   for i = 1, 20 do ns.Poser("QuestInfoObjective" .. i, "objectif") end
   for i = 1, 10 do ns.Poser("QuestInfoItem" .. i .. "Name", "objet") end
 end
@@ -44,7 +45,10 @@ end
 local function journal()
   local liste = QuestLogScrollFrame and QuestLogScrollFrame.buttons
   for _, b in ipairs(liste or {}) do
-    if b:IsShown() then ns.Poser(b, "quete") end
+    if b:IsShown() then
+      ns.Poser(b, "quete")
+      if b.tag then ns.Poser(b.tag, "interface") end
+    end
   end
 end
 

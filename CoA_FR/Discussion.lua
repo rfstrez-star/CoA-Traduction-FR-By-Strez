@@ -108,6 +108,22 @@ function ns.TraduireMessage(message)
   end
 end
 
+-- Annonce des files de champ de bataille du serveur :
+-- « [BG Queue Announcer]: Random Battleground -- [10-59] [1/2] ».
+local ANNONCEUR = "BG Queue Announcer"
+function ns.TraduireAnnonce(message)
+  local a, b = message:find(ANNONCEUR, 1, true)
+  if not a then return message end
+  local reste = message:sub(b + 1):gsub("^([^:]*:%s*)(.-)(%s+%-%-%s+)", function(debut, nom, sep)
+    local avant = ns.muet
+    ns.muet = true
+    local fr = ns.Traduire(nom, "zone") or ns.Traduire(nom, "interface") or nom
+    ns.muet = avant
+    return debut .. fr .. sep
+  end)
+  return message:sub(1, a - 1) .. ns.T("Annonce JcJ") .. reste
+end
+
 -- Branchement ------------------------------------------------------------------
 
 local function actif()
@@ -118,7 +134,8 @@ local function filtre(systeme)
   return function(_, _, message, ...)
     if not actif() or type(message) ~= "string" then return false end
     local ok, fr = pcall(function()
-      local m = systeme and ns.TraduireMessage(message) or message
+      local m = ns.TraduireAnnonce(message)
+      if m == message and systeme then m = ns.TraduireMessage(message) or message end
       return ns.TraduireLiens(m)
     end)
     if ok and fr ~= message then return false, fr, ... end

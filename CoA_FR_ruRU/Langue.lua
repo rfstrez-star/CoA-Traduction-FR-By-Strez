@@ -141,6 +141,8 @@ L["Rejoindre le salon de discussion de ma langue"] = "Входить в кана
 L["Rejoint automatiquement un salon de discussion avec les autres joueurs qui utilisent l'addon dans la même langue."] = "Автоматически подключает к каналу чата с другими игроками, которые используют модификацию на том же языке."
 L["vous avez rejoint le salon %s : tapez /%d pour y parler."] = "вы вошли в канал %s: введите /%d, чтобы писать в нём."
 L["salon de discussion quitté."] = "вы вышли из канала чата."
+L["%d nouveaux textes notés dans les fenêtres ouvertes."] = "Записано новых текстов в открытых окнах: %d."
+L["Annonce JcJ"] = "Объявление PvP"
 ns.mots.a = " – "
 ns.mots.recharge = " (восстановление: %s %s)"
 ns.mots.unites = { ["sec"] = "сек.", ["secs"] = "сек.", ["second"] = "сек.", ["seconds"] = "сек.", ["min"] = "мин.", ["mins"] = "мин.", ["minute"] = "мин.", ["minutes"] = "мин.", ["hour"] = "ч.", ["hours"] = "ч.", ["hr"] = "ч.", ["hrs"] = "ч.", ["day"] = "дн.", ["days"] = "дн." }

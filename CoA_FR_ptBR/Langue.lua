@@ -141,6 +141,8 @@ L["Rejoindre le salon de discussion de ma langue"] = "Entrar no canal de bate-pa
 L["Rejoint automatiquement un salon de discussion avec les autres joueurs qui utilisent l'addon dans la même langue."] = "Entra automaticamente num canal de bate-papo com os outros jogadores que usam o addon no mesmo idioma."
 L["vous avez rejoint le salon %s : tapez /%d pour y parler."] = "você entrou no canal %s: digite /%d para falar nele."
 L["salon de discussion quitté."] = "você saiu do canal de bate-papo."
+L["%d nouveaux textes notés dans les fenêtres ouvertes."] = "%d novos textos anotados nas janelas abertas."
+L["Annonce JcJ"] = "Aviso JxJ"
 ns.mots.a = " a "
 ns.mots.recharge = " (%s %s de recarga)"
 ns.mots.unites = { ["sec"] = "s", ["secs"] = "s", ["second"] = "s", ["seconds"] = "s", ["min"] = "min", ["mins"] = "min", ["minute"] = "min", ["minutes"] = "min", ["hour"] = "h", ["hours"] = "h", ["hr"] = "h", ["hrs"] = "h", ["day"] = "dia(s)", ["days"] = "dia(s)" }

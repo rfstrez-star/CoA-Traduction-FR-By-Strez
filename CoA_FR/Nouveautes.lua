@@ -2,6 +2,7 @@
 local _, ns = ...
 ns.NOUVEAUTES = {
   frFR = {
+    "1.4.5 : discussion traduite (onglets, menu du clic droit, réglages, « Dire : », « X dit : », annonces JcJ), fenêtres de raid, JcJ, montures et garde-robe ; nouvelle commande /coafr fenetres.",
     "1.4.4 : fin des talents du Clerc du soleil, potions et tomes de la Tempête de mana, quêtes de la loge des Maçons à Brill.",
     "1.4.3 : talents du Clerc du soleil (Séraphin, Aube, Marteau des rois…) et sermon de la prêtresse noire Ashara.",
     "L'addon s'appelle désormais CoA Translate by Strez (le dossier reste CoA_FR).",
@@ -13,6 +14,7 @@ ns.NOUVEAUTES = {
     "Statistiques par catégorie : /coafr stats.",
   },
   deDE = {
+    "1.4.5: Chat übersetzt (Reiter, Rechtsklickmenü, Einstellungen, „Sagen:“, „X sagt:“, PvP-Ansagen), dazu Schlachtzugs-, PvP- und Reittierfenster; neuer Befehl /coafr fenetres.",
     "Das Addon heißt jetzt CoA Translate by Strez (der Ordner bleibt CoA_FR).",
     "Neu: Deutsch als Sprache von CoA_FR. Die Grundtexte von WoW sind offiziell übersetzt; die CoA-eigenen Texte folgen nach und nach.",
     "Halte ALT gedrückt: Quest- und Dialogfenster zeigen wieder das Englische.",
@@ -21,6 +23,7 @@ ns.NOUVEAUTES = {
     "Statistik nach Kategorien: /coafr stats.",
   },
   esES = {
+    "1.4.5: chat traducido (pestañas, menú del clic derecho, ajustes, «Decir:», «X dice:», avisos JcJ), ventanas de banda, JcJ y monturas; nuevo comando /coafr fenetres.",
     "El addon ahora se llama CoA Translate by Strez (la carpeta sigue siendo CoA_FR).",
     "Novedad: el español como idioma de CoA_FR. Los textos básicos de WoW tienen su traducción oficial; los textos propios de CoA llegarán poco a poco.",
     "Mantén ALT: las ventanas de misiones y diálogos vuelven al inglés.",
@@ -29,6 +32,7 @@ ns.NOUVEAUTES = {
     "Estadísticas por categoría: /coafr stats.",
   },
   ruRU = {
+    "1.4.5: переведён чат (вкладки, меню правой кнопки, настройки, «Сказать:», «X говорит:», объявления PvP), окна рейда, PvP и транспорта; новая команда /coafr fenetres.",
     "Модификация теперь называется CoA Translate by Strez (папка по-прежнему CoA_FR).",
     "Новое: русский язык в CoA_FR. Основные тексты WoW переведены официально; собственные тексты CoA будут добавляться постепенно.",
     "Удерживайте ALT: окна заданий и диалогов снова показывают английский текст.",
@@ -37,6 +41,7 @@ ns.NOUVEAUTES = {
     "Статистика по категориям: /coafr stats.",
   },
   itIT = {
+    "1.4.5: chat tradotta (schede, menu del clic destro, impostazioni, «Dici:», «X dice:», annunci PvP), finestre di incursione, PvP e cavalcature; nuovo comando /coafr fenetres.",
     "L'addon ora si chiama CoA Translate by Strez (la cartella resta CoA_FR).",
     "Novità: l'italiano come lingua di CoA_FR. Per ora sono tradotte l'interfaccia di WoW e quella dell'addon; il resto arriverà poco a poco.",
     "Tieni premuto ALT: le finestre delle missioni e dei dialoghi tornano in inglese.",
@@ -45,6 +50,7 @@ ns.NOUVEAUTES = {
     "Statistiche per categoria: /coafr stats.",
   },
   ptBR = {
+    "1.4.5: chat traduzido (abas, menu do clique direito, configurações, “Diz:”, “X diz:”, avisos JxJ), janelas de raide, JxJ e montarias; novo comando /coafr fenetres.",
     "O addon agora se chama CoA Translate by Strez (a pasta continua CoA_FR).",
     "Novidade: português como idioma do CoA_FR. Já estão traduzidos a interface do WoW, itens, PNJs e parte das missões; o resto virá aos poucos.",
     "Segure ALT: as janelas de missões e diálogos voltam ao inglês.",

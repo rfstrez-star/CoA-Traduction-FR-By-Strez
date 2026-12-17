@@ -72,6 +72,7 @@ function ns.Basculer()
   if ns.reglages.actif then
     ns.RevoirInterface()
   end
+  if ns.RafraichirOnglets then ns.RafraichirOnglets() end
   rafraichir()
 end
 

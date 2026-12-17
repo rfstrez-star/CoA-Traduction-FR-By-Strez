@@ -2,7 +2,7 @@
 ## Title: CoA Translate by |cff35d0a5Strez|r |cffa0a0a0- Deutsch|r
 ## Author: Strez
 ## Notes: Deutsches Sprachpaket für CoA_FR. Muss aktiviert bleiben, wird nur geladen, wenn Deutsch gewählt ist.
-## Version: 1.4.4
+## Version: 1.4.5
 ## Dependencies: CoA_FR
 ## LoadOnDemand: 1
 
@@ -25,3 +25,4 @@ Donnees\O_pnj2.lua
 Donnees\O_quete1.lua
 Donnees\O_quete2.lua
 Donnees\O_zone1.lua
+Donnees\Auto.lua
