@@ -1,5 +1,13 @@
 # Historique des versions
 
+## 1.4.4 — 17/12/2026
+
+- Clerc du soleil : le reste des talents (Forme sacrée, Lever et Coucher du soleil, Marques brûlantes, Rayon de soleil, Lances de gloire, Appel de la Val'kyr, Pendentif du soleil, Tempête solaire…).
+- Tempête de mana : potions, flacons et tomes de sorts.
+- Quêtes de la loge des Maçons à Brill : « Réputation immaculée », « Voici la justice », « Semer la pagaille ».
+- Pierres de retraite, boutique et bazar de Tiraxis.
+- 431 nouvelles traductions (9 754 au total).
+
 ## 1.4.3 — 17/12/2026
 
 - Clerc du soleil : la suite des talents (Séraphin, Aube, Aurore et crépuscule, Marteau des rois, Rayonnement, Présence angélique, Invocations solaires, Point-du-jour…).

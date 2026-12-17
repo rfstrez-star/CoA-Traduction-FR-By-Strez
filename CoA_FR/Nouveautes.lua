@@ -2,6 +2,7 @@
 local _, ns = ...
 ns.NOUVEAUTES = {
   frFR = {
+    "1.4.4 : fin des talents du Clerc du soleil, potions et tomes de la Tempête de mana, quêtes de la loge des Maçons à Brill.",
     "1.4.3 : talents du Clerc du soleil (Séraphin, Aube, Marteau des rois…) et sermon de la prêtresse noire Ashara.",
     "L'addon s'appelle désormais CoA Translate by Strez (le dossier reste CoA_FR).",
     "1.4.1 : classe Clerc du soleil et quêtes du domaine Cain (clairières de Tirisfal) traduites.",
