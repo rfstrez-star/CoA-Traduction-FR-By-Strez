@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 1.4.3 — 17/12/2026
+
+- Clerc du soleil : la suite des talents (Séraphin, Aube, Aurore et crépuscule, Marteau des rois, Rayonnement, Présence angélique, Invocations solaires, Point-du-jour…).
+- Sermon de la prêtresse noire Ashara (culte de l'Ombre oubliée), courriers du Voile d'hiver, messages d'accueil du serveur.
+- 195 nouvelles traductions (9 303 au total).
+
 ## 1.4.2 — 16/12/2026
 
 - L'addon s'appelle désormais **CoA Translate by Strez**, plus parlant pour les joueurs des autres langues. Le dossier reste `CoA_FR` : rien à changer dans l'installation, réglages et relevé conservés.
