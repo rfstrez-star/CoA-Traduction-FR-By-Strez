@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 1.4.6 — 18/12/2026
+
+- Italien : tout le contenu propre à Conquest of Azeroth est traduit (quêtes, sorts, objets, lieux, PNJ, dialogues, infobulles, interface).
+- Allemand, espagnol et portugais : quêtes et noms de sorts, d'objets, de lieux et de PNJ traduits. Russe : noms traduits et une partie des quêtes. Le reste (dialogues, infobulles, interface) suivra.
+- Français : quête « La nature de la liberté » (moulins d'Agamand) et nouveaux objets et sorts.
+
 ## 1.4.5 — 17/12/2026
 
 - Fenêtre de discussion traduite : noms des onglets (Général, Journal de combat), menu du clic droit, fenêtre Réglages, « Dire : » dans la zone de saisie, « X dit : / crie : / chuchote : » dans les messages, annonces des files de champ de bataille.

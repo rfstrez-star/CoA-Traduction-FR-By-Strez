@@ -2,7 +2,7 @@
 ## Title: CoA Translate by |cff35d0a5Strez|r |cffa0a0a0- Deutsch|r
 ## Author: Strez
 ## Notes: Deutsches Sprachpaket für CoA_FR. Muss aktiviert bleiben, wird nur geladen, wenn Deutsch gewählt ist.
-## Version: 1.4.5
+## Version: 1.4.6
 ## Dependencies: CoA_FR
 ## LoadOnDemand: 1
 
