@@ -138,6 +138,13 @@ Vous avez vu une traduction fausse ou bizarre ? Ouvrez un ticket dans **Issues**
 
 Une question, un problème, une idée ? Écrivez à **addons.coa.strez@gmail.com**, ou ouvrez un ticket dans l'onglet **[Issues](../../issues)**.
 
+Nos autres addons CoA :
+
+- [Stones of Retreat CoA](https://github.com/rfstrez-star/Stones-of-Retreat-CoA) : pierres de retraite / Stones of Retreat
+- [CoA Translate by Strez](https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez) : traduction du jeu (FR, DE, ES, RU, IT, PT) / game translation
+- [Bazaar Token / Jetons du Bazar](https://github.com/rfstrez-star/Jetons-du-Bazar-CoA) : suivi des jetons du Bazar / Bazaar token tracker
+- [Tous les dépôts / All repositories](https://github.com/rfstrez-star?tab=repositories)
+
 ## Crédits
 
 - Addon et traductions CoA : **Strez**
