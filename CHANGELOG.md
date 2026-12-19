@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 1.4.11 — 19/12/2026
+
+- Traductions : nouvelle classe Rôdeur (débuts taurens au camp Narache, quêtes du faucon de Nawat, techniques Avantage, Prise à revers, Fléchette toxique…), fiche du personnage (défense, esquive, parade, blocage, résistances), compteurs de combat, hauts faits JcJ et « Premier du royaume ! » de la Marche de l'Ouest (12 108 textes au total en français).
+
 ## 1.4.10 — 19/12/2026
 
 - **Installateur Windows** (`Telechargement/CoA_Translate_Installateur.exe`) : trouve le jeu, choix de la langue au premier lancement (programme et traduction), installation et mises à jour en ne téléchargeant que les fichiers modifiés, réglage de la langue dans le jeu, envoi du relevé, installation des autres addons de Strez, crédits et contact. Interface en 6 langues.

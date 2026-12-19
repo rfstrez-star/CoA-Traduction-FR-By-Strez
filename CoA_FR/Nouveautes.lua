@@ -2,6 +2,7 @@
 local _, ns = ...
 ns.NOUVEAUTES = {
   frFR = {
+    "1.4.11 : nouvelle classe Rôdeur (débuts taurens au camp Narache, faucon de Nawat), statistiques du personnage et résistances, hauts faits JcJ et « Premier du royaume ».",
     "1.4.10 : tarot de Mojojuju, débuts orcs à Tranchecolline, arène des Nés-de-la-guerre ; installateur Windows pour installer et mettre à jour l'addon en un clic.",
     "1.4.9 : suite de la Foire d'Azzar (mini-jeux A.B.Y.S.S., Œil de l'ombre, Ascension verticale, Chasse aux canards, Course Arc-en-ciel, karts), quêtes des forains, récompenses et montures du Vide.",
     "1.4.8 : allemand et italien complets ; téléchargements par langue et mise à jour légère sur GitHub.",
@@ -19,6 +20,7 @@ ns.NOUVEAUTES = {
     "Statistiques par catégorie : /coafr stats.",
   },
   deDE = {
+    "1.4.11: Französische Übersetzung erweitert (Waldläufer, Charakterwerte).",
     "1.4.10: Neues Windows-Installationsprogramm: Sprache wählen und Addon mit einem Klick installieren oder aktualisieren.",
     "1.4.8: Deutsche Übersetzung vollständig: Quests, Dialoge, Tooltips, Oberfläche und Jahrmarkt von Azzar.",
     "1.4.6: Quests sowie Namen von Zaubern, Gegenständen, Orten und NPCs auf Deutsch übersetzt.",
@@ -31,6 +33,7 @@ ns.NOUVEAUTES = {
     "Statistik nach Kategorien: /coafr stats.",
   },
   esES = {
+    "1.4.11: traducción francesa ampliada (Explorador, estadísticas del personaje).",
     "1.4.10: nuevo instalador para Windows: elige el idioma e instala o actualiza el addon con un clic.",
     "1.4.6: misiones y nombres de hechizos, objetos, lugares y PNJ traducidos al español.",
     "1.4.5: chat traducido (pestañas, menú del clic derecho, ajustes, «Decir:», «X dice:», avisos JcJ), ventanas de banda, JcJ y monturas; nuevo comando /coafr fenetres.",
@@ -42,6 +45,7 @@ ns.NOUVEAUTES = {
     "Estadísticas por categoría: /coafr stats.",
   },
   ruRU = {
+    "1.4.11: расширен французский перевод (Следопыт, характеристики персонажа).",
     "1.4.10: новый установщик для Windows: выберите язык и устанавливайте или обновляйте аддон одним щелчком.",
     "1.4.6: переведены названия заклинаний, предметов, мест и НИП, а также часть заданий.",
     "1.4.5: переведён чат (вкладки, меню правой кнопки, настройки, «Сказать:», «X говорит:», объявления PvP), окна рейда, PvP и транспорта; новая команда /coafr fenetres.",
@@ -53,6 +57,7 @@ ns.NOUVEAUTES = {
     "Статистика по категориям: /coafr stats.",
   },
   itIT = {
+    "1.4.11: traduzione francese ampliata (Ranger, statistiche del personaggio).",
     "1.4.10: nuovo programma di installazione per Windows: scegli la lingua e installa o aggiorna l'addon con un clic.",
     "1.4.8: aggiunta la Fiera di Azzar e le nuove missioni di Tirisfal.",
     "1.4.6: traduzione italiana completa: missioni, incantesimi, oggetti, dialoghi, descrizioni e interfaccia.",
@@ -65,6 +70,7 @@ ns.NOUVEAUTES = {
     "Statistiche per categoria: /coafr stats.",
   },
   ptBR = {
+    "1.4.11: tradução francesa ampliada (Patrulheiro, atributos do personagem).",
     "1.4.10: novo instalador para Windows: escolha o idioma e instale ou atualize o addon com um clique.",
     "1.4.6: missões e nomes de feitiços, itens, lugares e PNJs traduzidos para o português.",
     "1.4.5: chat traduzido (abas, menu do clique direito, configurações, “Diz:”, “X diz:”, avisos JxJ), janelas de raide, JxJ e montarias; novo comando /coafr fenetres.",
