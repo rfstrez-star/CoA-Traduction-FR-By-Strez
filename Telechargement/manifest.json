@@ -1,8 +1,8 @@
 {
- "version": "1.4.8",
+ "version": "1.4.9",
  "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/main/",
  "nouveautes": {
-  "frFR": "1.4.8 : allemand et italien complets ; téléchargements par langue et mise à jour légère sur GitHub.",
+  "frFR": "1.4.9 : suite de la Foire d'Azzar (mini-jeux A.B.Y.S.S., Œil de l'ombre, Ascension verticale, Chasse aux canards, Course Arc-en-ciel, karts), quêtes des forains, récompenses et montures du Vide.",
   "deDE": "1.4.8: Deutsche Übersetzung vollständig: Quests, Dialoge, Tooltips, Oberfläche und Jahrmarkt von Azzar.",
   "esES": "1.4.6: misiones y nombres de hechizos, objetos, lugares y PNJ traducidos al español.",
   "ruRU": "1.4.6: переведены названия заклинаний, предметов, мест и НИП, а также часть заданий.",
@@ -12,7 +12,7 @@
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "3910facbf630aeea482dd427afd641dfe64449393bcb397218c552f465d4de8a",
+    "sha256": "3581472d593872ed0b97c4813938641cc6c097b0e8b514c7c3798b183ec671df",
     "taille": 970
    },
    "Commandes.lua": {
@@ -32,8 +32,8 @@
     "taille": 6704
    },
    "Donnees/Auto.lua": {
-    "sha256": "e497f10cde93caa9e872d4608de20091ef71d346a07c8ac3a84ecef1bb1b51ea",
-    "taille": 1855572
+    "sha256": "a5328046cb30d5415a53865a7e1382599799439cbd31f4f406449c351cf18721",
+    "taille": 1926856
    },
    "Donnees/O_desc1.lua": {
     "sha256": "7904af0c4281856c054daa07bd80d416d78759c88749fc49fde358da69e442bd",
@@ -188,11 +188,11 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "eeec14b2c338b8f1c754f4e43c956a1ad06c69b0695fc600fed18c7a8381af09",
-    "taille": 6128
+    "sha256": "d868a064aae01d362de7591676ee572f943ec5905e7b8ec93d2293c63c9d52d3",
+    "taille": 6333
    },
    "Noyau.lua": {
-    "sha256": "a87dc8bfca4d2b3b6199af09de9e8fe7e68b7aa8134283dcaca675fb9263c971",
+    "sha256": "34c676af62e90b2396351561514af5597503d30ffa926fc9ecec32486e63ab01",
     "taille": 22428
    },
    "Onglets.lua": {
@@ -214,7 +214,7 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "da143c496a870d6c14d536626479568386020cf6a7b190d788117f64be3d7a3c",
+    "sha256": "0eef1cbf04913005d55895bbf1ddeb127d3c81e2f9f6035a2f5eee2f197aefcf",
     "taille": 708
    },
    "Donnees/Auto.lua": {
@@ -300,7 +300,7 @@
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "1217760a3534010dedd2f7fec45d672368cf2682a0bacb26b70713a51a794c75",
+    "sha256": "7fd3403636b0a87020868349cdbf4b191a347bf418f9cfe66107010325935ad9",
     "taille": 700
    },
    "Donnees/Auto.lua": {
@@ -386,7 +386,7 @@
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "22201c9fbeb62dd31976c42209af3729674a200b36d6bd43e7230433093da527",
+    "sha256": "0d0d1bc9d9c7ecc3046d59261c9458b5d995033d267037e981a1838273eb1518",
     "taille": 831
    },
    "Donnees/Auto.lua": {
@@ -492,7 +492,7 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "af470a49cf0342db3c400eee948d008796b704651aa6c0b40f4f42a1e7d8fbe6",
+    "sha256": "949209404c53a7c0ed38878ebe81a6e936aed9143bcfd81ba36164a07c765882",
     "taille": 320
    },
    "Donnees/Auto.lua": {
@@ -510,7 +510,7 @@
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "e0c1c2be57f4942127b2f27293e5a33cae2107910d60be2cf4ec5b9d618c83e4",
+    "sha256": "1562e7132ff56f9f241faf401393bca432b89c72eac3f2086d60782e0953a6c0",
     "taille": 455
    },
    "Donnees/Auto.lua": {

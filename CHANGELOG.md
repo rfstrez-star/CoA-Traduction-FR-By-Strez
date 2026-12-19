@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 1.4.9 — 19/12/2026
+
+- Foire d'Azzar, suite : mini-jeux A.B.Y.S.S., Œil de l'ombre, Ascension verticale, Chasse aux canards et Course Arc-en-ciel (karts et bonus), quêtes de Murfe, Xoxis, Selma, Bridda, Faälda et Nohana, récompenses (ensembles, montures du Vide, ailes de canard, costumes).
+- Installateur Windows (version d'essai) : choix de la langue, mises à jour sans tout retélécharger.
+- 540 nouvelles traductions en français (11 665 au total).
+
 ## 1.4.8 — 19/12/2026
 
 - Allemand : tout le contenu propre à Conquest of Azeroth est traduit (quêtes, sorts, objets, dialogues, infobulles, interface, Foire d'Azzar).

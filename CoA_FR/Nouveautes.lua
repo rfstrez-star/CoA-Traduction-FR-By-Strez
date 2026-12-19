@@ -2,6 +2,7 @@
 local _, ns = ...
 ns.NOUVEAUTES = {
   frFR = {
+    "1.4.9 : suite de la Foire d'Azzar (mini-jeux A.B.Y.S.S., Œil de l'ombre, Ascension verticale, Chasse aux canards, Course Arc-en-ciel, karts), quêtes des forains, récompenses et montures du Vide.",
     "1.4.8 : allemand et italien complets ; téléchargements par langue et mise à jour légère sur GitHub.",
     "1.4.7 : Foire d'Azzar (jeux, quêtes, PNJ, récompenses, wonkas), quêtes du père Alastor et de la famille Balnir.",
     "1.4.6 : italien complet (quêtes, sorts, objets, dialogues, infobulles, interface) ; quêtes et noms traduits en allemand, espagnol, portugais et en partie en russe.",
