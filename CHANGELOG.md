@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 1.4.10 — 19/12/2026
+
+- **Installateur Windows** (`Telechargement/CoA_Translate_Installateur.exe`) : trouve le jeu, choix de la langue au premier lancement (programme et traduction), installation et mises à jour en ne téléchargeant que les fichiers modifiés, réglage de la langue dans le jeu, envoi du relevé, installation des autres addons de Strez, crédits et contact. Interface en 6 langues.
+- Traductions : tarot et quête des os de Mojojuju, animaux d'Azzar, débuts orcs à Tranchecolline (péons, infirmière Shinga), arène des Terres des Nés-de-la-guerre, ordres de conscription de la Horde, courrier de Brill (11 824 au total en français).
+
 ## 1.4.9 — 19/12/2026
 
 - Foire d'Azzar, suite : mini-jeux A.B.Y.S.S., Œil de l'ombre, Ascension verticale, Chasse aux canards et Course Arc-en-ciel (karts et bonus), quêtes de Murfe, Xoxis, Selma, Bridda, Faälda et Nohana, récompenses (ensembles, montures du Vide, ailes de canard, costumes).

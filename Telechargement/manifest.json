@@ -1,19 +1,19 @@
 {
- "version": "1.4.9",
+ "version": "1.4.10",
  "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/main/",
  "nouveautes": {
-  "frFR": "1.4.9 : suite de la Foire d'Azzar (mini-jeux A.B.Y.S.S., Œil de l'ombre, Ascension verticale, Chasse aux canards, Course Arc-en-ciel, karts), quêtes des forains, récompenses et montures du Vide.",
-  "deDE": "1.4.8: Deutsche Übersetzung vollständig: Quests, Dialoge, Tooltips, Oberfläche und Jahrmarkt von Azzar.",
-  "esES": "1.4.6: misiones y nombres de hechizos, objetos, lugares y PNJ traducidos al español.",
-  "ruRU": "1.4.6: переведены названия заклинаний, предметов, мест и НИП, а также часть заданий.",
-  "itIT": "1.4.8: aggiunta la Fiera di Azzar e le nuove missioni di Tirisfal.",
-  "ptBR": "1.4.6: missões e nomes de feitiços, itens, lugares e PNJs traduzidos para o português."
+  "frFR": "1.4.10 : tarot de Mojojuju, débuts orcs à Tranchecolline, arène des Nés-de-la-guerre ; installateur Windows pour installer et mettre à jour l'addon en un clic.",
+  "deDE": "1.4.10: Neues Windows-Installationsprogramm: Sprache wählen und Addon mit einem Klick installieren oder aktualisieren.",
+  "esES": "1.4.10: nuevo instalador para Windows: elige el idioma e instala o actualiza el addon con un clic.",
+  "ruRU": "1.4.10: новый установщик для Windows: выберите язык и устанавливайте или обновляйте аддон одним щелчком.",
+  "itIT": "1.4.10: nuovo programma di installazione per Windows: scegli la lingua e installa o aggiorna l'addon con un clic.",
+  "ptBR": "1.4.10: novo instalador para Windows: escolha o idioma e instale ou atualize o addon com um clique."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "3581472d593872ed0b97c4813938641cc6c097b0e8b514c7c3798b183ec671df",
-    "taille": 970
+    "sha256": "55fcd13a5c539b8ec76b7cc2d892ecb5501ef340cca849410d2775c15fad10c3",
+    "taille": 971
    },
    "Commandes.lua": {
     "sha256": "6bcdb8b3a8917a7d6c88b33babad5a37f4e6286e7a97d9c52a1d5830253f286d",
@@ -32,8 +32,8 @@
     "taille": 6704
    },
    "Donnees/Auto.lua": {
-    "sha256": "a5328046cb30d5415a53865a7e1382599799439cbd31f4f406449c351cf18721",
-    "taille": 1926856
+    "sha256": "4e61043d8e897f472157ab3000418f18b306eea6e20dcb67d45962eaf85c84a5",
+    "taille": 1949188
    },
    "Donnees/O_desc1.lua": {
     "sha256": "7904af0c4281856c054daa07bd80d416d78759c88749fc49fde358da69e442bd",
@@ -188,12 +188,12 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "d868a064aae01d362de7591676ee572f943ec5905e7b8ec93d2293c63c9d52d3",
-    "taille": 6333
+    "sha256": "08e8f95c8a29c907ffd42b3cb4b0db5d9b76da649151b35a1f8861e41397ad40",
+    "taille": 7153
    },
    "Noyau.lua": {
-    "sha256": "34c676af62e90b2396351561514af5597503d30ffa926fc9ecec32486e63ab01",
-    "taille": 22428
+    "sha256": "f3adc14b964ba1517d635faacc96c66ff955fb17061c3ec99bfc7adc6d232872",
+    "taille": 22429
    },
    "Onglets.lua": {
     "sha256": "521192c40aa6cc66734df2585783044f74d4b0bb66ad7e04ad96ad90ead1a6e8",
@@ -214,8 +214,8 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "0eef1cbf04913005d55895bbf1ddeb127d3c81e2f9f6035a2f5eee2f197aefcf",
-    "taille": 708
+    "sha256": "e9abea484514a1c63e18f12b36f7a9a8bb8a279eb3f122eb2f78da92db44535a",
+    "taille": 709
    },
    "Donnees/Auto.lua": {
     "sha256": "76606fdb7743d3f1153a5948a331945f557e2460b6ebecf430ade0ac41545574",
@@ -300,8 +300,8 @@
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "7fd3403636b0a87020868349cdbf4b191a347bf418f9cfe66107010325935ad9",
-    "taille": 700
+    "sha256": "4d9e9610dd6bc083c72d1a308671e06ea18fb734f44055be7eeb7f7e532b9801",
+    "taille": 701
    },
    "Donnees/Auto.lua": {
     "sha256": "f93df6496743d9f0ede5c969295d1fb8f2276fbdae3be4ed07ec11fb720c70e5",
@@ -386,8 +386,8 @@
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "0d0d1bc9d9c7ecc3046d59261c9458b5d995033d267037e981a1838273eb1518",
-    "taille": 831
+    "sha256": "973944d09a251f32f328cb3264f1bb85214d8cabf1977df7c88e680ac900b7f6",
+    "taille": 832
    },
    "Donnees/Auto.lua": {
     "sha256": "a411a94b4c0fedf1b6b8aa5c0e34f879fae3658a77599526a8dd244497aac2cc",
@@ -492,8 +492,8 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "949209404c53a7c0ed38878ebe81a6e936aed9143bcfd81ba36164a07c765882",
-    "taille": 320
+    "sha256": "40cf6cda17afaad1ea26940e265e74baf7323885009ba7e4be29f1d572037777",
+    "taille": 321
    },
    "Donnees/Auto.lua": {
     "sha256": "d15b81ee0f815eabc95e5fa8719dedbc263e0871f5f668bd03ac026a44ab3cef",
@@ -510,8 +510,8 @@
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "1562e7132ff56f9f241faf401393bca432b89c72eac3f2086d60782e0953a6c0",
-    "taille": 455
+    "sha256": "32ba63c91f53f16c54b52ebf070b8145ad04d9906b276b6cb75782e6f14bb112",
+    "taille": 456
    },
    "Donnees/Auto.lua": {
     "sha256": "88aa556c5f49bdf15e6ac73231fea40ab0967f044540372f88b245addc2072ef",
@@ -550,5 +550,119 @@
     "taille": 141578
    }
   }
- }
+ },
+ "autres": [
+  {
+   "depot": "Jetons-du-Bazar-CoA",
+   "dossier": "JetonsBazar",
+   "noms": {
+    "frFR": "Jetons du Bazar",
+    "deDE": "Basarmarken",
+    "esES": "Fichas del Bazar",
+    "ruRU": "Жетоны Базара",
+    "itIT": "Gettoni del Bazar",
+    "ptBR": "Fichas do Bazar"
+   },
+   "descriptions": {
+    "frFR": "Suit les jetons du bazar de tous vos personnages et calcule vos gains par heure et par jour.",
+    "deDE": "Verfolgt die Basarmarken all Eurer Charaktere und berechnet Eure Einnahmen pro Stunde und Tag.",
+    "esES": "Sigue las fichas del bazar de todos tus personajes y calcula tus ganancias por hora y por día.",
+    "ruRU": "Отслеживает жетоны базара всех ваших персонажей и считает доход в час и в день.",
+    "itIT": "Tiene traccia dei gettoni del bazar di tutti i tuoi personaggi e calcola i guadagni all'ora e al giorno.",
+    "ptBR": "Acompanha as fichas do bazar de todos os seus personagens e calcula seus ganhos por hora e por dia."
+   },
+   "version": "1.5",
+   "base": "https://raw.githubusercontent.com/rfstrez-star/Jetons-du-Bazar-CoA/main/",
+   "fichiers": {
+    "Fonts/DejaVuSansCondensed.ttf": {
+     "sha256": "8b4d7f13947aa922594024f078cc9e89e8aa1ae6172150cbfe83f234be4f8985",
+     "taille": 682828
+    },
+    "Fonts/LICENCE_DejaVu.txt": {
+     "sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9",
+     "taille": 3859
+    },
+    "JetonsBazar.lua": {
+     "sha256": "6b028d9831d370795e9cb33a1f0376f13a1414e8159643aa8a74a45b6249b4a1",
+     "taille": 48183
+    },
+    "JetonsBazar.toc": {
+     "sha256": "89dade8ad1ea56d952f75ce15b131a84955d826afdfd7655e901595d25bc0302",
+     "taille": 1200
+    },
+    "LISEZMOI.txt": {
+     "sha256": "bb98b9b3912a573b47c65bbc1560cc54007cedd8c47af5ea8b9d1e7385b925cb",
+     "taille": 1842
+    }
+   }
+  },
+  {
+   "depot": "Stones-of-Retreat-CoA",
+   "dossier": "PierresRetraite",
+   "noms": {
+    "frFR": "Pierres de retraite",
+    "deDE": "Stones of Retreat",
+    "esES": "Stones of Retreat",
+    "ruRU": "Stones of Retreat",
+    "itIT": "Stones of Retreat",
+    "ptBR": "Stones of Retreat"
+   },
+   "descriptions": {
+    "frFR": "Liste vos pierres de retraite : sur le personnage, sur le compte ou manquantes, utilisables en un clic.",
+    "deDE": "Listet Eure Steine des Rückzugs: am Charakter, im Konto oder fehlend, per Klick nutzbar (Französisch/Englisch).",
+    "esES": "Lista tus piedras de retiro: en el personaje, en la cuenta o faltantes, usables con un clic (francés/inglés).",
+    "ruRU": "Список ваших камней отступления: у персонажа, на учётной записи или отсутствующих; использование в один клик (франц./англ.).",
+    "itIT": "Elenca le tue pietre del ritiro: sul personaggio, sull'account o mancanti, usabili con un clic (francese/inglese).",
+    "ptBR": "Lista suas pedras de retiro: no personagem, na conta ou faltando, usáveis com um clique (francês/inglês)."
+   },
+   "version": "1.5.1",
+   "base": "https://raw.githubusercontent.com/rfstrez-star/Stones-of-Retreat-CoA/main/",
+   "fichiers": {
+    "Core.lua": {
+     "sha256": "02f1e0a560e93a7adca3b9cda1137c54fe1fe1a60bb3eeeeb5b61a9f5eb55f3a",
+     "taille": 13267
+    },
+    "Data.lua": {
+     "sha256": "c7dfae21f62d3521dec5f9ae502644b05a08ef6844eca4eb52f9ce4f82fa5e16",
+     "taille": 17333
+    },
+    "LISEZMOI.txt": {
+     "sha256": "5e71d0aab9686352fd3af90aaf5be85bd73a6964a7264b563970cbebf53030bf",
+     "taille": 2636
+    },
+    "Locales.lua": {
+     "sha256": "5564663a14c1529bbba71aea9438ccebe27e97ed0b8d1eb10e5d0720cb48ec3e",
+     "taille": 6562
+    },
+    "Media/case.tga": {
+     "sha256": "9dd1d5fd27927c940ee26e1520dbc7a5253a1257b53a21db07e1edb3b37667b2",
+     "taille": 4140
+    },
+    "Media/coche.tga": {
+     "sha256": "1f2ce4793c2cb6121b459baf716aa9bc7985ce86b19198b16ecd08c3b9409731",
+     "taille": 4140
+    },
+    "Media/croix.tga": {
+     "sha256": "7c9b4706593ac18849321b272fb0ffc27e6e2d07c0dd2fae4e1cd30b319a269b",
+     "taille": 4140
+    },
+    "Media/pierres.tga": {
+     "sha256": "d0352eb3f0eac41c2966b7154e38826e43d65a9b90a7a06b740a06b79c44761a",
+     "taille": 16428
+    },
+    "PierresRetraite.toc": {
+     "sha256": "2a0e4990e3fb67111eb61691142241f6d2da33be97dd5f2ab7de7dba5027fdd4",
+     "taille": 433
+    },
+    "Strez.lua": {
+     "sha256": "d6391cca940a6f45396e2ac48e8212ca0d2dd5423d73fc8fef0a6d9f47a20797",
+     "taille": 3277
+    },
+    "UI.lua": {
+     "sha256": "7d80a1aa5c7c098a78d7de98cd18bb236b7db79a562f4c30e596cdea31a51378",
+     "taille": 19997
+    }
+   }
+  }
+ ]
 }

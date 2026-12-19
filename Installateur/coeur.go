@@ -33,6 +33,18 @@ type Manifeste struct {
 	Base       string                        `json:"base"`
 	Nouveautes map[string]string             `json:"nouveautes"`
 	Dossiers   map[string]map[string]Fichier `json:"dossiers"`
+	Autres     []Autre                       `json:"autres"`
+}
+
+// Autre : un autre addon de Strez publié sur GitHub.
+type Autre struct {
+	Depot        string             `json:"depot"`
+	Dossier      string             `json:"dossier"`
+	Version      string             `json:"version"`
+	Base         string             `json:"base"`
+	Noms         map[string]string  `json:"noms"`
+	Descriptions map[string]string  `json:"descriptions"`
+	Fichiers     map[string]Fichier `json:"fichiers"`
 }
 
 type Langue struct {
@@ -182,8 +194,8 @@ func shaFichier(f string) string {
 }
 
 type Tache struct {
-	Dossier, Chemin string
-	Fichier         Fichier
+	Base, Dossier, Chemin string
+	Fichier               Fichier
 }
 
 // dossiersPour : dossiers nécessaires pour une langue.
@@ -202,7 +214,7 @@ func aFaire(m *Manifeste, addons string, l Langue) (taches []Tache, total int64)
 			if st, err := os.Stat(local); err == nil && st.Size() == f.Taille && shaFichier(local) == f.Sha256 {
 				continue
 			}
-			taches = append(taches, Tache{d, chemin, f})
+			taches = append(taches, Tache{m.Base, d, chemin, f})
 			total += f.Taille
 		}
 	}
@@ -210,12 +222,12 @@ func aFaire(m *Manifeste, addons string, l Langue) (taches []Tache, total int64)
 }
 
 // telecharger : télécharge un fichier dans un fichier temporaire, vérifie l'empreinte puis remplace.
-func telecharger(m *Manifeste, addons string, t Tache, avance func(int64)) error {
+func telecharger(addons string, t Tache, avance func(int64)) error {
 	parts := strings.Split(t.Dossier+"/"+t.Chemin, "/")
 	for i, p := range parts {
 		parts[i] = url.PathEscape(p)
 	}
-	rep, err := client.Get(m.Base + strings.Join(parts, "/"))
+	rep, err := client.Get(t.Base + strings.Join(parts, "/"))
 	if err != nil {
 		return err
 	}
@@ -327,4 +339,23 @@ func reglerLangueJeu(addons, code string) (int, error) {
 		n++
 	}
 	return n, nil
+}
+
+// aFaireAutre : fichiers à télécharger pour un autre addon (vide s'il est à jour).
+func aFaireAutre(addons string, a Autre) (taches []Tache, total int64) {
+	for chemin, f := range a.Fichiers {
+		local := filepath.Join(addons, a.Dossier, filepath.FromSlash(chemin))
+		if st, err := os.Stat(local); err == nil && st.Size() == f.Taille && shaFichier(local) == f.Sha256 {
+			continue
+		}
+		taches = append(taches, Tache{a.Base, a.Dossier, chemin, f})
+		total += f.Taille
+	}
+	return
+}
+
+// estInstalle : le dossier de l'addon existe dans AddOns.
+func estInstalle(addons, dossier string) bool {
+	st, err := os.Stat(filepath.Join(addons, dossier))
+	return err == nil && st.IsDir()
 }

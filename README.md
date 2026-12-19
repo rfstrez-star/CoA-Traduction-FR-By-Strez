@@ -2,6 +2,7 @@
 
 > **🇬🇧 English** — **CoA Translate by Strez** (folder `CoA_FR`) translates **Conquest of Azeroth** (WoW 3.3.5a) into **French, German, Spanish, Russian, Italian and Portuguese**: quests, dialogues, tooltips, spells, items, achievements, zones and interface. Original WoW content uses **Blizzard's official translations**; CoA's own content (classes, talents, new quests) is translated by hand, in French first, then in other languages from player feedback.
 >
+> - **🆕 Windows installer (easiest):** [⬇ CoA_Translate_Installateur.exe](https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez/raw/main/Telechargement/CoA_Translate_Installateur.exe) finds your game, lets you pick your language, installs and updates the addon (only changed files), and can install Strez's other addons. Windows may warn that the program is unknown: click *More info → Run anyway*.
 > - **Download (your language only):** [🇫🇷 FR](https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez/raw/main/Telechargement/CoA_Translate_FR.zip) · [🇩🇪 DE](https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez/raw/main/Telechargement/CoA_Translate_deDE.zip) · [🇪🇸 ES](https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez/raw/main/Telechargement/CoA_Translate_esES.zip) · [🇷🇺 RU](https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez/raw/main/Telechargement/CoA_Translate_ruRU.zip) · [🇮🇹 IT](https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez/raw/main/Telechargement/CoA_Translate_itIT.zip) · [🇵🇹 PT](https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez/raw/main/Telechargement/CoA_Translate_ptBR.zip) — or [all languages](https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez/raw/main/Telechargement/CoA_FR.zip). Unzip into `Interface\AddOns\`.
 > - **Already installed (1.4.0 or later)?** Just take the [⬇ light update](https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez/raw/main/Telechargement/Mise_a_jour_legere.zip) (~3 MB) and unzip it over your `AddOns` folder, replacing the files.
 > - **Choose your language** in the window shown on first launch, or later with `/coafr config` or `/coafr langue de` (`fr`, `de`, `es`, `ru`, `it`, `pt`).
@@ -33,6 +34,16 @@ Il affiche le jeu en français : quêtes, dialogues, infobulles, sorts, objets, 
 - **Nouveau (1.4.0)** : aussi en allemand, espagnol, russe, italien et portugais (voir plus bas)
 - Aucune dépendance : l'addon fonctionne seul
 - Ne touche qu'au dossier `Interface\AddOns` (aucun risque avec le launcher)
+
+## 🆕 Installateur Windows (le plus simple)
+
+**[⬇ CoA_Translate_Installateur.exe](https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez/raw/main/Telechargement/CoA_Translate_Installateur.exe)** (10 Mo, aucune installation nécessaire) :
+
+- trouve tout seul le dossier du jeu et vous fait choisir votre langue (programme et traduction) ;
+- installe l'addon, puis le met à jour en ne téléchargeant que les fichiers modifiés (bouton « Vérifier les mises à jour ») ;
+- règle la langue dans le jeu, envoie votre relevé de textes et installe nos autres addons (Jetons du Bazar, Pierres de retraite).
+
+Windows peut afficher « Windows a protégé votre ordinateur » : c'est normal pour un petit programme non signé. Cliquez sur *Informations complémentaires → Exécuter quand même*. Le code source est dans le dossier [`Installateur`](Installateur).
 
 ## Installation
 
