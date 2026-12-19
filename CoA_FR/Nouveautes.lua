@@ -2,6 +2,7 @@
 local _, ns = ...
 ns.NOUVEAUTES = {
   frFR = {
+    "1.4.7 : Foire d'Azzar (jeux, quêtes, PNJ, récompenses, wonkas), quêtes du père Alastor et de la famille Balnir.",
     "1.4.6 : italien complet (quêtes, sorts, objets, dialogues, infobulles, interface) ; quêtes et noms traduits en allemand, espagnol, portugais et en partie en russe.",
     "1.4.5 : discussion traduite (onglets, menu du clic droit, réglages, « Dire : », « X dit : », annonces JcJ), fenêtres de raid, JcJ, montures et garde-robe ; nouvelle commande /coafr fenetres.",
     "1.4.4 : fin des talents du Clerc du soleil, potions et tomes de la Tempête de mana, quêtes de la loge des Maçons à Brill.",

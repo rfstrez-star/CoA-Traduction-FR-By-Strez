@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 1.4.7 — 19/12/2026
+
+- Foire d'Azzar traduite : dialogues des forains, jeux (Bullet Romper, Wonka Wonka !), quêtes d'Amadeus et d'Yth'qwa, récompenses, montures, ballons et wonkas.
+- Clairières de Tirisfal : quêtes du père Alastor (cimetière, tombe d'Invincible) et de la famille Balnir.
+- 720 nouvelles traductions (11 082 au total en français).
+
 ## 1.4.6 — 18/12/2026
 
 - Italien : tout le contenu propre à Conquest of Azeroth est traduit (quêtes, sorts, objets, lieux, PNJ, dialogues, infobulles, interface).
