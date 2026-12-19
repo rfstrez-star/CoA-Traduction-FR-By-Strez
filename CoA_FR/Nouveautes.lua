@@ -2,6 +2,7 @@
 local _, ns = ...
 ns.NOUVEAUTES = {
   frFR = {
+    "1.4.8 : allemand et italien complets ; téléchargements par langue et mise à jour légère sur GitHub.",
     "1.4.7 : Foire d'Azzar (jeux, quêtes, PNJ, récompenses, wonkas), quêtes du père Alastor et de la famille Balnir.",
     "1.4.6 : italien complet (quêtes, sorts, objets, dialogues, infobulles, interface) ; quêtes et noms traduits en allemand, espagnol, portugais et en partie en russe.",
     "1.4.5 : discussion traduite (onglets, menu du clic droit, réglages, « Dire : », « X dit : », annonces JcJ), fenêtres de raid, JcJ, montures et garde-robe ; nouvelle commande /coafr fenetres.",
@@ -16,6 +17,7 @@ ns.NOUVEAUTES = {
     "Statistiques par catégorie : /coafr stats.",
   },
   deDE = {
+    "1.4.8: Deutsche Übersetzung vollständig: Quests, Dialoge, Tooltips, Oberfläche und Jahrmarkt von Azzar.",
     "1.4.6: Quests sowie Namen von Zaubern, Gegenständen, Orten und NPCs auf Deutsch übersetzt.",
     "1.4.5: Chat übersetzt (Reiter, Rechtsklickmenü, Einstellungen, „Sagen:“, „X sagt:“, PvP-Ansagen), dazu Schlachtzugs-, PvP- und Reittierfenster; neuer Befehl /coafr fenetres.",
     "Das Addon heißt jetzt CoA Translate by Strez (der Ordner bleibt CoA_FR).",
@@ -46,6 +48,7 @@ ns.NOUVEAUTES = {
     "Статистика по категориям: /coafr stats.",
   },
   itIT = {
+    "1.4.8: aggiunta la Fiera di Azzar e le nuove missioni di Tirisfal.",
     "1.4.6: traduzione italiana completa: missioni, incantesimi, oggetti, dialoghi, descrizioni e interfaccia.",
     "1.4.5: chat tradotta (schede, menu del clic destro, impostazioni, «Dici:», «X dice:», annunci PvP), finestre di incursione, PvP e cavalcature; nuovo comando /coafr fenetres.",
     "L'addon ora si chiama CoA Translate by Strez (la cartella resta CoA_FR).",

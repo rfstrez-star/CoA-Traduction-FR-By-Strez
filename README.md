@@ -2,7 +2,8 @@
 
 > **🇬🇧 English** — **CoA Translate by Strez** (folder `CoA_FR`) translates **Conquest of Azeroth** (WoW 3.3.5a) into **French, German, Spanish, Russian, Italian and Portuguese**: quests, dialogues, tooltips, spells, items, achievements, zones and interface. Original WoW content uses **Blizzard's official translations**; CoA's own content (classes, talents, new quests) is translated by hand, in French first, then in other languages from player feedback.
 >
-> - **Download:** [⬇ CoA_FR.zip](https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez/raw/main/Telechargement/CoA_FR.zip) (always the latest version). Unzip into `Interface\AddOns\` and keep every `CoA_FR…` folder: only your language is loaded.
+> - **Download (your language only):** [🇫🇷 FR](https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez/raw/main/Telechargement/CoA_Translate_FR.zip) · [🇩🇪 DE](https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez/raw/main/Telechargement/CoA_Translate_deDE.zip) · [🇪🇸 ES](https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez/raw/main/Telechargement/CoA_Translate_esES.zip) · [🇷🇺 RU](https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez/raw/main/Telechargement/CoA_Translate_ruRU.zip) · [🇮🇹 IT](https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez/raw/main/Telechargement/CoA_Translate_itIT.zip) · [🇵🇹 PT](https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez/raw/main/Telechargement/CoA_Translate_ptBR.zip) — or [all languages](https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez/raw/main/Telechargement/CoA_FR.zip). Unzip into `Interface\AddOns\`.
+> - **Already installed (1.4.0 or later)?** Just take the [⬇ light update](https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez/raw/main/Telechargement/Mise_a_jour_legere.zip) (~3 MB) and unzip it over your `AddOns` folder, replacing the files.
 > - **Choose your language** in the window shown on first launch, or later with `/coafr config` or `/coafr langue de` (`fr`, `de`, `es`, `ru`, `it`, `pt`).
 > - Hold **ALT** to see the original English text. Join other players of your language in the chat channel created by the addon (`/coafr salon`).
 > - Still English text? Suggest your translation in game with `/coafr proposer`, then send it with `/coafr envoyer`.
@@ -35,11 +36,14 @@ Il affiche le jeu en français : quêtes, dialogues, infobulles, sorts, objets, 
 
 ## Installation
 
-1. Téléchargez la dernière version : **[⬇ CoA_FR.zip](https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez/raw/main/Telechargement/CoA_FR.zip)**. Ce lien donne toujours la version la plus récente.
+1. Téléchargez la dernière version (ces liens donnent toujours la version la plus récente) :
+   - **Première installation, en français : [⬇ CoA_Translate_FR.zip](https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez/raw/main/Telechargement/CoA_Translate_FR.zip)** (12 Mo)
+   - Autres langues : [DE](https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez/raw/main/Telechargement/CoA_Translate_deDE.zip) · [ES](https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez/raw/main/Telechargement/CoA_Translate_esES.zip) · [RU](https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez/raw/main/Telechargement/CoA_Translate_ruRU.zip) · [IT](https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez/raw/main/Telechargement/CoA_Translate_itIT.zip) · [PT](https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez/raw/main/Telechargement/CoA_Translate_ptBR.zip) · [toutes les langues](https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez/raw/main/Telechargement/CoA_FR.zip) (49 Mo)
+   - **Déjà installé (version 1.4.0 ou plus) : [⬇ Mise_a_jour_legere.zip](https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez/raw/main/Telechargement/Mise_a_jour_legere.zip)** (3 Mo). Décompressez-la par-dessus votre dossier `AddOns` en acceptant de remplacer les fichiers.
 2. Décompressez-le dans le dossier des addons du jeu, par exemple :
    `D:\ascension\CoA\CoA2\Interface\AddOns\`
    Vous devez obtenir `Interface\AddOns\CoA_FR\CoA_FR.toc` (pas de dossier en double comme `CoA_FR\CoA_FR\`).
-   Le zip contient aussi les dossiers des autres langues (`CoA_FR_deDE`, `CoA_FR_esES`…) : gardez-les, ils ne sont chargés que si vous choisissez leur langue.
+   Avec le zip « toutes les langues », gardez aussi les dossiers `CoA_FR_deDE`, `CoA_FR_esES`… : ils ne sont chargés que si vous choisissez leur langue.
 3. Lancez le jeu et vérifiez que **CoA Translate by Strez** est coché dans la liste des addons de l'écran de sélection des personnages.
 
 > N'utilisez pas le bouton vert « Code → Download ZIP » : il contient tout le dépôt. Prenez le lien ci-dessus.

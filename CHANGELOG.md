@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 1.4.8 — 19/12/2026
+
+- Allemand : tout le contenu propre à Conquest of Azeroth est traduit (quêtes, sorts, objets, dialogues, infobulles, interface, Foire d'Azzar).
+- Italien : ajout de la Foire d'Azzar et des nouvelles quêtes de Tirisfal.
+- Téléchargements : un zip par langue (CoA_Translate_XX.zip, 12 à 26 Mo au lieu de 49 Mo) et une **mise à jour légère** (Mise_a_jour_legere.zip, 3 Mo) à décompresser par-dessus une installation 1.4.0 ou plus récente.
+
 ## 1.4.7 — 19/12/2026
 
 - Foire d'Azzar traduite : dialogues des forains, jeux (Bullet Romper, Wonka Wonka !), quêtes d'Amadeus et d'Yth'qwa, récompenses, montures, ballons et wonkas.
