@@ -165,13 +165,52 @@ func (a *appli) installer() {
 				a.barre.SetValue(0)
 				walk.MsgBox(a.mw, "CoA Translate", a.t("erreur")+erreur.Error(), walk.MsgBoxIconError)
 			} else {
-				walk.MsgBox(a.mw, "CoA Translate",
-					fmt.Sprintf(a.t("fini"), a.manif.Version),
-					walk.MsgBoxIconInformation)
+				msg := fmt.Sprintf(a.t("fini"), a.manif.Version) + "\n\n" + a.reglerJeu(addons, l)
+				walk.MsgBox(a.mw, "CoA Translate", msg, walk.MsgBoxIconInformation)
 			}
 			a.rafraichir()
 		})
 	}()
+}
+
+// reglerJeu : règle la langue de l'addon dans le jeu (si le jeu est fermé).
+func (a *appli) reglerJeu(addons string, l Langue) string {
+	if jeuOuvert() {
+		return fmt.Sprintf(a.t("jeuouvert"), strings.ToLower(l.Code[:2]))
+	}
+	n, err := reglerLangueJeu(addons, l.Code)
+	if err != nil {
+		return a.t("erreur") + err.Error()
+	}
+	if n == 0 {
+		return a.t("jeunouveau")
+	}
+	return fmt.Sprintf(a.t("jeuok"), l.Nom, n)
+}
+
+// choisirLanguePremiere : au tout premier lancement, choix de la langue (programme et traduction).
+func choisirLanguePremiere() int {
+	var dlg *walk.Dialog
+	choix := -1
+	var boutons []Widget
+	for i, l := range Langues {
+		i := i
+		boutons = append(boutons, PushButton{Text: l.Nom, MinSize: Size{Width: 170, Height: 38}, OnClicked: func() {
+			choix = i
+			dlg.Accept()
+		}})
+	}
+	Dialog{
+		AssignTo: &dlg,
+		Title:    "CoA Translate by Strez",
+		MinSize:  Size{Width: 400, Height: 280},
+		Layout:   VBox{Margins: Margins{Left: 16, Top: 16, Right: 16, Bottom: 16}, Spacing: 12},
+		Children: []Widget{
+			Label{Text: "Choisissez votre langue · Choose your language\nSprache wählen · Elige tu idioma\nВыберите язык · Scegli la lingua · Escolha o idioma"},
+			Composite{Layout: Grid{Columns: 2, MarginsZero: true}, Children: boutons},
+		},
+	}.Run(nil)
+	return choix
 }
 
 func (a *appli) changerDossier() {
@@ -217,15 +256,19 @@ func main() {
 	for i, l := range Langues {
 		noms[i] = l.Nom
 	}
-	code := a.reglages.Langue
-	if code == "" && a.reglages.AddOns != "" {
-		code = langueDuJeu(a.reglages.AddOns)
-	}
-	choix := 0
+	choix := -1
 	for i, l := range Langues {
-		if l.Code == code {
+		if l.Code == a.reglages.Langue {
 			choix = i
 		}
+	}
+	if choix < 0 {
+		choix = choisirLanguePremiere()
+		if choix < 0 {
+			return
+		}
+		a.reglages.Langue = Langues[choix].Code
+		ecrireReglages(a.reglages)
 	}
 
 	err := MainWindow{

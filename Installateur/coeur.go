@@ -11,9 +11,11 @@ import (
 	"net/http"
 	"net/url"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"regexp"
 	"strings"
+	"syscall"
 	"time"
 )
 
@@ -273,4 +275,56 @@ func taille(o int64) string {
 		return fmt.Sprintf("%.1f Mo", float64(o)/(1<<20))
 	}
 	return fmt.Sprintf("%d Ko", (o+1023)/1024)
+}
+
+// jeuOuvert : le client du jeu tourne (il réécrit ses réglages en quittant).
+func jeuOuvert() bool {
+	cmd := exec.Command("tasklist", "/FI", "IMAGENAME eq Ascension.exe", "/NH")
+	cmd.SysProcAttr = &syscall.SysProcAttr{HideWindow: true}
+	out, err := cmd.Output()
+	return err == nil && strings.Contains(strings.ToLower(string(out)), "ascension.exe")
+}
+
+// reglerLangueJeu : écrit la langue choisie dans les réglages de l'addon (SavedVariables)
+// de chaque compte, pour que le jeu l'utilise dès le prochain lancement. Renvoie le nombre de comptes.
+func reglerLangueJeu(addons, code string) (int, error) {
+	comptes, _ := filepath.Glob(filepath.Join(addons, "..", "..", "WTF", "Account", "*", "SavedVariables"))
+	ligne := "\t[\"langue\"] = \"" + code + "\",\n"
+	re := regexp.MustCompile(`\["langue"\]\s*=\s*"\w*"`)
+	n := 0
+	for _, sv := range comptes {
+		f := filepath.Join(sv, "CoA_FR.lua")
+		b, err := os.ReadFile(f)
+		s := string(b)
+		if err != nil {
+			s = ""
+		}
+		crlf := strings.Contains(s, "\r\n")
+		s = strings.ReplaceAll(s, "\r\n", "\n")
+		i := strings.Index(s, "CoAFR_Reglages = {")
+		switch {
+		case i < 0:
+			s = "CoAFR_Reglages = {\n" + ligne + "}\n" + s
+		default:
+			j := strings.Index(s[i:], "\n}")
+			if j < 0 {
+				continue
+			}
+			bloc := s[i : i+j]
+			if re.MatchString(bloc) {
+				bloc = re.ReplaceAllString(bloc, `["langue"] = "`+code+`"`)
+			} else {
+				bloc = "CoAFR_Reglages = {\n" + strings.TrimSuffix(ligne, "\n") + bloc[len("CoAFR_Reglages = {"):]
+			}
+			s = s[:i] + bloc + s[i+j:]
+		}
+		if crlf {
+			s = strings.ReplaceAll(s, "\n", "\r\n")
+		}
+		if err := os.WriteFile(f, []byte(s), 0o644); err != nil {
+			return n, err
+		}
+		n++
+	}
+	return n, nil
 }
