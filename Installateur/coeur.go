@@ -1,0 +1,276 @@
+package main
+
+// Logique de l'installateur : manifeste, recherche du jeu, réglages, téléchargements.
+
+import (
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"fmt"
+	"io"
+	"net/http"
+	"net/url"
+	"os"
+	"path/filepath"
+	"regexp"
+	"strings"
+	"time"
+)
+
+const urlManifeste = "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/main/Telechargement/manifest.json"
+const urlDepot = "https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez"
+const adresseReleve = "addons.coa.strez@gmail.com"
+
+type Fichier struct {
+	Sha256 string `json:"sha256"`
+	Taille int64  `json:"taille"`
+}
+
+type Manifeste struct {
+	Version    string                        `json:"version"`
+	Base       string                        `json:"base"`
+	Nouveautes map[string]string             `json:"nouveautes"`
+	Dossiers   map[string]map[string]Fichier `json:"dossiers"`
+}
+
+type Langue struct {
+	Code, Nom, Dossier string // Dossier vide pour le français (seulement CoA_FR)
+}
+
+var Langues = []Langue{
+	{"frFR", "Français", ""},
+	{"deDE", "Deutsch", "CoA_FR_deDE"},
+	{"esES", "Español", "CoA_FR_esES"},
+	{"ruRU", "Русский", "CoA_FR_ruRU"},
+	{"itIT", "Italiano", "CoA_FR_itIT"},
+	{"ptBR", "Português", "CoA_FR_ptBR"},
+}
+
+type Reglages struct {
+	AddOns string `json:"addons"`
+	Langue string `json:"langue"`
+}
+
+var client = &http.Client{Timeout: 5 * time.Minute}
+
+func fichierReglages() string {
+	d, err := os.UserConfigDir()
+	if err != nil {
+		d = "."
+	}
+	return filepath.Join(d, "CoATranslate", "reglages.json")
+}
+
+func lireReglages() Reglages {
+	var r Reglages
+	if b, err := os.ReadFile(fichierReglages()); err == nil {
+		json.Unmarshal(b, &r)
+	}
+	return r
+}
+
+func ecrireReglages(r Reglages) {
+	f := fichierReglages()
+	os.MkdirAll(filepath.Dir(f), 0o755)
+	b, _ := json.MarshalIndent(r, "", "  ")
+	os.WriteFile(f, b, 0o644)
+}
+
+// estAddOns : le dossier ressemble au dossier Interface\AddOns d'un client WoW 3.3.5.
+func estAddOns(d string) bool {
+	if d == "" {
+		return false
+	}
+	st, err := os.Stat(d)
+	if err != nil || !st.IsDir() {
+		return false
+	}
+	return strings.EqualFold(filepath.Base(d), "AddOns")
+}
+
+// chercherJeu : essaie les emplacements habituels d'Ascension / Conquest of Azeroth sur tous les disques.
+func chercherJeu() string {
+	relatifs := []string{
+		`ascension\CoA\CoA2\Interface\AddOns`,
+		`Ascension\CoA\CoA2\Interface\AddOns`,
+		`Program Files\Ascension Launcher\resources\coa\Interface\AddOns`,
+		`Ascension Launcher\resources\coa\Interface\AddOns`,
+		`Games\ascension\CoA\CoA2\Interface\AddOns`,
+		`Jeux\ascension\CoA\CoA2\Interface\AddOns`,
+	}
+	for l := 'C'; l <= 'Z'; l++ {
+		for _, r := range relatifs {
+			d := fmt.Sprintf(`%c:\%s`, l, r)
+			if estAddOns(d) {
+				return d
+			}
+		}
+		// Autres dossiers d'installation : X:\ascension\CoA\*\Interface\AddOns (avec CoA_FR de préférence).
+		l2, _ := filepath.Glob(fmt.Sprintf(`%c:\ascension\CoA\*\Interface\AddOns`, l))
+		for _, d := range l2 {
+			if st, err := os.Stat(filepath.Join(d, "CoA_FR")); err == nil && st.IsDir() {
+				return d
+			}
+		}
+		if len(l2) > 0 {
+			return l2[0]
+		}
+	}
+	return ""
+}
+
+// versionInstallee : lit « ## Version: » dans CoA_FR.toc.
+func versionInstallee(addons string) string {
+	b, err := os.ReadFile(filepath.Join(addons, "CoA_FR", "CoA_FR.toc"))
+	if err != nil {
+		return ""
+	}
+	m := regexp.MustCompile(`## Version:\s*(\S+)`).FindSubmatch(b)
+	if m == nil {
+		return ""
+	}
+	return string(m[1])
+}
+
+// fichiersReleve : fichiers CoA_FR.lua des SavedVariables (un par compte).
+func fichiersReleve(addons string) []string {
+	wtf := filepath.Join(addons, "..", "..", "WTF", "Account", "*", "SavedVariables", "CoA_FR.lua")
+	l, _ := filepath.Glob(wtf)
+	return l
+}
+
+// langueDuJeu : langue choisie dans l'addon (SavedVariables), si on la trouve.
+func langueDuJeu(addons string) string {
+	re := regexp.MustCompile(`\["langue"\]\s*=\s*"(\w+)"`)
+	for _, f := range fichiersReleve(addons) {
+		if b, err := os.ReadFile(f); err == nil {
+			if m := re.FindSubmatch(b); m != nil {
+				return string(m[1])
+			}
+		}
+	}
+	return ""
+}
+
+func telechargerManifeste() (*Manifeste, error) {
+	rep, err := client.Get(urlManifeste + "?t=" + fmt.Sprint(time.Now().Unix()))
+	if err != nil {
+		return nil, err
+	}
+	defer rep.Body.Close()
+	if rep.StatusCode != 200 {
+		return nil, fmt.Errorf("GitHub : %s", rep.Status)
+	}
+	var m Manifeste
+	if err := json.NewDecoder(rep.Body).Decode(&m); err != nil {
+		return nil, err
+	}
+	return &m, nil
+}
+
+func shaFichier(f string) string {
+	fh, err := os.Open(f)
+	if err != nil {
+		return ""
+	}
+	defer fh.Close()
+	h := sha256.New()
+	io.Copy(h, fh)
+	return hex.EncodeToString(h.Sum(nil))
+}
+
+type Tache struct {
+	Dossier, Chemin string
+	Fichier         Fichier
+}
+
+// dossiersPour : dossiers nécessaires pour une langue.
+func dossiersPour(l Langue) []string {
+	if l.Dossier == "" {
+		return []string{"CoA_FR"}
+	}
+	return []string{"CoA_FR", l.Dossier}
+}
+
+// aFaire : fichiers absents ou différents de ceux du manifeste.
+func aFaire(m *Manifeste, addons string, l Langue) (taches []Tache, total int64) {
+	for _, d := range dossiersPour(l) {
+		for chemin, f := range m.Dossiers[d] {
+			local := filepath.Join(addons, d, filepath.FromSlash(chemin))
+			if st, err := os.Stat(local); err == nil && st.Size() == f.Taille && shaFichier(local) == f.Sha256 {
+				continue
+			}
+			taches = append(taches, Tache{d, chemin, f})
+			total += f.Taille
+		}
+	}
+	return
+}
+
+// telecharger : télécharge un fichier dans un fichier temporaire, vérifie l'empreinte puis remplace.
+func telecharger(m *Manifeste, addons string, t Tache, avance func(int64)) error {
+	parts := strings.Split(t.Dossier+"/"+t.Chemin, "/")
+	for i, p := range parts {
+		parts[i] = url.PathEscape(p)
+	}
+	rep, err := client.Get(m.Base + strings.Join(parts, "/"))
+	if err != nil {
+		return err
+	}
+	defer rep.Body.Close()
+	if rep.StatusCode != 200 {
+		return fmt.Errorf("%s : %s", t.Chemin, rep.Status)
+	}
+	dest := filepath.Join(addons, t.Dossier, filepath.FromSlash(t.Chemin))
+	os.MkdirAll(filepath.Dir(dest), 0o755)
+	tmp := dest + ".telechargement"
+	fh, err := os.Create(tmp)
+	if err != nil {
+		return err
+	}
+	h := sha256.New()
+	buf := make([]byte, 64*1024)
+	for {
+		n, e := rep.Body.Read(buf)
+		if n > 0 {
+			fh.Write(buf[:n])
+			h.Write(buf[:n])
+			avance(int64(n))
+		}
+		if e == io.EOF {
+			break
+		}
+		if e != nil {
+			fh.Close()
+			os.Remove(tmp)
+			return e
+		}
+	}
+	fh.Close()
+	if hex.EncodeToString(h.Sum(nil)) != t.Fichier.Sha256 {
+		os.Remove(tmp)
+		return fmt.Errorf("%s : fichier abîmé pendant le téléchargement, réessayez", t.Chemin)
+	}
+	os.Remove(dest)
+	return os.Rename(tmp, dest)
+}
+
+// autresLangues : paquets de langue installés qui ne servent pas à la langue choisie.
+func autresLangues(addons string, l Langue) []string {
+	var r []string
+	for _, x := range Langues {
+		if x.Dossier != "" && x.Dossier != l.Dossier {
+			if st, err := os.Stat(filepath.Join(addons, x.Dossier)); err == nil && st.IsDir() {
+				r = append(r, x.Dossier)
+			}
+		}
+	}
+	return r
+}
+
+func taille(o int64) string {
+	if o >= 1<<20 {
+		return fmt.Sprintf("%.1f Mo", float64(o)/(1<<20))
+	}
+	return fmt.Sprintf("%d Ko", (o+1023)/1024)
+}

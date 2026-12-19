@@ -1,0 +1,554 @@
+{
+ "version": "1.4.8",
+ "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/main/",
+ "nouveautes": {
+  "frFR": "1.4.8 : allemand et italien complets ; téléchargements par langue et mise à jour légère sur GitHub.",
+  "deDE": "1.4.8: Deutsche Übersetzung vollständig: Quests, Dialoge, Tooltips, Oberfläche und Jahrmarkt von Azzar.",
+  "esES": "1.4.6: misiones y nombres de hechizos, objetos, lugares y PNJ traducidos al español.",
+  "ruRU": "1.4.6: переведены названия заклинаний, предметов, мест и НИП, а также часть заданий.",
+  "itIT": "1.4.8: aggiunta la Fiera di Azzar e le nuove missioni di Tirisfal.",
+  "ptBR": "1.4.6: missões e nomes de feitiços, itens, lugares e PNJs traduzidos para o português."
+ },
+ "dossiers": {
+  "CoA_FR": {
+   "CoA_FR.toc": {
+    "sha256": "3910facbf630aeea482dd427afd641dfe64449393bcb397218c552f465d4de8a",
+    "taille": 970
+   },
+   "Commandes.lua": {
+    "sha256": "6bcdb8b3a8917a7d6c88b33babad5a37f4e6286e7a97d9c52a1d5830253f286d",
+    "taille": 3365
+   },
+   "Config.lua": {
+    "sha256": "ddceeeb7b3df1c3de485d5f51a9d6e5bb322e7bc390f842fac8900374f7e66bd",
+    "taille": 13586
+   },
+   "Dialogues.lua": {
+    "sha256": "d6cb67baeb1fc0aabc72699524c5441753c38d4e33228cbc89d0d78e079dded0",
+    "taille": 2853
+   },
+   "Discussion.lua": {
+    "sha256": "e65b25740811f04e97f48bb98cd303e4c048855e3310991401afe6882e792c91",
+    "taille": 6704
+   },
+   "Donnees/Auto.lua": {
+    "sha256": "e497f10cde93caa9e872d4608de20091ef71d346a07c8ac3a84ecef1bb1b51ea",
+    "taille": 1855572
+   },
+   "Donnees/O_desc1.lua": {
+    "sha256": "7904af0c4281856c054daa07bd80d416d78759c88749fc49fde358da69e442bd",
+    "taille": 3396694
+   },
+   "Donnees/O_dialogue1.lua": {
+    "sha256": "42443d4622fb80e66418ed16311cd61c5cfd3ad8d8b9162d54ed49ceeea21dd7",
+    "taille": 3260816
+   },
+   "Donnees/O_dialogue2.lua": {
+    "sha256": "7ac04eb46980a2559c1ae4c36017259eb843d304ef84faf00ce0d7d0d5d2cdaa",
+    "taille": 3479336
+   },
+   "Donnees/O_dialogue3.lua": {
+    "sha256": "eee193ce1b56c33fa7578ab165419a38f8f03f2e038cd2e703cf9962b6866b17",
+    "taille": 3589235
+   },
+   "Donnees/O_dialogue4.lua": {
+    "sha256": "c6cb21520f8df62c1ae574f9429456c8c2668b2764e49f0ece10108a0c18a27d",
+    "taille": 1621442
+   },
+   "Donnees/O_ensemble1.lua": {
+    "sha256": "b4aff7b8e5ba07a04bc0dd471fd2cb1dee4e7a3614ac8efc7cc3ad4b91fdde3f",
+    "taille": 28115
+   },
+   "Donnees/O_faction1.lua": {
+    "sha256": "fec2267b04de2e4665c485feed8c0c9c67f98c868f6b53a2e12f3175be1d726c",
+    "taille": 51882
+   },
+   "Donnees/O_hautfait1.lua": {
+    "sha256": "acab1bf28e60436db68fd5cb4c0395f3e7c827b2e347814316d0514ce24a5841",
+    "taille": 325018
+   },
+   "Donnees/O_infobulle1.lua": {
+    "sha256": "b31014a2408b3a5b37a28a6282e27b6cbcd1707dd28cf385ebefbcd8f75309fd",
+    "taille": 739940
+   },
+   "Donnees/O_interface1.lua": {
+    "sha256": "3f560dfc30058066371d7adc17fe3bef3caa7b83f686ca29160d4975fe91fabd",
+    "taille": 752947
+   },
+   "Donnees/O_monde1.lua": {
+    "sha256": "d363125edde813a86b48a2b480ec74a8ecac36d141776dcbcd44334b4a140be0",
+    "taille": 287560
+   },
+   "Donnees/O_objet1.lua": {
+    "sha256": "62e34115d790cdae19b305a130d5a0ba42c0a00ebad9c293abfdf958b0245983",
+    "taille": 1107837
+   },
+   "Donnees/O_objet2.lua": {
+    "sha256": "3a669c54de4321625e4b7818d9e9aec3970c0dec653cfc3a7928b513d5f2c924",
+    "taille": 953156
+   },
+   "Donnees/O_page1.lua": {
+    "sha256": "14840c9c9b3e944979120c506f6af80e5d73d58f7e823a0c4fc332258090cb49",
+    "taille": 1387273
+   },
+   "Donnees/O_pnj1.lua": {
+    "sha256": "877a4f6760126994cc2b4146c6c17694bb777b33642e011f27b67eabd694876c",
+    "taille": 918598
+   },
+   "Donnees/O_pnj2.lua": {
+    "sha256": "9e1ba66fc2aabf311c39e638c291fedf87ae850ac5acbce4e527575e9a7a62bd",
+    "taille": 109674
+   },
+   "Donnees/O_quete1.lua": {
+    "sha256": "ba3b4aac82c9ac201bafd40938efa4b1530a431c96b1f1bdda1020137a1592dc",
+    "taille": 7051919
+   },
+   "Donnees/O_quete2.lua": {
+    "sha256": "fc53b7b58423a41c50d4714e5ebb230a92b7009c00d8c0d0ab6df7f53205efde",
+    "taille": 5214863
+   },
+   "Donnees/O_sort1.lua": {
+    "sha256": "10c3a6f82c58a320e82aac0d9251f03d0359504f37017ddd33c050413e70bfd1",
+    "taille": 991562
+   },
+   "Donnees/O_sort2.lua": {
+    "sha256": "43ff8ab1e0709801e46db3efa20a39227a08451a91b8176d6754837fa0f86d17",
+    "taille": 194211
+   },
+   "Donnees/O_zone1.lua": {
+    "sha256": "5ae332246ae8094805ffeb3c5b84a5cc7cc909cb179e7d4e07d40befdb8fb44e",
+    "taille": 46238
+   },
+   "Donnees/Textes.lua": {
+    "sha256": "d0b855ef7f9cbe77081814190e8fbbb391e912940f324c0b1c5e584a5b34ae4a",
+    "taille": 1976797
+   },
+   "Extras.lua": {
+    "sha256": "d9d89e9b5e88a819ccdb83691368e76484a49208b13a00666ce41b0dcaafa4db",
+    "taille": 13504
+   },
+   "HautsFaits.lua": {
+    "sha256": "728631c3db7b63e20a331cddf3b2130ff9fa01c436f82ffbb7733a81ffa6b300",
+    "taille": 1956
+   },
+   "Infobulles.lua": {
+    "sha256": "267db812fcc7edcebf226f219661754df1e4567b111d115fd597589105e2579e",
+    "taille": 11159
+   },
+   "Interface.lua": {
+    "sha256": "c0f91006c3f93409693916cc6241b5e3ce0a2d6ad661d7423e786bb974be91fb",
+    "taille": 14399
+   },
+   "Media/buffs.tga": {
+    "sha256": "4f2d74318eaadbf64e040b61076b2f2cd696267f8875ac895dbd1db27a1e260c",
+    "taille": 16428
+   },
+   "Media/case.tga": {
+    "sha256": "9dd1d5fd27927c940ee26e1520dbc7a5253a1257b53a21db07e1edb3b37667b2",
+    "taille": 4140
+   },
+   "Media/coche.tga": {
+    "sha256": "1f2ce4793c2cb6121b459baf716aa9bc7985ce86b19198b16ecd08c3b9409731",
+    "taille": 4140
+   },
+   "Media/croix.tga": {
+    "sha256": "7c9b4706593ac18849321b272fb0ffc27e6e2d07c0dd2fae4e1cd30b319a269b",
+    "taille": 4140
+   },
+   "Media/de.tga": {
+    "sha256": "8b1a1c543e27f1cbd159e23f83aa73dd4a15df2f8b5ab24cb78104db7d004f86",
+    "taille": 16428
+   },
+   "Media/es.tga": {
+    "sha256": "5c420dbab0760eee4f39e69caec896ed6f9e7267992225b3c704fa4071199eda",
+    "taille": 16428
+   },
+   "Media/fr.tga": {
+    "sha256": "e7d8ab048f0e235346e488b1ac980ff1188dbd8792a04f196308a44dd3de113f",
+    "taille": 16428
+   },
+   "Media/it.tga": {
+    "sha256": "86f3444cf6f032d0ed4d88eb9f9f9876742b53c5796154a1fd8f4f2302688d8d",
+    "taille": 16428
+   },
+   "Media/jetons.tga": {
+    "sha256": "58a7113457170a98c3992715802bbb8fec04728adbded03ddbc8002f7910f592",
+    "taille": 16428
+   },
+   "Media/pt.tga": {
+    "sha256": "b62fef35363788f0007ba2fa5225a37501cac3fc46777b9ce090b7b4e0c96a30",
+    "taille": 16428
+   },
+   "Media/ru.tga": {
+    "sha256": "d6e7de285b921c9685f9e09d6c8b58d70eff184eecc1f954bb0dfec7bb53e81c",
+    "taille": 16428
+   },
+   "Monde.lua": {
+    "sha256": "727cef5ce1ad18fcbfd00918186bfb9305410c49f083efbb9ee27126bf7b371e",
+    "taille": 3456
+   },
+   "Nouveautes.lua": {
+    "sha256": "eeec14b2c338b8f1c754f4e43c956a1ad06c69b0695fc600fed18c7a8381af09",
+    "taille": 6128
+   },
+   "Noyau.lua": {
+    "sha256": "a87dc8bfca4d2b3b6199af09de9e8fe7e68b7aa8134283dcaca675fb9263c971",
+    "taille": 22428
+   },
+   "Onglets.lua": {
+    "sha256": "521192c40aa6cc66734df2585783044f74d4b0bb66ad7e04ad96ad90ead1a6e8",
+    "taille": 83163
+   },
+   "Partage.lua": {
+    "sha256": "f10b367ab27ef028c20e62f3950afce8e56b450814b6be9644f102753c618cc2",
+    "taille": 13400
+   },
+   "Quetes.lua": {
+    "sha256": "321c5b562e913f2081775873f19cf89a2e70ed380fda4a6e3d4dee9f4624ec8a",
+    "taille": 6776
+   },
+   "Strez.lua": {
+    "sha256": "d6391cca940a6f45396e2ac48e8212ca0d2dd5423d73fc8fef0a6d9f47a20797",
+    "taille": 3277
+   }
+  },
+  "CoA_FR_deDE": {
+   "CoA_FR_deDE.toc": {
+    "sha256": "da143c496a870d6c14d536626479568386020cf6a7b190d788117f64be3d7a3c",
+    "taille": 708
+   },
+   "Donnees/Auto.lua": {
+    "sha256": "76606fdb7743d3f1153a5948a331945f557e2460b6ebecf430ade0ac41545574",
+    "taille": 1786560
+   },
+   "Donnees/O_dialogue1.lua": {
+    "sha256": "c35aafbc892b7647aee1be8c091cf91be9767c51ad7e0140cb1c83099dfe929f",
+    "taille": 3263789
+   },
+   "Donnees/O_dialogue2.lua": {
+    "sha256": "4fde060d0b2f71b9445a624318991449ef0fa58431972e36ab943f7596551cbc",
+    "taille": 3501106
+   },
+   "Donnees/O_dialogue3.lua": {
+    "sha256": "15060fa74ac04c466e940556f4c1c14975940b444ec369329f7c9a69339928b2",
+    "taille": 3589283
+   },
+   "Donnees/O_dialogue4.lua": {
+    "sha256": "56d4deaf2506349ee8f5c4fbec9602d8b4e844225ba302bb08b68227b64475d2",
+    "taille": 1553595
+   },
+   "Donnees/O_ensemble1.lua": {
+    "sha256": "53b80a397d4dccfddf29d2928eeaa09804783f85577f8451dbe3c2ea7343f547",
+    "taille": 27933
+   },
+   "Donnees/O_faction1.lua": {
+    "sha256": "64c81aa9d194b7b3743a447a5482a8fea75046d482fa3a54171a33d62243004a",
+    "taille": 51187
+   },
+   "Donnees/O_hautfait1.lua": {
+    "sha256": "e0ec2ef48a0272fc007968a9346d0e14dceb51277fd11559b22d7d9cc490581f",
+    "taille": 436640
+   },
+   "Donnees/O_infobulle1.lua": {
+    "sha256": "a3e7162dcd2aa2fd5a9cb1368efbf65a9b1202c9473bb2b42f3c15acc0d3f920",
+    "taille": 730946
+   },
+   "Donnees/O_interface1.lua": {
+    "sha256": "453ea780b371fde1068f50d1cee6d5e0a0e0710afc4a702ee9eeb2c81d3f7302",
+    "taille": 752849
+   },
+   "Donnees/O_monde1.lua": {
+    "sha256": "911eed10e2c5e33c280ecb586db0f0adec17450a1fc21793c03b6d5de0f258ec",
+    "taille": 295189
+   },
+   "Donnees/O_objet1.lua": {
+    "sha256": "b47d2e381db10f5392633e41a71ba3dcc060758c266465bdcc0cf14fc94c3240",
+    "taille": 1089819
+   },
+   "Donnees/O_objet2.lua": {
+    "sha256": "7dfa583c078b1838d18c39d1db7fccbae991c0ee79207307e5de617597e16e55",
+    "taille": 997269
+   },
+   "Donnees/O_page1.lua": {
+    "sha256": "d899d2bdcf360f49e7b753882fa09551dbcaa130c8fa3c584783cf504018d883",
+    "taille": 1350819
+   },
+   "Donnees/O_pnj1.lua": {
+    "sha256": "9840345b91a0cd9bd858c550134e396b745f1bb4b783abb0fd1b93fc342a79c8",
+    "taille": 919864
+   },
+   "Donnees/O_pnj2.lua": {
+    "sha256": "74541579e1af93f23f2338e50aecb0155e45bf20d9200f3b1e90a348681a3359",
+    "taille": 132258
+   },
+   "Donnees/O_quete1.lua": {
+    "sha256": "e3ddc696a26b81f2b017bd750a8429208b3638c3e26f3d86820e4daf6673efb6",
+    "taille": 7360362
+   },
+   "Donnees/O_quete2.lua": {
+    "sha256": "cb78b0c341adebe5231a58854f92a934f8c2b9f205d27d3bdc44e3ae8956dc6c",
+    "taille": 5867704
+   },
+   "Donnees/O_zone1.lua": {
+    "sha256": "3f83023a7285587e930e2b14c037e0d3fe7f4ab04533643378447bc71576831e",
+    "taille": 64822
+   },
+   "Langue.lua": {
+    "sha256": "6750c61475e2c3795231d20d6074088515a831bd510605bf0082465c10d82ee7",
+    "taille": 148874
+   }
+  },
+  "CoA_FR_esES": {
+   "CoA_FR_esES.toc": {
+    "sha256": "1217760a3534010dedd2f7fec45d672368cf2682a0bacb26b70713a51a794c75",
+    "taille": 700
+   },
+   "Donnees/Auto.lua": {
+    "sha256": "f93df6496743d9f0ede5c969295d1fb8f2276fbdae3be4ed07ec11fb720c70e5",
+    "taille": 469561
+   },
+   "Donnees/O_dialogue1.lua": {
+    "sha256": "4fa0f179861bbe802cbcdbc948b64c3718e0dea6e10e2a228e8e5d60968c7281",
+    "taille": 3096491
+   },
+   "Donnees/O_dialogue2.lua": {
+    "sha256": "c17d47a9970c58279cb24f6f36d8d60031296ccd73dcd792e480c1f30fae762b",
+    "taille": 3276528
+   },
+   "Donnees/O_dialogue3.lua": {
+    "sha256": "7f20e496f80effa542467578fde4b7b0c25a32d4072f43cab681700cdbefefae",
+    "taille": 3396341
+   },
+   "Donnees/O_dialogue4.lua": {
+    "sha256": "3b5fba965f1c1e16d68c574a430729359f2395ae123843cb1ce9afaa03b2056f",
+    "taille": 1483778
+   },
+   "Donnees/O_ensemble1.lua": {
+    "sha256": "10911dec4f955c91a87ee86701a874233f0688fd6972c3c6de456840e1f62afb",
+    "taille": 27930
+   },
+   "Donnees/O_faction1.lua": {
+    "sha256": "bdadc1567e681cfc9e8737537d87659cb5c10e46793280a1fb813cc29ffb2c40",
+    "taille": 50861
+   },
+   "Donnees/O_hautfait1.lua": {
+    "sha256": "315ada6a38f5445b6595170e7606f88a8e4aa99244d1b2e64f9b0e9d0d17cc0f",
+    "taille": 247275
+   },
+   "Donnees/O_infobulle1.lua": {
+    "sha256": "00abd1c83e075a8571268f93f5b25f226ab1b7801fbc1a9935b5a2b340faf461",
+    "taille": 708067
+   },
+   "Donnees/O_interface1.lua": {
+    "sha256": "ada2485f5371b111b8d0363787f8d3d8d637ed0c32bd4cc2998d4cb1f1643aae",
+    "taille": 730283
+   },
+   "Donnees/O_monde1.lua": {
+    "sha256": "8f01337959b022db54b6d541567689b8fa69814a2539ed6c9c3cd229d386a759",
+    "taille": 277185
+   },
+   "Donnees/O_objet1.lua": {
+    "sha256": "5e0732758d3559c80b3c9dda482614e51859bd2afac1a3a155e8b2e1479c475f",
+    "taille": 1101095
+   },
+   "Donnees/O_objet2.lua": {
+    "sha256": "3ed58a6f9d6c5fcfa728907709054693f3e9ef01ac282cc4d46747cdc09a1230",
+    "taille": 944466
+   },
+   "Donnees/O_page1.lua": {
+    "sha256": "39000c4e98f66c3c0cb2e7de743431301384f7ab7e010e66364c0080ad52ed8d",
+    "taille": 1234380
+   },
+   "Donnees/O_pnj1.lua": {
+    "sha256": "e98193d4e242f826a02cffb17018a5d84bcf7436c66308627a2d982812cec2ac",
+    "taille": 900610
+   },
+   "Donnees/O_pnj2.lua": {
+    "sha256": "3e27b3ae50d3aac18a93d313ee5999fd96c1e60565ce52f632d4b0cb7af01db9",
+    "taille": 82931
+   },
+   "Donnees/O_quete1.lua": {
+    "sha256": "1efdedcbfae58fc410bfcdcfe0b2a0f3871b261306d276ee21dd1eb28f56cfdc",
+    "taille": 6863310
+   },
+   "Donnees/O_quete2.lua": {
+    "sha256": "60c825d7dd042dc82a729f3440cad7fd31ed6c6473a8c51b05e602d86739bfcb",
+    "taille": 5310648
+   },
+   "Donnees/O_zone1.lua": {
+    "sha256": "77faa39b4783b14453462ed4ffe12a2f4159a2d8b240718d29c28344294e4bbc",
+    "taille": 67061
+   },
+   "Langue.lua": {
+    "sha256": "435e0cc168491ff257ce6ac8ab2d764fcd4b5f43c368be5e4a36ada656e969da",
+    "taille": 140424
+   }
+  },
+  "CoA_FR_ruRU": {
+   "CoA_FR_ruRU.toc": {
+    "sha256": "22201c9fbeb62dd31976c42209af3729674a200b36d6bd43e7230433093da527",
+    "taille": 831
+   },
+   "Donnees/Auto.lua": {
+    "sha256": "a411a94b4c0fedf1b6b8aa5c0e34f879fae3658a77599526a8dd244497aac2cc",
+    "taille": 599421
+   },
+   "Donnees/O_desc1.lua": {
+    "sha256": "8e9257c0cf4ecd92024bc8f007fbe06e7d47f4138df2969da20fa6c559950652",
+    "taille": 3831899
+   },
+   "Donnees/O_dialogue1.lua": {
+    "sha256": "2b8afe8645416326b1d1d60c4fabd93cb096ad365253ea5f613a7bb65c838c96",
+    "taille": 3990241
+   },
+   "Donnees/O_dialogue2.lua": {
+    "sha256": "9f36fa7a295ed08e30eef6bb273a4f0b2f13cca484ab129f9d54dbc9dd08316c",
+    "taille": 4249021
+   },
+   "Donnees/O_dialogue3.lua": {
+    "sha256": "3b75c963e3bc04473f9d4d39c1688439a364b64837351c892830b4c4352286d9",
+    "taille": 4378208
+   },
+   "Donnees/O_dialogue4.lua": {
+    "sha256": "729f498e21974a951097845e08a7fd51b3092698137a76a0a85fca953b31b4ff",
+    "taille": 1953830
+   },
+   "Donnees/O_ensemble1.lua": {
+    "sha256": "d92371f64d32a3fe5eea0cb2da4d07fc64d2d4e0c9b1d44662683dbb661e4986",
+    "taille": 34799
+   },
+   "Donnees/O_faction1.lua": {
+    "sha256": "2b3e70b34e43e79a6b35433e915740586f47cc86f9f99dde2e81b4830ede6ec5",
+    "taille": 66103
+   },
+   "Donnees/O_hautfait1.lua": {
+    "sha256": "03d365bf3736bc3bd6bf51ab3ca50e165bb7c935cb8ec6758d1699376fb8fa70",
+    "taille": 587595
+   },
+   "Donnees/O_infobulle1.lua": {
+    "sha256": "e6498cf049eb497178eab688eb695e6fa1d52ae7582daba4359d6713acf4d6f1",
+    "taille": 931745
+   },
+   "Donnees/O_interface1.lua": {
+    "sha256": "66e5c32f50e56e16d06b02cab2417c0c18ecba91133715a15a5a9737cf1630d2",
+    "taille": 984295
+   },
+   "Donnees/O_monde1.lua": {
+    "sha256": "8f54c4d3baa44687938ae085aab2919c8437d95210c0e6daa9e3822f1d536c5f",
+    "taille": 374977
+   },
+   "Donnees/O_objet1.lua": {
+    "sha256": "02337d351c27df22ea3f73639fb6fe153c900d88ddbeefa1d102a419eceea830",
+    "taille": 1491030
+   },
+   "Donnees/O_objet2.lua": {
+    "sha256": "1b29491ca3fbf91483bd8f546403a317a8064039bc07438a666387d3a0034dfc",
+    "taille": 1287667
+   },
+   "Donnees/O_page1.lua": {
+    "sha256": "14dc2413dc7c79ba7e15d7cda4150ef4aa0c4a71ded482e954ae5f320627696e",
+    "taille": 1621412
+   },
+   "Donnees/O_pnj1.lua": {
+    "sha256": "be1928bc4bed912c2b9e1594cc3971e42c1a830453d2f04317c24df8c3fc2126",
+    "taille": 1223839
+   },
+   "Donnees/O_pnj2.lua": {
+    "sha256": "4102f2b7c1b898a4e4bf28ae910a784f3bafd62e2d27b55ee2149244a5efe264",
+    "taille": 220030
+   },
+   "Donnees/O_quete1.lua": {
+    "sha256": "04b29a5baa42a6f6e42b16e1fda4d7bffa2b7cc724263ae7615b60b997d61423",
+    "taille": 9042744
+   },
+   "Donnees/O_quete2.lua": {
+    "sha256": "8f759b629c5decf09cfbb9ffd0d6c022cfe18e43faf17f2aeecb09199454c359",
+    "taille": 6855244
+   },
+   "Donnees/O_sort1.lua": {
+    "sha256": "3da9d1b1d5537a3d139021234424f5cc6916a8893e2a40b1ed3c4dfa8a819ff2",
+    "taille": 1307188
+   },
+   "Donnees/O_sort2.lua": {
+    "sha256": "29a70ffe0f77bf54cf6bb1f784477980971566948ea55f39a5c8dc8133778663",
+    "taille": 263317
+   },
+   "Donnees/O_zone1.lua": {
+    "sha256": "905a7ff029e320a0dd4f8e72eaf6e829fb0f5ccd964cab82b44861fb430846ca",
+    "taille": 90162
+   },
+   "Langue.lua": {
+    "sha256": "2b06bc1be4b66ab7f81abe93104ce33255f60e6936aaeae995580c59e870ecf2",
+    "taille": 195161
+   },
+   "Polices/DejaVuSansCondensed.ttf": {
+    "sha256": "8b4d7f13947aa922594024f078cc9e89e8aa1ae6172150cbfe83f234be4f8985",
+    "taille": 682828
+   },
+   "Polices/LICENCE_DejaVu.txt": {
+    "sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9",
+    "taille": 3859
+   }
+  },
+  "CoA_FR_itIT": {
+   "CoA_FR_itIT.toc": {
+    "sha256": "af470a49cf0342db3c400eee948d008796b704651aa6c0b40f4f42a1e7d8fbe6",
+    "taille": 320
+   },
+   "Donnees/Auto.lua": {
+    "sha256": "d15b81ee0f815eabc95e5fa8719dedbc263e0871f5f668bd03ac026a44ab3cef",
+    "taille": 1767780
+   },
+   "Donnees/O_interface1.lua": {
+    "sha256": "e408453e7c6ca473e32c236afb0b9c2e680ba750695e2d9978eabc2f8f14d60e",
+    "taille": 731299
+   },
+   "Langue.lua": {
+    "sha256": "d09d9635bda15c9ff68c97cbcf37101fa8456b42b4902c60f7ddab5a10ad4263",
+    "taille": 141612
+   }
+  },
+  "CoA_FR_ptBR": {
+   "CoA_FR_ptBR.toc": {
+    "sha256": "e0c1c2be57f4942127b2f27293e5a33cae2107910d60be2cf4ec5b9d618c83e4",
+    "taille": 455
+   },
+   "Donnees/Auto.lua": {
+    "sha256": "88aa556c5f49bdf15e6ac73231fea40ab0967f044540372f88b245addc2072ef",
+    "taille": 487855
+   },
+   "Donnees/O_interface1.lua": {
+    "sha256": "e261894b61c198c7213cbbc1c1f8095b776faaa27e2c0298b9777da52bd0975c",
+    "taille": 730241
+   },
+   "Donnees/O_monde1.lua": {
+    "sha256": "c66263a04111c2c5c9dcb22242c9e8786d02cf9109b13bdb33da5f4797a2da75",
+    "taille": 126345
+   },
+   "Donnees/O_objet1.lua": {
+    "sha256": "aa6e28cf3714b73b0676222c2335d7964ca74d2a529d0c234d9c8a62c7c90e34",
+    "taille": 633136
+   },
+   "Donnees/O_objet2.lua": {
+    "sha256": "c116ff100c3b29e6953c9c4ce5f845db658c76cd6345b9eb09d2dc6043611951",
+    "taille": 204368
+   },
+   "Donnees/O_pnj1.lua": {
+    "sha256": "2996f72ce505b4df69fb5bbada110206f0df7d05a819c35fb64aa5f5c75dc2bf",
+    "taille": 484541
+   },
+   "Donnees/O_quete1.lua": {
+    "sha256": "4df1853d0975fa4aabd1cf2bb261b6e70feb8c8ac8dd3873fe58e7ba54974db3",
+    "taille": 161956
+   },
+   "Donnees/O_zone1.lua": {
+    "sha256": "d20a1065c5c14f222269b579172b062a2a231365df3246e8867290aeb1fb4192",
+    "taille": 40110
+   },
+   "Langue.lua": {
+    "sha256": "a9c6ae2f710ed9570671b0e966f61e777048c09ceba35374a55e28858f1ffad4",
+    "taille": 141578
+   }
+  }
+ }
+}
