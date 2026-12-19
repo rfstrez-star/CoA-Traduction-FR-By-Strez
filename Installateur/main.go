@@ -4,6 +4,7 @@ package main
 
 import (
 	"fmt"
+	"net/url"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -23,6 +24,10 @@ type appli struct {
 	barre                *walk.ProgressBar
 	bouton, boutonReleve *walk.PushButton
 	nettoyer             *walk.CheckBox
+	gDossier, gLangue    *walk.GroupBox
+	gNouv                *walk.GroupBox
+	lInst, lDispo        *walk.Label
+	bChanger, bPage      *walk.PushButton
 	reglages             Reglages
 	manif                *Manifeste
 	occupe, pret         bool
@@ -38,31 +43,57 @@ func (a *appli) langueChoisie() Langue {
 
 func (a *appli) sync(f func()) { a.mw.Synchronize(f) }
 
+// t : texte de l'interface dans la langue choisie.
+func (a *appli) t(id string) string {
+	i := 0
+	if a.langue != nil && a.pret {
+		i = a.langue.CurrentIndex()
+	}
+	if i < 0 || i > 5 {
+		i = 0
+	}
+	return textes[id][i]
+}
+
+// appliquerTextes : remet tous les libellés dans la langue choisie.
+func (a *appli) appliquerTextes() {
+	a.mw.SetTitle(a.t("titre"))
+	a.gDossier.SetTitle(a.t("dossier"))
+	a.bChanger.SetText(a.t("changer"))
+	a.gLangue.SetTitle(a.t("langue"))
+	a.nettoyer.SetText(a.t("nettoyer"))
+	a.lInst.SetText(a.t("vinst"))
+	a.lDispo.SetText(a.t("vdispo"))
+	a.gNouv.SetTitle(a.t("nouveautes"))
+	a.boutonReleve.SetText(a.t("releve"))
+	a.bPage.SetText(a.t("page"))
+}
+
 // rafraichir : relit l'état du jeu et compare avec le manifeste (en arrière-plan).
 func (a *appli) rafraichir() {
 	addons := a.reglages.AddOns
 	if !estAddOns(addons) {
-		a.etatDossier.SetText("Dossier introuvable : choisissez Interface\\AddOns du jeu avec « Changer ».")
+		a.etatDossier.SetText(a.t("introuvable"))
 		a.vInst.SetText("—")
 		a.bouton.SetEnabled(false)
 		return
 	}
 	a.dossier.SetText(addons)
-	a.etatDossier.SetText("Dossier du jeu trouvé.")
+	a.etatDossier.SetText(a.t("trouve"))
 	v := versionInstallee(addons)
 	if v == "" {
-		v = "non installé"
+		v = a.t("noninstalle")
 	}
 	a.vInst.SetText(v)
 	l := a.langueChoisie()
-	a.etat.SetText("Vérification des fichiers…")
+	a.etat.SetText(a.t("verif"))
 	a.bouton.SetEnabled(false)
 	go func() {
 		if a.manif == nil {
 			m, err := telechargerManifeste()
 			if err != nil {
 				a.sync(func() {
-					a.etat.SetText("Impossible de joindre GitHub : " + err.Error())
+					a.etat.SetText(a.t("github") + err.Error())
 					a.vDispo.SetText("?")
 				})
 				return
@@ -78,14 +109,14 @@ func (a *appli) rafraichir() {
 			}
 			a.nouveautes.SetText(txt)
 			if len(taches) == 0 {
-				a.etat.SetText("Tout est à jour pour cette langue.")
-				a.bouton.SetText("Réinstaller")
+				a.etat.SetText(a.t("ajour"))
+				a.bouton.SetText(a.t("reinstaller"))
 			} else {
-				a.etat.SetText(fmt.Sprintf("%d fichier(s) à télécharger (%s).", len(taches), taille(total)))
+				a.etat.SetText(fmt.Sprintf(a.t("afaire"), len(taches), taille(total)))
 				if versionInstallee(addons) == "" {
-					a.bouton.SetText("Installer")
+					a.bouton.SetText(a.t("installer"))
 				} else {
-					a.bouton.SetText("Mettre à jour")
+					a.bouton.SetText(a.t("maj"))
 				}
 			}
 			a.bouton.SetEnabled(true)
@@ -108,7 +139,7 @@ func (a *appli) installer() {
 		var erreur error
 		for i, t := range taches {
 			n := i + 1
-			a.sync(func() { a.etat.SetText(fmt.Sprintf("Téléchargement %d/%d : %s", n, len(taches), t.Chemin)) })
+			a.sync(func() { a.etat.SetText(fmt.Sprintf(a.t("telech"), n, len(taches), t.Chemin)) })
 			erreur = telecharger(a.manif, addons, t, func(o int64) {
 				fait += o
 				p := 100
@@ -132,10 +163,10 @@ func (a *appli) installer() {
 			a.barre.SetValue(100)
 			if erreur != nil {
 				a.barre.SetValue(0)
-				walk.MsgBox(a.mw, "CoA Translate", "Erreur : "+erreur.Error(), walk.MsgBoxIconError)
+				walk.MsgBox(a.mw, "CoA Translate", a.t("erreur")+erreur.Error(), walk.MsgBoxIconError)
 			} else {
 				walk.MsgBox(a.mw, "CoA Translate",
-					"C'est fait ! Version "+a.manif.Version+" installée.\n\nDans le jeu, faites /reload (ou relancez le jeu s'il était fermé).\nPour changer la langue dans le jeu : /coafr langue",
+					fmt.Sprintf(a.t("fini"), a.manif.Version),
 					walk.MsgBoxIconInformation)
 			}
 			a.rafraichir()
@@ -144,7 +175,7 @@ func (a *appli) installer() {
 }
 
 func (a *appli) changerDossier() {
-	dlg := walk.FileDialog{Title: "Choisissez le dossier Interface\\AddOns du jeu"}
+	dlg := walk.FileDialog{Title: a.t("choisir")}
 	if ok, err := dlg.ShowBrowseFolder(a.mw); err != nil || !ok {
 		return
 	}
@@ -155,7 +186,7 @@ func (a *appli) changerDossier() {
 		}
 	}
 	if !estAddOns(d) {
-		walk.MsgBox(a.mw, "CoA Translate", "Ce dossier n'est pas un dossier Interface\\AddOns de WoW.", walk.MsgBoxIconWarning)
+		walk.MsgBox(a.mw, "CoA Translate", a.t("pasaddons"), walk.MsgBoxIconWarning)
 		return
 	}
 	a.reglages.AddOns = d
@@ -166,15 +197,15 @@ func (a *appli) changerDossier() {
 func (a *appli) envoyerReleve() {
 	l := fichiersReleve(a.reglages.AddOns)
 	if len(l) == 0 {
-		walk.MsgBox(a.mw, "CoA Translate", "Aucun relevé trouvé. Jouez un peu avec l'addon, puis faites /reload ou quittez le jeu.", walk.MsgBoxIconInformation)
+		walk.MsgBox(a.mw, "CoA Translate", a.t("pasreleve"), walk.MsgBoxIconInformation)
 		return
 	}
 	exec.Command("explorer", "/select,", l[0]).Start()
-	sujet := "Relevé CoA Translate"
-	corps := "Bonjour, voici mon relevé (fichier CoA_FR.lua en pièce jointe)."
-	lien := "mailto:" + adresseReleve + "?subject=" + strings.ReplaceAll(sujet, " ", "%20") + "&body=" + strings.ReplaceAll(corps, " ", "%20")
+	sujet := url.QueryEscape(a.t("sujet"))
+	corps := url.QueryEscape(a.t("corps"))
+	lien := "mailto:" + adresseReleve + "?subject=" + strings.ReplaceAll(sujet, "+", "%20") + "&body=" + strings.ReplaceAll(corps, "+", "%20")
 	exec.Command("rundll32", "url.dll,FileProtocolHandler", lien).Start()
-	walk.MsgBox(a.mw, "CoA Translate", "Votre messagerie s'ouvre : joignez-y le fichier CoA_FR.lua qui vient d'être sélectionné dans l'Explorateur.", walk.MsgBoxIconInformation)
+	walk.MsgBox(a.mw, "CoA Translate", a.t("mail"), walk.MsgBoxIconInformation)
 }
 
 func main() {
@@ -204,36 +235,37 @@ func main() {
 		Size:     Size{Width: 600, Height: 560},
 		Layout:   VBox{Margins: Margins{Left: 14, Top: 14, Right: 14, Bottom: 14}, Spacing: 10},
 		Children: []Widget{
-			GroupBox{Title: "Dossier du jeu (Interface\\AddOns)", Layout: VBox{}, Children: []Widget{
+			GroupBox{AssignTo: &a.gDossier, Layout: VBox{}, Children: []Widget{
 				Composite{Layout: HBox{MarginsZero: true}, Children: []Widget{
 					LineEdit{AssignTo: &a.dossier, ReadOnly: true},
-					PushButton{Text: "Changer…", OnClicked: a.changerDossier},
+					PushButton{AssignTo: &a.bChanger, OnClicked: a.changerDossier},
 				}},
 				Label{AssignTo: &a.etatDossier},
 			}},
-			GroupBox{Title: "Langue de traduction", Layout: HBox{}, Children: []Widget{
+			GroupBox{AssignTo: &a.gLangue, Layout: HBox{}, Children: []Widget{
 				ComboBox{AssignTo: &a.langue, Model: noms, CurrentIndex: choix, OnCurrentIndexChanged: func() {
 					if !a.pret {
 						return
 					}
 					a.reglages.Langue = a.langueChoisie().Code
 					ecrireReglages(a.reglages)
+					a.appliquerTextes()
 					a.rafraichir()
 				}},
-				CheckBox{AssignTo: &a.nettoyer, Text: "Supprimer les autres langues (gagne de la place)"},
+				CheckBox{AssignTo: &a.nettoyer},
 			}},
 			Composite{Layout: Grid{Columns: 4, MarginsZero: true}, Children: []Widget{
-				Label{Text: "Version installée :"}, Label{AssignTo: &a.vInst, Text: "—"},
-				Label{Text: "Dernière version :"}, Label{AssignTo: &a.vDispo, Text: "…"},
+				Label{AssignTo: &a.lInst}, Label{AssignTo: &a.vInst, Text: "—"},
+				Label{AssignTo: &a.lDispo}, Label{AssignTo: &a.vDispo, Text: "…"},
 			}},
-			GroupBox{Title: "Nouveautés", Layout: VBox{}, Children: []Widget{
+			GroupBox{AssignTo: &a.gNouv, Layout: VBox{}, Children: []Widget{
 				TextEdit{AssignTo: &a.nouveautes, ReadOnly: true, VScroll: true},
 			}},
 			ProgressBar{AssignTo: &a.barre, MinValue: 0, MaxValue: 100},
 			Label{AssignTo: &a.etat, Text: "…"},
 			Composite{Layout: HBox{MarginsZero: true}, Children: []Widget{
-				PushButton{AssignTo: &a.boutonReleve, Text: "Envoyer mon relevé", OnClicked: a.envoyerReleve},
-				PushButton{Text: "Page GitHub", OnClicked: func() {
+				PushButton{AssignTo: &a.boutonReleve, OnClicked: a.envoyerReleve},
+				PushButton{AssignTo: &a.bPage, OnClicked: func() {
 					exec.Command("rundll32", "url.dll,FileProtocolHandler", urlDepot).Start()
 				}},
 				HSpacer{},
@@ -246,6 +278,7 @@ func main() {
 		return
 	}
 	a.pret = true
+	a.appliquerTextes()
 	a.reglages.Langue = a.langueChoisie().Code
 	a.rafraichir()
 	a.mw.Run()

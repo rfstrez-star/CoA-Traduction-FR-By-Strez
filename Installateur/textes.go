@@ -1,0 +1,41 @@
+package main
+
+// Textes de l'installateur dans les 6 langues (ordre de Langues : fr, de, es, ru, it, pt).
+
+var textes = map[string][6]string{
+	"titre":       {"CoA Translate by Strez — installateur", "CoA Translate by Strez — Installationsprogramm", "CoA Translate by Strez — instalador", "CoA Translate by Strez — установщик", "CoA Translate by Strez — programma di installazione", "CoA Translate by Strez — instalador"},
+	"dossier":     {"Dossier du jeu (Interface\\AddOns)", "Spielordner (Interface\\AddOns)", "Carpeta del juego (Interface\\AddOns)", "Папка игры (Interface\\AddOns)", "Cartella del gioco (Interface\\AddOns)", "Pasta do jogo (Interface\\AddOns)"},
+	"changer":     {"Changer…", "Ändern…", "Cambiar…", "Изменить…", "Cambia…", "Alterar…"},
+	"introuvable": {"Dossier introuvable : choisissez Interface\\AddOns du jeu avec « Changer ».", "Ordner nicht gefunden: Wählt mit „Ändern“ den Ordner Interface\\AddOns des Spiels.", "Carpeta no encontrada: elige Interface\\AddOns del juego con «Cambiar».", "Папка не найдена: укажите Interface\\AddOns игры кнопкой «Изменить».", "Cartella non trovata: scegli Interface\\AddOns del gioco con «Cambia».", "Pasta não encontrada: escolha Interface\\AddOns do jogo com «Alterar»."},
+	"trouve":      {"Dossier du jeu trouvé.", "Spielordner gefunden.", "Carpeta del juego encontrada.", "Папка игры найдена.", "Cartella del gioco trovata.", "Pasta do jogo encontrada."},
+	"noninstalle": {"non installé", "nicht installiert", "no instalado", "не установлено", "non installato", "não instalado"},
+	"verif":       {"Vérification des fichiers…", "Dateien werden geprüft…", "Comprobando archivos…", "Проверка файлов…", "Verifica dei file…", "Verificando arquivos…"},
+	"github":      {"Impossible de joindre GitHub : ", "GitHub nicht erreichbar: ", "No se puede conectar con GitHub: ", "Не удалось связаться с GitHub: ", "Impossibile contattare GitHub: ", "Não foi possível acessar o GitHub: "},
+	"ajour":       {"Tout est à jour pour cette langue.", "Für diese Sprache ist alles aktuell.", "Todo está actualizado para este idioma.", "Для этого языка всё актуально.", "Tutto è aggiornato per questa lingua.", "Tudo está atualizado para este idioma."},
+	"reinstaller": {"Réinstaller", "Neu installieren", "Reinstalar", "Переустановить", "Reinstalla", "Reinstalar"},
+	"afaire":      {"%d fichier(s) à télécharger (%s).", "%d Datei(en) herunterzuladen (%s).", "%d archivo(s) para descargar (%s).", "Файлов к загрузке: %d (%s).", "%d file da scaricare (%s).", "%d arquivo(s) para baixar (%s)."},
+	"installer":   {"Installer", "Installieren", "Instalar", "Установить", "Installa", "Instalar"},
+	"maj":         {"Mettre à jour", "Aktualisieren", "Actualizar", "Обновить", "Aggiorna", "Atualizar"},
+	"telech":      {"Téléchargement %d/%d : %s", "Download %d/%d: %s", "Descargando %d/%d: %s", "Загрузка %d/%d: %s", "Download %d/%d: %s", "Baixando %d/%d: %s"},
+	"erreur":      {"Erreur : ", "Fehler: ", "Error: ", "Ошибка: ", "Errore: ", "Erro: "},
+	"fini": {
+		"C'est fait ! Version %s installée.\n\nDans le jeu, faites /reload (ou relancez le jeu s'il était fermé).\nPour changer la langue dans le jeu : /coafr langue",
+		"Fertig! Version %s ist installiert.\n\nGebt im Spiel /reload ein (oder startet das Spiel, falls es geschlossen war).\nSprache im Spiel ändern: /coafr langue",
+		"¡Hecho! Versión %s instalada.\n\nEn el juego, escribe /reload (o inicia el juego si estaba cerrado).\nPara cambiar el idioma en el juego: /coafr langue",
+		"Готово! Версия %s установлена.\n\nВ игре введите /reload (или запустите игру, если она была закрыта).\nСменить язык в игре: /coafr langue",
+		"Fatto! Versione %s installata.\n\nNel gioco, scrivi /reload (o avvia il gioco se era chiuso).\nPer cambiare lingua nel gioco: /coafr langue",
+		"Pronto! Versão %s instalada.\n\nNo jogo, digite /reload (ou inicie o jogo se ele estava fechado).\nPara mudar o idioma no jogo: /coafr langue"},
+	"choisir":    {"Choisissez le dossier Interface\\AddOns du jeu", "Wählt den Ordner Interface\\AddOns des Spiels", "Elige la carpeta Interface\\AddOns del juego", "Выберите папку Interface\\AddOns игры", "Scegli la cartella Interface\\AddOns del gioco", "Escolha a pasta Interface\\AddOns do jogo"},
+	"pasaddons":  {"Ce dossier n'est pas un dossier Interface\\AddOns de WoW.", "Dieser Ordner ist kein WoW-Ordner Interface\\AddOns.", "Esta carpeta no es una carpeta Interface\\AddOns de WoW.", "Это не папка Interface\\AddOns от WoW.", "Questa cartella non è una cartella Interface\\AddOns di WoW.", "Esta pasta não é uma pasta Interface\\AddOns do WoW."},
+	"pasreleve":  {"Aucun relevé trouvé. Jouez un peu avec l'addon, puis faites /reload ou quittez le jeu.", "Kein Bericht gefunden. Spielt eine Weile mit dem Addon, dann /reload eingeben oder das Spiel beenden.", "No se encontró ningún registro. Juega un poco con el addon y luego escribe /reload o sal del juego.", "Отчёт не найден. Поиграйте немного с аддоном, затем введите /reload или выйдите из игры.", "Nessun rapporto trovato. Gioca un po' con l'addon, poi scrivi /reload o esci dal gioco.", "Nenhum relatório encontrado. Jogue um pouco com o addon e depois digite /reload ou saia do jogo."},
+	"sujet":      {"Relevé CoA Translate", "CoA Translate Bericht", "Registro de CoA Translate", "Отчёт CoA Translate", "Rapporto CoA Translate", "Relatório CoA Translate"},
+	"corps":      {"Bonjour, voici mon relevé (fichier CoA_FR.lua en pièce jointe).", "Hallo, hier ist mein Bericht (Datei CoA_FR.lua im Anhang).", "Hola, aquí está mi registro (archivo CoA_FR.lua adjunto).", "Здравствуйте, вот мой отчёт (файл CoA_FR.lua во вложении).", "Ciao, ecco il mio rapporto (file CoA_FR.lua in allegato).", "Olá, aqui está meu relatório (arquivo CoA_FR.lua em anexo)."},
+	"mail":       {"Votre messagerie s'ouvre : joignez-y le fichier CoA_FR.lua qui vient d'être sélectionné dans l'Explorateur.", "Euer E-Mail-Programm öffnet sich: Hängt die Datei CoA_FR.lua an, die gerade im Explorer markiert wurde.", "Se abre tu correo: adjunta el archivo CoA_FR.lua que se acaba de seleccionar en el Explorador.", "Открывается почта: приложите файл CoA_FR.lua, выделенный в Проводнике.", "Si apre la posta: allega il file CoA_FR.lua appena selezionato in Esplora file.", "Seu e-mail vai abrir: anexe o arquivo CoA_FR.lua que acabou de ser selecionado no Explorador."},
+	"langue":     {"Langue de traduction", "Übersetzungssprache", "Idioma de traducción", "Язык перевода", "Lingua della traduzione", "Idioma da tradução"},
+	"nettoyer":   {"Supprimer les autres langues (gagne de la place)", "Andere Sprachen löschen (spart Platz)", "Eliminar los demás idiomas (ahorra espacio)", "Удалить другие языки (экономит место)", "Elimina le altre lingue (risparmia spazio)", "Excluir os outros idiomas (economiza espaço)"},
+	"vinst":      {"Version installée :", "Installierte Version:", "Versión instalada:", "Установленная версия:", "Versione installata:", "Versão instalada:"},
+	"vdispo":     {"Dernière version :", "Neueste Version:", "Última versión:", "Последняя версия:", "Ultima versione:", "Última versão:"},
+	"nouveautes": {"Nouveautés", "Neuigkeiten", "Novedades", "Что нового", "Novità", "Novidades"},
+	"releve":     {"Envoyer mon relevé", "Meinen Bericht senden", "Enviar mi registro", "Отправить отчёт", "Invia il mio rapporto", "Enviar meu relatório"},
+	"page":       {"Page GitHub", "GitHub-Seite", "Página de GitHub", "Страница GitHub", "Pagina GitHub", "Página do GitHub"},
+}
