@@ -34,6 +34,10 @@ type appli struct {
 	aJour, langueChangee bool
 	gAutres              *walk.GroupBox
 	cAutres              *walk.Composite
+	lAutre               [6]*walk.TextLabel
+	bAutre, gAutre       [6]*walk.PushButton
+	xAutre               [6]Autre
+	nAutre               [6]string
 	bApropos             *walk.PushButton
 }
 
@@ -157,6 +161,7 @@ func (a *appli) installer() {
 	a.bouton.SetEnabled(false)
 	a.langue.SetEnabled(false)
 	nettoyer := a.nettoyer.Checked()
+	nouveau := versionInstallee(addons) == ""
 	go func() {
 		taches, total := aFaire(a.manif, addons, l)
 		var fait int64
@@ -189,6 +194,11 @@ func (a *appli) installer() {
 				a.barre.SetValue(0)
 				walk.MsgBox(a.mw, "CoA Translate", a.t("erreur")+erreur.Error(), walk.MsgBoxIconError)
 			} else {
+				if nouveau {
+					compter("installation_CoA_Translate_" + l.Code)
+				} else {
+					compter("maj_CoA_Translate")
+				}
 				a.langueChangee = false
 				msg := fmt.Sprintf(a.t("fini"), a.manif.Version) + "\n\n" + a.reglerJeu(addons, l)
 				walk.MsgBox(a.mw, "CoA Translate", msg, walk.MsgBoxIconInformation)
@@ -243,13 +253,16 @@ func (a *appli) remplirAutres() {
 	if a.cAutres == nil || a.manif == nil {
 		return
 	}
-	for a.cAutres.Children().Len() > 0 {
-		a.cAutres.Children().At(0).Dispose()
-	}
 	code := a.langueChoisie().Code
 	addons := a.reglages.AddOns
-	for _, x := range a.manif.Autres {
-		x := x
+	for i := range a.lAutre {
+		if i >= len(a.manif.Autres) {
+			a.lAutre[i].SetVisible(false)
+			a.bAutre[i].SetVisible(false)
+			a.gAutre[i].SetVisible(false)
+			continue
+		}
+		x := a.manif.Autres[i]
 		nom, desc := x.Noms[code], x.Descriptions[code]
 		if nom == "" {
 			nom = x.Noms["frFR"]
@@ -257,27 +270,28 @@ func (a *appli) remplirAutres() {
 		if desc == "" {
 			desc = x.Descriptions["frFR"]
 		}
-		lbl, _ := walk.NewTextLabel(a.cAutres)
-		lbl.SetText(nom + " " + x.Version + " — " + desc)
-		lbl.SetMinMaxSize(walk.Size{Width: 330}, walk.Size{})
-		btn, _ := walk.NewPushButton(a.cAutres)
+		a.xAutre[i], a.nAutre[i] = x, nom
+		a.lAutre[i].SetText(nom + " " + x.Version + " — " + desc)
 		taches, _ := aFaireAutre(addons, x)
+		b := a.bAutre[i]
+		b.SetEnabled(true)
 		switch {
 		case !estInstalle(addons, x.Dossier):
-			btn.SetText(a.t("installer2"))
+			b.SetText(a.t("installer2"))
 		case len(taches) > 0:
-			btn.SetText(a.t("maj"))
+			b.SetText(a.t("maj"))
 		default:
-			btn.SetText(a.t("ajour2"))
-			btn.SetEnabled(false)
+			b.SetText(a.t("ajour2"))
+			b.SetEnabled(false)
 		}
-		btn.Clicked().Attach(func() { a.installerAutre(x, nom) })
-		gh, _ := walk.NewPushButton(a.cAutres)
-		gh.SetText("GitHub")
-		gh.Clicked().Attach(func() {
-			exec.Command("rundll32", "url.dll,FileProtocolHandler", "https://github.com/rfstrez-star/"+x.Depot).Start()
-		})
+		a.lAutre[i].SetVisible(true)
+		b.SetVisible(true)
+		a.gAutre[i].SetVisible(true)
 	}
+}
+
+func ouvrir(url string) {
+	exec.Command("rundll32", "url.dll,FileProtocolHandler", url).Start()
 }
 
 // installerAutre : installe ou met à jour un autre addon.
@@ -288,6 +302,7 @@ func (a *appli) installerAutre(x Autre, nom string) {
 	addons := a.reglages.AddOns
 	a.occupe = true
 	a.bouton.SetEnabled(false)
+	nouveau := !estInstalle(addons, x.Dossier)
 	go func() {
 		taches, total := aFaireAutre(addons, x)
 		var fait int64
@@ -310,6 +325,11 @@ func (a *appli) installerAutre(x Autre, nom string) {
 			if erreur != nil {
 				walk.MsgBox(a.mw, "CoA Translate", a.t("erreur")+erreur.Error(), walk.MsgBoxIconError)
 			} else {
+				if nouveau {
+					compter("installation_" + x.Dossier)
+				} else {
+					compter("maj_" + x.Dossier)
+				}
 				walk.MsgBox(a.mw, "CoA Translate", fmt.Sprintf(a.t("autrefini"), nom), walk.MsgBoxIconInformation)
 			}
 			a.barre.SetValue(0)
@@ -398,6 +418,7 @@ func main() {
 		}
 		a.reglages.Langue = Langues[choix].Code
 		ecrireReglages(a.reglages)
+		compter("premier_lancement")
 	}
 
 	err := MainWindow{
@@ -435,7 +456,26 @@ func main() {
 				TextEdit{AssignTo: &a.nouveautes, ReadOnly: true, VScroll: true},
 			}},
 			GroupBox{AssignTo: &a.gAutres, Layout: VBox{}, Children: []Widget{
-				Composite{AssignTo: &a.cAutres, Layout: Grid{Columns: 3, MarginsZero: true}},
+				Composite{AssignTo: &a.cAutres, Layout: Grid{Columns: 3, MarginsZero: true}, Children: []Widget{
+					TextLabel{AssignTo: &a.lAutre[0], Visible: false, MinSize: Size{Width: 380}},
+					PushButton{AssignTo: &a.bAutre[0], Visible: false, OnClicked: func() { a.installerAutre(a.xAutre[0], a.nAutre[0]) }},
+					PushButton{AssignTo: &a.gAutre[0], Visible: false, Text: "GitHub", OnClicked: func() { ouvrir("https://github.com/rfstrez-star/" + a.xAutre[0].Depot) }},
+					TextLabel{AssignTo: &a.lAutre[1], Visible: false, MinSize: Size{Width: 380}},
+					PushButton{AssignTo: &a.bAutre[1], Visible: false, OnClicked: func() { a.installerAutre(a.xAutre[1], a.nAutre[1]) }},
+					PushButton{AssignTo: &a.gAutre[1], Visible: false, Text: "GitHub", OnClicked: func() { ouvrir("https://github.com/rfstrez-star/" + a.xAutre[1].Depot) }},
+					TextLabel{AssignTo: &a.lAutre[2], Visible: false, MinSize: Size{Width: 380}},
+					PushButton{AssignTo: &a.bAutre[2], Visible: false, OnClicked: func() { a.installerAutre(a.xAutre[2], a.nAutre[2]) }},
+					PushButton{AssignTo: &a.gAutre[2], Visible: false, Text: "GitHub", OnClicked: func() { ouvrir("https://github.com/rfstrez-star/" + a.xAutre[2].Depot) }},
+					TextLabel{AssignTo: &a.lAutre[3], Visible: false, MinSize: Size{Width: 380}},
+					PushButton{AssignTo: &a.bAutre[3], Visible: false, OnClicked: func() { a.installerAutre(a.xAutre[3], a.nAutre[3]) }},
+					PushButton{AssignTo: &a.gAutre[3], Visible: false, Text: "GitHub", OnClicked: func() { ouvrir("https://github.com/rfstrez-star/" + a.xAutre[3].Depot) }},
+					TextLabel{AssignTo: &a.lAutre[4], Visible: false, MinSize: Size{Width: 380}},
+					PushButton{AssignTo: &a.bAutre[4], Visible: false, OnClicked: func() { a.installerAutre(a.xAutre[4], a.nAutre[4]) }},
+					PushButton{AssignTo: &a.gAutre[4], Visible: false, Text: "GitHub", OnClicked: func() { ouvrir("https://github.com/rfstrez-star/" + a.xAutre[4].Depot) }},
+					TextLabel{AssignTo: &a.lAutre[5], Visible: false, MinSize: Size{Width: 380}},
+					PushButton{AssignTo: &a.bAutre[5], Visible: false, OnClicked: func() { a.installerAutre(a.xAutre[5], a.nAutre[5]) }},
+					PushButton{AssignTo: &a.gAutre[5], Visible: false, Text: "GitHub", OnClicked: func() { ouvrir("https://github.com/rfstrez-star/" + a.xAutre[5].Depot) }},
+				}},
 			}},
 			ProgressBar{AssignTo: &a.barre, MinValue: 0, MaxValue: 100},
 			Label{AssignTo: &a.etat, Text: "…"},

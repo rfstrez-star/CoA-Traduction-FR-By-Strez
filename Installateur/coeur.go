@@ -19,6 +19,21 @@ import (
 	"time"
 )
 
+// urlCompteur : fichiers vides d'une « release » GitHub ; chaque téléchargement
+// augmente leur compteur. Anonyme : aucune donnée envoyée.
+const urlCompteur = "https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez/releases/download/stats/"
+
+// compter : signale un évènement (sans attendre, les erreurs sont ignorées).
+func compter(nom string) {
+	go func() {
+		c := &http.Client{Timeout: 20 * time.Second}
+		if r, err := c.Get(urlCompteur + nom + ".txt"); err == nil {
+			io.Copy(io.Discard, r.Body)
+			r.Body.Close()
+		}
+	}()
+}
+
 const urlManifeste = "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/main/Telechargement/manifest.json"
 const urlDepot = "https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez"
 const adresseReleve = "addons.coa.strez@gmail.com"
