@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 1.4.13 — 20/12/2026
+
+- Traduction allemande complète : elle couvre désormais tout le contenu traduit en français (Jahrmarkt von Azzar et ses minijeux, Waldläufer et Buschhandwerk, quêtes de Drei Totems, débuts orcs à Klingenhügel, fiche du personnage, hauts faits JcJ).
+
 ## 1.4.12 — 20/12/2026
 
 - Traductions : Rôdeur (survie en nature : campement, tannage, outres, toxines d'arme, carte, harnais ; carquois, cors, Tir dentelé, Jet de poussière, Faucon éclaireur…), quêtes de Morriga Sabot-Creux, du sage Nauchol et de l'esprit de la Grande Hyène, infiltration du village de Trois-Totems (12 472 textes au total en français).

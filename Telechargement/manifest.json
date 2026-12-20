@@ -1,18 +1,18 @@
 {
- "version": "1.4.12",
+ "version": "1.4.13",
  "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/main/",
  "nouveautes": {
-  "frFR": "1.4.12 : Rôdeur (survie en nature, toxines, carquois, cors), quêtes de Morriga Sabot-Creux et du village de Trois-Totems, esprit de la Grande Hyène.",
-  "deDE": "1.4.12: Französische Übersetzung erweitert (Waldläufer, Drei Totems).",
-  "esES": "1.4.12: traducción francesa ampliada (Explorador, Tres Tótems).",
-  "ruRU": "1.4.12: расширен французский перевод (Следопыт, Три Тотема).",
-  "itIT": "1.4.12: traduzione francese ampliata (Ranger, Tre Totem).",
-  "ptBR": "1.4.12: tradução francesa ampliada (Patrulheiro, Três Totens)."
+  "frFR": "1.4.13 : traduction allemande complète (Jahrmarkt von Azzar, Waldläufer, Drei Totems…).",
+  "deDE": "1.4.13: Deutsche Übersetzung vollständig: Jahrmarkt von Azzar und seine Minispiele, der neue Waldläufer mit Buschhandwerk, die Tauren-Quests von Drei Totems, der Start der Orcs in Klingenhügel, Charakterwerte und PvP-Erfolge.",
+  "esES": "1.4.13: traducción alemana completada.",
+  "ruRU": "1.4.13: немецкий перевод завершён.",
+  "itIT": "1.4.13: traduzione tedesca completata.",
+  "ptBR": "1.4.13: tradução alemã concluída."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "e69f14dd2a26fb974039b65cb749a0c1ca127c44d84ca0b0781943309f1c918d",
+    "sha256": "bb614abcdaefbb23557738beffa1e74160c6c86a35d50a9a8d5e7570d210b601",
     "taille": 971
    },
    "Commandes.lua": {
@@ -188,11 +188,11 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "234971e217379f8abd0af32e52aea8671c52f240add0929ce5028ff04724d8d2",
-    "taille": 8372
+    "sha256": "e23b597e07ab29277028142565e21c31fb8f940f940ad958524fff5a70f17176",
+    "taille": 8911
    },
    "Noyau.lua": {
-    "sha256": "c0a8d0cf00c86d2463bb3bb43b7009eeda125bea95648671742b08506e98cc34",
+    "sha256": "20304afd8ad68ffd7a844724dc9a3b7617c92e143f23f305c16528f34eec0961",
     "taille": 22429
    },
    "Onglets.lua": {
@@ -214,12 +214,12 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "9b37d30b970b63a14ebfa571de37eb7abd44122573730b117972a79a2c3430d9",
+    "sha256": "e8c3c4f872cc07ae56c9f1de4c0fdb83e94f0e5bcbd1951e6460d18d0dcbe78f",
     "taille": 709
    },
    "Donnees/Auto.lua": {
-    "sha256": "76606fdb7743d3f1153a5948a331945f557e2460b6ebecf430ade0ac41545574",
-    "taille": 1786560
+    "sha256": "e6bd7097dee3772633c41093a8bc3d31d081aa745e5883a0eb4b1994cbb593d6",
+    "taille": 1978499
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "c35aafbc892b7647aee1be8c091cf91be9767c51ad7e0140cb1c83099dfe929f",
@@ -300,7 +300,7 @@
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "e5eaf94dd545822e0f5ff0a0f7676b9c64a1646558ccb5d3bcf4b367f478fa0d",
+    "sha256": "0c41ce872cdae37464aba06f7dbdc7097bef499fde7c03d37c251da2f97b8c03",
     "taille": 701
    },
    "Donnees/Auto.lua": {
@@ -386,7 +386,7 @@
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "e18ac07b9262a1b55b17b1d0068fe9ca0a4eefcb29fc92c0c98df4e61d9aa528",
+    "sha256": "8b78227172843cfd03156b8707d5e0afcf40d3c0224d3e723050cc5a4d51934f",
     "taille": 832
    },
    "Donnees/Auto.lua": {
@@ -492,7 +492,7 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "4ede4f591e182c2f4f4f0d6fae881a81d54e5702c72dd9f5e3e3fcb735fe164b",
+    "sha256": "ddf35be2e53e4f25b7bea89e7506437a89a52a8b7485afc10fdada2f542a93ab",
     "taille": 321
    },
    "Donnees/Auto.lua": {
@@ -510,7 +510,7 @@
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "d71c0b4376709f36a0d9de244fa933e3a5b48ede965d4fe604634916b655d747",
+    "sha256": "a14dfc45bc0ef2a9b46cc568b0f1afe70a443bd16b13f8640d6031fa93a6f776",
     "taille": 456
    },
    "Donnees/Auto.lua": {
