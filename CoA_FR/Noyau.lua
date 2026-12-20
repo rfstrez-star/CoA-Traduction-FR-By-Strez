@@ -4,8 +4,8 @@
 local _, ns = ...
 CoAFR = ns
 
-ns.VERSION = "1.4.11"
-ns.DATE = "2026-12-19"     -- date de la derniere mise a jour (AAAA-MM-JJ)
+ns.VERSION = "1.4.12"
+ns.DATE = "2026-12-20"     -- date de la derniere mise a jour (AAAA-MM-JJ)
 ns.MAX_RELEVE = 20000
 ns.textes = {}     -- [categorie][cle anglaise] = francais
 ns.regles = {}     -- [categorie] = liste de phrases composees

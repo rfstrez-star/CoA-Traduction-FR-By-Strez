@@ -1,18 +1,18 @@
 {
- "version": "1.4.11",
+ "version": "1.4.12",
  "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/main/",
  "nouveautes": {
-  "frFR": "1.4.11 : nouvelle classe Rôdeur (débuts taurens au camp Narache, faucon de Nawat), statistiques du personnage et résistances, hauts faits JcJ et « Premier du royaume ».",
-  "deDE": "1.4.11: Französische Übersetzung erweitert (Waldläufer, Charakterwerte).",
-  "esES": "1.4.11: traducción francesa ampliada (Explorador, estadísticas del personaje).",
-  "ruRU": "1.4.11: расширен французский перевод (Следопыт, характеристики персонажа).",
-  "itIT": "1.4.11: traduzione francese ampliata (Ranger, statistiche del personaggio).",
-  "ptBR": "1.4.11: tradução francesa ampliada (Patrulheiro, atributos do personagem)."
+  "frFR": "1.4.12 : Rôdeur (survie en nature, toxines, carquois, cors), quêtes de Morriga Sabot-Creux et du village de Trois-Totems, esprit de la Grande Hyène.",
+  "deDE": "1.4.12: Französische Übersetzung erweitert (Waldläufer, Drei Totems).",
+  "esES": "1.4.12: traducción francesa ampliada (Explorador, Tres Tótems).",
+  "ruRU": "1.4.12: расширен французский перевод (Следопыт, Три Тотема).",
+  "itIT": "1.4.12: traduzione francese ampliata (Ranger, Tre Totem).",
+  "ptBR": "1.4.12: tradução francesa ampliada (Patrulheiro, Três Totens)."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "8f93bb09e217408ae1f5136d555debbcb036754e06d373fd11801bb1d4d38f6d",
+    "sha256": "e69f14dd2a26fb974039b65cb749a0c1ca127c44d84ca0b0781943309f1c918d",
     "taille": 971
    },
    "Commandes.lua": {
@@ -32,8 +32,8 @@
     "taille": 6704
    },
    "Donnees/Auto.lua": {
-    "sha256": "deab8ad5dc2cbd54746bbe3fc9a1e1e8b3d92934b8b6df3a9272a1685d423e92",
-    "taille": 1986929
+    "sha256": "8c1d2016864be6e5f9af0f23972c50c1e7432debdd72e3bf6c8698558741f136",
+    "taille": 2048790
    },
    "Donnees/O_desc1.lua": {
     "sha256": "7904af0c4281856c054daa07bd80d416d78759c88749fc49fde358da69e442bd",
@@ -188,11 +188,11 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "3addbc11379162bf561d8ada8fbc0acd48d22343c2de06f8e224b12dba9bdf82",
-    "taille": 7811
+    "sha256": "234971e217379f8abd0af32e52aea8671c52f240add0929ce5028ff04724d8d2",
+    "taille": 8372
    },
    "Noyau.lua": {
-    "sha256": "19a40820c008854a0a3388e0e2fda873c956f4b1605e8ac664bfb0496d894913",
+    "sha256": "c0a8d0cf00c86d2463bb3bb43b7009eeda125bea95648671742b08506e98cc34",
     "taille": 22429
    },
    "Onglets.lua": {
@@ -214,7 +214,7 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "cb3554138bb5d7441fd10551f00eb8786bd71b336c3050b4877257ecfb4f0e1c",
+    "sha256": "9b37d30b970b63a14ebfa571de37eb7abd44122573730b117972a79a2c3430d9",
     "taille": 709
    },
    "Donnees/Auto.lua": {
@@ -300,7 +300,7 @@
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "107d5ac6608c06224aa82156f8cce7ab4698a41c72014b225f1986ebe38fa9b7",
+    "sha256": "e5eaf94dd545822e0f5ff0a0f7676b9c64a1646558ccb5d3bcf4b367f478fa0d",
     "taille": 701
    },
    "Donnees/Auto.lua": {
@@ -386,7 +386,7 @@
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "d291df62d6f4fbefd191ed7db1b94ae66d401b60cc8f1ec26dc31ec5c3c3859c",
+    "sha256": "e18ac07b9262a1b55b17b1d0068fe9ca0a4eefcb29fc92c0c98df4e61d9aa528",
     "taille": 832
    },
    "Donnees/Auto.lua": {
@@ -492,7 +492,7 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "519c5cb3702a0077014e9ea60808e5451c9376a38821596cc603b1094671f4cc",
+    "sha256": "4ede4f591e182c2f4f4f0d6fae881a81d54e5702c72dd9f5e3e3fcb735fe164b",
     "taille": 321
    },
    "Donnees/Auto.lua": {
@@ -510,7 +510,7 @@
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "41b9b5c99686d671b396d98ea28e886cad2ddcdee9176db6713a4f44b6d5e901",
+    "sha256": "d71c0b4376709f36a0d9de244fa933e3a5b48ede965d4fe604634916b655d747",
     "taille": 456
    },
    "Donnees/Auto.lua": {
@@ -571,7 +571,7 @@
     "itIT": "Tiene traccia dei gettoni del bazar di tutti i tuoi personaggi e calcola i guadagni all'ora e al giorno.",
     "ptBR": "Acompanha as fichas do bazar de todos os seus personagens e calcula seus ganhos por hora e por dia."
    },
-   "version": "1.5",
+   "version": "1.5.1",
    "base": "https://raw.githubusercontent.com/rfstrez-star/Jetons-du-Bazar-CoA/main/",
    "fichiers": {
     "Fonts/DejaVuSansCondensed.ttf": {
@@ -583,16 +583,16 @@
      "taille": 3859
     },
     "JetonsBazar.lua": {
-     "sha256": "6b028d9831d370795e9cb33a1f0376f13a1414e8159643aa8a74a45b6249b4a1",
-     "taille": 48183
+     "sha256": "657eb3f399c7bed13f8e0a6a9ee9effd32bfe2213613967e8e6d6eb8e851177e",
+     "taille": 48322
     },
     "JetonsBazar.toc": {
-     "sha256": "89dade8ad1ea56d952f75ce15b131a84955d826afdfd7655e901595d25bc0302",
-     "taille": 1200
+     "sha256": "c8315d441f59f89790e442661fd1c597453992269ccc20ff0c8e46ff33a5da7c",
+     "taille": 1202
     },
     "LISEZMOI.txt": {
-     "sha256": "bb98b9b3912a573b47c65bbc1560cc54007cedd8c47af5ea8b9d1e7385b925cb",
-     "taille": 1842
+     "sha256": "ea8097650537339fff09538124e219cba1be3dbae20957c80da7a9956332deb3",
+     "taille": 1844
     }
    }
   },

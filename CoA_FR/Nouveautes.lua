@@ -2,6 +2,7 @@
 local _, ns = ...
 ns.NOUVEAUTES = {
   frFR = {
+    "1.4.12 : Rôdeur (survie en nature, toxines, carquois, cors), quêtes de Morriga Sabot-Creux et du village de Trois-Totems, esprit de la Grande Hyène.",
     "1.4.11 : nouvelle classe Rôdeur (débuts taurens au camp Narache, faucon de Nawat), statistiques du personnage et résistances, hauts faits JcJ et « Premier du royaume ».",
     "1.4.10 : tarot de Mojojuju, débuts orcs à Tranchecolline, arène des Nés-de-la-guerre ; installateur Windows pour installer et mettre à jour l'addon en un clic.",
     "1.4.9 : suite de la Foire d'Azzar (mini-jeux A.B.Y.S.S., Œil de l'ombre, Ascension verticale, Chasse aux canards, Course Arc-en-ciel, karts), quêtes des forains, récompenses et montures du Vide.",
@@ -20,6 +21,7 @@ ns.NOUVEAUTES = {
     "Statistiques par catégorie : /coafr stats.",
   },
   deDE = {
+    "1.4.12: Französische Übersetzung erweitert (Waldläufer, Drei Totems).",
     "1.4.11: Französische Übersetzung erweitert (Waldläufer, Charakterwerte).",
     "1.4.10: Neues Windows-Installationsprogramm: Sprache wählen und Addon mit einem Klick installieren oder aktualisieren.",
     "1.4.8: Deutsche Übersetzung vollständig: Quests, Dialoge, Tooltips, Oberfläche und Jahrmarkt von Azzar.",
@@ -33,6 +35,7 @@ ns.NOUVEAUTES = {
     "Statistik nach Kategorien: /coafr stats.",
   },
   esES = {
+    "1.4.12: traducción francesa ampliada (Explorador, Tres Tótems).",
     "1.4.11: traducción francesa ampliada (Explorador, estadísticas del personaje).",
     "1.4.10: nuevo instalador para Windows: elige el idioma e instala o actualiza el addon con un clic.",
     "1.4.6: misiones y nombres de hechizos, objetos, lugares y PNJ traducidos al español.",
@@ -45,6 +48,7 @@ ns.NOUVEAUTES = {
     "Estadísticas por categoría: /coafr stats.",
   },
   ruRU = {
+    "1.4.12: расширен французский перевод (Следопыт, Три Тотема).",
     "1.4.11: расширен французский перевод (Следопыт, характеристики персонажа).",
     "1.4.10: новый установщик для Windows: выберите язык и устанавливайте или обновляйте аддон одним щелчком.",
     "1.4.6: переведены названия заклинаний, предметов, мест и НИП, а также часть заданий.",
@@ -57,6 +61,7 @@ ns.NOUVEAUTES = {
     "Статистика по категориям: /coafr stats.",
   },
   itIT = {
+    "1.4.12: traduzione francese ampliata (Ranger, Tre Totem).",
     "1.4.11: traduzione francese ampliata (Ranger, statistiche del personaggio).",
     "1.4.10: nuovo programma di installazione per Windows: scegli la lingua e installa o aggiorna l'addon con un clic.",
     "1.4.8: aggiunta la Fiera di Azzar e le nuove missioni di Tirisfal.",
@@ -70,6 +75,7 @@ ns.NOUVEAUTES = {
     "Statistiche per categoria: /coafr stats.",
   },
   ptBR = {
+    "1.4.12: tradução francesa ampliada (Patrulheiro, Três Totens).",
     "1.4.11: tradução francesa ampliada (Patrulheiro, atributos do personagem).",
     "1.4.10: novo instalador para Windows: escolha o idioma e instale ou atualize o addon com um clique.",
     "1.4.6: missões e nomes de feitiços, itens, lugares e PNJs traduzidos para o português.",
