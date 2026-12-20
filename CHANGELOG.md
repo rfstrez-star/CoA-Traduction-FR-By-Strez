@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 1.4.15 — 20/12/2026
+
+- Traductions : la chasse de Torvald Grisplume (Nytharos l'Oracle noyé, Croc-Tempête, Vaelthara la Matriarche balafrée), statut de mercenaire indépendant, enchantements, objets, ensembles et quêtes de bas niveau (12 938 textes en français).
+- Allemand et italien mis à jour au même niveau.
+
 ## 1.4.14 — 20/12/2026
 
 - Traductions : talents du Rôdeur (spécialisations Tir à l'arc, Brigand et Pérégrin, Frappe de faucons, faucons de guerre, fleurs de rêve, cors, Dérobade, Égorgeur, potion de survie, passifs de niveau…), soit 12 804 textes en français.
