@@ -1,18 +1,18 @@
 {
- "version": "1.4.13",
+ "version": "1.4.14",
  "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/main/",
  "nouveautes": {
-  "frFR": "1.4.13 : traduction allemande complète (Jahrmarkt von Azzar, Waldläufer, Drei Totems…).",
-  "deDE": "1.4.13: Deutsche Übersetzung vollständig: Jahrmarkt von Azzar und seine Minispiele, der neue Waldläufer mit Buschhandwerk, die Tauren-Quests von Drei Totems, der Start der Orcs in Klingenhügel, Charakterwerte und PvP-Erfolge.",
-  "esES": "1.4.13: traducción alemana completada.",
-  "ruRU": "1.4.13: немецкий перевод завершён.",
-  "itIT": "1.4.13: traduzione tedesca completata.",
-  "ptBR": "1.4.13: tradução alemã concluída."
+  "frFR": "1.4.14 : talents du Rôdeur (Tir à l'arc, Brigand, Pérégrin : faucons de guerre, fleurs de rêve, cors…) ; allemand et italien complets.",
+  "deDE": "1.4.14: Talente des Waldläufers (Bogenschießen, Brigant, Weitläufer: Kriegsfalken, Traumblumen, Hörner …).",
+  "esES": "1.4.14: talentos del Explorador en francés; alemán e italiano completos.",
+  "ruRU": "1.4.14: таланты Следопыта на французском; немецкий и итальянский переводы завершены.",
+  "itIT": "1.4.14: traduzione italiana completa: Fiera di Azzar e i suoi minigiochi, il nuovo Ranger con il Bushcraft e tutti i suoi talenti, le missioni tauren di Tre Totem, l'inizio orco a Colle Tagliente e gli obiettivi PvP.",
+  "ptBR": "1.4.14: talentos do Patrulheiro em francês; alemão e italiano completos."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "bb614abcdaefbb23557738beffa1e74160c6c86a35d50a9a8d5e7570d210b601",
+    "sha256": "2eea294a467ff7e4d35ce0e20f84cde7ba96c07eaf4691df3cdc074c27c9b377",
     "taille": 971
    },
    "Commandes.lua": {
@@ -32,8 +32,8 @@
     "taille": 6704
    },
    "Donnees/Auto.lua": {
-    "sha256": "8c1d2016864be6e5f9af0f23972c50c1e7432debdd72e3bf6c8698558741f136",
-    "taille": 2048790
+    "sha256": "12012b8e4be73155ed987dd8bce4cae7a6168dc57733b7e67731f71cc17780af",
+    "taille": 2113071
    },
    "Donnees/O_desc1.lua": {
     "sha256": "7904af0c4281856c054daa07bd80d416d78759c88749fc49fde358da69e442bd",
@@ -188,11 +188,11 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "e23b597e07ab29277028142565e21c31fb8f940f940ad958524fff5a70f17176",
-    "taille": 8911
+    "sha256": "699f2f299b8b9953a869cc3e3b87b7ac406855825ce67195a711e322779ab6ef",
+    "taille": 9726
    },
    "Noyau.lua": {
-    "sha256": "20304afd8ad68ffd7a844724dc9a3b7617c92e143f23f305c16528f34eec0961",
+    "sha256": "5dad73fde83e437a56f7482520ca7b6de92c5c5db53e701c49185880b648358c",
     "taille": 22429
    },
    "Onglets.lua": {
@@ -214,12 +214,12 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "e8c3c4f872cc07ae56c9f1de4c0fdb83e94f0e5bcbd1951e6460d18d0dcbe78f",
+    "sha256": "fe6d172920a27306e0f439f3b6314725454c2b7092422560529f1421668ddd7a",
     "taille": 709
    },
    "Donnees/Auto.lua": {
-    "sha256": "e6bd7097dee3772633c41093a8bc3d31d081aa745e5883a0eb4b1994cbb593d6",
-    "taille": 1978499
+    "sha256": "cc4a1203905c084d6a12652ba35bfb8ddee498afaa175d021e3f2f386a94b987",
+    "taille": 2041822
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "c35aafbc892b7647aee1be8c091cf91be9767c51ad7e0140cb1c83099dfe929f",
@@ -300,7 +300,7 @@
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "0c41ce872cdae37464aba06f7dbdc7097bef499fde7c03d37c251da2f97b8c03",
+    "sha256": "e442564a5b9e83d8cddb7027b2e230a6fa7630bb830448ab7e8ccfa0e2b29090",
     "taille": 701
    },
    "Donnees/Auto.lua": {
@@ -386,7 +386,7 @@
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "8b78227172843cfd03156b8707d5e0afcf40d3c0224d3e723050cc5a4d51934f",
+    "sha256": "a794dd543ace5447fa64f810dc7091565de8492303706236c60bf7bb7a599e38",
     "taille": 832
    },
    "Donnees/Auto.lua": {
@@ -492,12 +492,12 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "ddf35be2e53e4f25b7bea89e7506437a89a52a8b7485afc10fdada2f542a93ab",
+    "sha256": "0bf321d9a7ed9d8e6b1632a36d604b246543af09a98660759618a588069906f1",
     "taille": 321
    },
    "Donnees/Auto.lua": {
-    "sha256": "d15b81ee0f815eabc95e5fa8719dedbc263e0871f5f668bd03ac026a44ab3cef",
-    "taille": 1767780
+    "sha256": "486e9d82998b6614ed724753b6ccb9133677b2414cb6019775be8e89935ad500",
+    "taille": 2017150
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e408453e7c6ca473e32c236afb0b9c2e680ba750695e2d9978eabc2f8f14d60e",
@@ -510,7 +510,7 @@
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "a14dfc45bc0ef2a9b46cc568b0f1afe70a443bd16b13f8640d6031fa93a6f776",
+    "sha256": "28f2c77c2344286ae943d435f32061a12d68284a91efba0b05032544aa57f10f",
     "taille": 456
    },
    "Donnees/Auto.lua": {

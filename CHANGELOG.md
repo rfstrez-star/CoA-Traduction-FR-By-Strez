@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 1.4.14 — 20/12/2026
+
+- Traductions : talents du Rôdeur (spécialisations Tir à l'arc, Brigand et Pérégrin, Frappe de faucons, faucons de guerre, fleurs de rêve, cors, Dérobade, Égorgeur, potion de survie, passifs de niveau…), soit 12 804 textes en français.
+- Allemand et italien complets : ils couvrent tout le contenu traduit en français (l'italien rattrape la Foire d'Azzar, le Rôdeur et les quêtes de Trois-Totems).
+
 ## 1.4.13 — 20/12/2026
 
 - Traduction allemande complète : elle couvre désormais tout le contenu traduit en français (Jahrmarkt von Azzar et ses minijeux, Waldläufer et Buschhandwerk, quêtes de Drei Totems, débuts orcs à Klingenhügel, fiche du personnage, hauts faits JcJ).

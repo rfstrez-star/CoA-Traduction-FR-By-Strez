@@ -2,6 +2,7 @@
 local _, ns = ...
 ns.NOUVEAUTES = {
   frFR = {
+    "1.4.14 : talents du Rôdeur (Tir à l'arc, Brigand, Pérégrin : faucons de guerre, fleurs de rêve, cors…) ; allemand et italien complets.",
     "1.4.13 : traduction allemande complète (Jahrmarkt von Azzar, Waldläufer, Drei Totems…).",
     "1.4.12 : Rôdeur (survie en nature, toxines, carquois, cors), quêtes de Morriga Sabot-Creux et du village de Trois-Totems, esprit de la Grande Hyène.",
     "1.4.11 : nouvelle classe Rôdeur (débuts taurens au camp Narache, faucon de Nawat), statistiques du personnage et résistances, hauts faits JcJ et « Premier du royaume ».",
@@ -22,6 +23,7 @@ ns.NOUVEAUTES = {
     "Statistiques par catégorie : /coafr stats.",
   },
   deDE = {
+    "1.4.14: Talente des Waldläufers (Bogenschießen, Brigant, Weitläufer: Kriegsfalken, Traumblumen, Hörner …).",
     "1.4.13: Deutsche Übersetzung vollständig: Jahrmarkt von Azzar und seine Minispiele, der neue Waldläufer mit Buschhandwerk, die Tauren-Quests von Drei Totems, der Start der Orcs in Klingenhügel, Charakterwerte und PvP-Erfolge.",
     "1.4.12: Französische Übersetzung erweitert (Waldläufer, Drei Totems).",
     "1.4.11: Französische Übersetzung erweitert (Waldläufer, Charakterwerte).",
@@ -37,6 +39,7 @@ ns.NOUVEAUTES = {
     "Statistik nach Kategorien: /coafr stats.",
   },
   esES = {
+    "1.4.14: talentos del Explorador en francés; alemán e italiano completos.",
     "1.4.13: traducción alemana completada.",
     "1.4.12: traducción francesa ampliada (Explorador, Tres Tótems).",
     "1.4.11: traducción francesa ampliada (Explorador, estadísticas del personaje).",
@@ -51,6 +54,7 @@ ns.NOUVEAUTES = {
     "Estadísticas por categoría: /coafr stats.",
   },
   ruRU = {
+    "1.4.14: таланты Следопыта на французском; немецкий и итальянский переводы завершены.",
     "1.4.13: немецкий перевод завершён.",
     "1.4.12: расширен французский перевод (Следопыт, Три Тотема).",
     "1.4.11: расширен французский перевод (Следопыт, характеристики персонажа).",
@@ -65,6 +69,7 @@ ns.NOUVEAUTES = {
     "Статистика по категориям: /coafr stats.",
   },
   itIT = {
+    "1.4.14: traduzione italiana completa: Fiera di Azzar e i suoi minigiochi, il nuovo Ranger con il Bushcraft e tutti i suoi talenti, le missioni tauren di Tre Totem, l'inizio orco a Colle Tagliente e gli obiettivi PvP.",
     "1.4.13: traduzione tedesca completata.",
     "1.4.12: traduzione francese ampliata (Ranger, Tre Totem).",
     "1.4.11: traduzione francese ampliata (Ranger, statistiche del personaggio).",
@@ -80,6 +85,7 @@ ns.NOUVEAUTES = {
     "Statistiche per categoria: /coafr stats.",
   },
   ptBR = {
+    "1.4.14: talentos do Patrulheiro em francês; alemão e italiano completos.",
     "1.4.13: tradução alemã concluída.",
     "1.4.12: tradução francesa ampliada (Patrulheiro, Três Totens).",
     "1.4.11: tradução francesa ampliada (Patrulheiro, atributos do personagem).",
