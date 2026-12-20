@@ -1,18 +1,18 @@
 {
- "version": "1.4.15",
+ "version": "1.4.16",
  "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/main/",
  "nouveautes": {
-  "frFR": "1.4.15 : chasse de Torvald Grisplume (Nytharos, Croc-Tempête, Vaelthara), statut de mercenaire, enchantements, objets et quêtes de bas niveau.",
-  "deDE": "1.4.15: Torvald Graufeders Jagd (Nytharos, Sturmzahn, Vaelthara), Söldnerstatus, Verzauberungen und Gegenstände.",
-  "esES": "1.4.15: traducción francesa ampliada.",
-  "ruRU": "1.4.15: расширен французский перевод.",
-  "itIT": "1.4.15: la caccia di Torvald Piumagrigia (Nytharos, Zannatempesta, Vaelthara), stato di mercenario, incantamenti e oggetti.",
-  "ptBR": "1.4.15: tradução francesa ampliada."
+  "frFR": "1.4.16 : poisons et vénomancien, quêtes des Tarides (Lame ardente, KapitalRisk, femme de Mankrik), Croisade écarlate, Maleterres, récapitulatif de la mort, objets.",
+  "deDE": "1.4.16: Gifte und Giftbeschwörer, Quests im Brachland (Brennende Klinge, Venture Co.), Scharlachroter Kreuzzug, Pestländer, Todesrückblick und Gegenstände.",
+  "esES": "1.4.16: traducción francesa ampliada.",
+  "ruRU": "1.4.16: расширен французский перевод.",
+  "itIT": "1.4.16: veleni e Venomante, missioni nelle Savane (Lama Ardente, Compagnia di Ventura), Crociata Scarlatta, Terre Infette, riepilogo della morte e oggetti.",
+  "ptBR": "1.4.16: tradução francesa ampliada."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "c1d618863299b58b95221819bd82da3726074a4835df556b08614f4742d87238",
+    "sha256": "dbfb0af80e35121c958aa20a353a2bfece188b2f2dc3533567780234ad238663",
     "taille": 971
    },
    "Commandes.lua": {
@@ -32,8 +32,8 @@
     "taille": 6704
    },
    "Donnees/Auto.lua": {
-    "sha256": "c11eab6cba50f03e8338fd7358da680cce365b8fdc2d4350c20e61d692f43119",
-    "taille": 2128093
+    "sha256": "912a5a249c856c29f00782919be0ae3ed2491c8cee74b352a8cb670caad5e230",
+    "taille": 2152847
    },
    "Donnees/O_desc1.lua": {
     "sha256": "7904af0c4281856c054daa07bd80d416d78759c88749fc49fde358da69e442bd",
@@ -188,11 +188,11 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "b9e1f7965d04f6034f7ac20e0b0d3663fa1bf1e89bb3b4464253eb15fdc9cb2b",
-    "taille": 10293
+    "sha256": "bfc0e37d901e6d41a6cefed4c9c753503aa041c57bff31406350cd39de8913fa",
+    "taille": 10960
    },
    "Noyau.lua": {
-    "sha256": "c02d11947eb8253796cc6cdf28e6ba757a220f7bf51d628d87c3029360e1382b",
+    "sha256": "518f069ab53a1b01b36d3633d421c9259f1bc4a98d6e35896f22171f0ebb802f",
     "taille": 22429
    },
    "Onglets.lua": {
@@ -214,12 +214,12 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "104d70f9d344924e8fef5f485e342ca0a418c2c588adf6efb1c7bfe75ddc2c30",
+    "sha256": "bab42eb3a3315ade5f115af89a91bbc78a9b4894dc22162f80493727b9527f4b",
     "taille": 709
    },
    "Donnees/Auto.lua": {
-    "sha256": "f62fc1aa78ef846f0b99edbed4d4548e675c96f0dc488aa02eff4c99149ef77e",
-    "taille": 2056306
+    "sha256": "48b998a7db16db604abf69f0ad8646521c985c920c2d6421a077d1a8d8e7e8cb",
+    "taille": 2080838
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "c35aafbc892b7647aee1be8c091cf91be9767c51ad7e0140cb1c83099dfe929f",
@@ -300,7 +300,7 @@
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "984b7a6095f5ecb6df2867335a80bf15b6e27e7b0d13928f88a544857f8f64e8",
+    "sha256": "c658bd486c83ac685d78d6ccba048b219337448b03309a34d29027a61e8bca3d",
     "taille": 701
    },
    "Donnees/Auto.lua": {
@@ -386,7 +386,7 @@
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "e8fd37aaf9d4f6f3629d8d4249b5e612e9411e9c6943c75329f9d20ad1b051fd",
+    "sha256": "ed8cd590cda0c16abcd860d32beac978f6fe5bb4b6074f4c9cc5a0e617418d2a",
     "taille": 832
    },
    "Donnees/Auto.lua": {
@@ -492,12 +492,12 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "a6c4646a8c0c44fad06cdd49959351fe8aa599397af925e443d9acdd8a78e8be",
+    "sha256": "e782e0b4707cae8929e3899d654b014210564926cfa934c75bd5ac2839f68e4f",
     "taille": 321
    },
    "Donnees/Auto.lua": {
-    "sha256": "cb4884945c3ef0d50fcf6ca01b4e6bcabe5d3ba2cdd48198b9911f34ae4dcc9e",
-    "taille": 2031798
+    "sha256": "21e5c72541c0f94c2f0d5b3425d71ba47c36e7b0aa25828d53366d11f7e866b7",
+    "taille": 2055959
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e408453e7c6ca473e32c236afb0b9c2e680ba750695e2d9978eabc2f8f14d60e",
@@ -510,7 +510,7 @@
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "83ff2ce250f2ce07875cc3a01ff31e5af2013d74ae59566a5b1b1974f0b766e8",
+    "sha256": "1e41f3a87b3fcac137cabfffa4305cd09f246cb14c8ebb01324828830d17c38e",
     "taille": 456
    },
    "Donnees/Auto.lua": {

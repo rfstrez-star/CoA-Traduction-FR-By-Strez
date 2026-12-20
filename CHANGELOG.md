@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 1.4.16 — 20/12/2026
+
+- Traductions : poisons de voleur et talents du vénomancien (Croc acide, Marques de couvée), quêtes des Tarides (Lame ardente, KapitalRisk, femme de Mankrik, déchiqueteur de Cabestan), Croisade écarlate, Maleterres, récapitulatif de la mort, objets et montures (13 126 textes en français).
+- Allemand et italien mis à jour au même niveau.
+
 ## 1.4.15 — 20/12/2026
 
 - Traductions : la chasse de Torvald Grisplume (Nytharos l'Oracle noyé, Croc-Tempête, Vaelthara la Matriarche balafrée), statut de mercenaire indépendant, enchantements, objets, ensembles et quêtes de bas niveau (12 938 textes en français).

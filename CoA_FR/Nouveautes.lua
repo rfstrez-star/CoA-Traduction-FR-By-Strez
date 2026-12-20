@@ -2,6 +2,7 @@
 local _, ns = ...
 ns.NOUVEAUTES = {
   frFR = {
+    "1.4.16 : poisons et vénomancien, quêtes des Tarides (Lame ardente, KapitalRisk, femme de Mankrik), Croisade écarlate, Maleterres, récapitulatif de la mort, objets.",
     "1.4.15 : chasse de Torvald Grisplume (Nytharos, Croc-Tempête, Vaelthara), statut de mercenaire, enchantements, objets et quêtes de bas niveau.",
     "1.4.14 : talents du Rôdeur (Tir à l'arc, Brigand, Pérégrin : faucons de guerre, fleurs de rêve, cors…) ; allemand et italien complets.",
     "1.4.13 : traduction allemande complète (Jahrmarkt von Azzar, Waldläufer, Drei Totems…).",
@@ -24,6 +25,7 @@ ns.NOUVEAUTES = {
     "Statistiques par catégorie : /coafr stats.",
   },
   deDE = {
+    "1.4.16: Gifte und Giftbeschwörer, Quests im Brachland (Brennende Klinge, Venture Co.), Scharlachroter Kreuzzug, Pestländer, Todesrückblick und Gegenstände.",
     "1.4.15: Torvald Graufeders Jagd (Nytharos, Sturmzahn, Vaelthara), Söldnerstatus, Verzauberungen und Gegenstände.",
     "1.4.14: Talente des Waldläufers (Bogenschießen, Brigant, Weitläufer: Kriegsfalken, Traumblumen, Hörner …).",
     "1.4.13: Deutsche Übersetzung vollständig: Jahrmarkt von Azzar und seine Minispiele, der neue Waldläufer mit Buschhandwerk, die Tauren-Quests von Drei Totems, der Start der Orcs in Klingenhügel, Charakterwerte und PvP-Erfolge.",
@@ -41,6 +43,7 @@ ns.NOUVEAUTES = {
     "Statistik nach Kategorien: /coafr stats.",
   },
   esES = {
+    "1.4.16: traducción francesa ampliada.",
     "1.4.15: traducción francesa ampliada.",
     "1.4.14: talentos del Explorador en francés; alemán e italiano completos.",
     "1.4.13: traducción alemana completada.",
@@ -57,6 +60,7 @@ ns.NOUVEAUTES = {
     "Estadísticas por categoría: /coafr stats.",
   },
   ruRU = {
+    "1.4.16: расширен французский перевод.",
     "1.4.15: расширен французский перевод.",
     "1.4.14: таланты Следопыта на французском; немецкий и итальянский переводы завершены.",
     "1.4.13: немецкий перевод завершён.",
@@ -73,6 +77,7 @@ ns.NOUVEAUTES = {
     "Статистика по категориям: /coafr stats.",
   },
   itIT = {
+    "1.4.16: veleni e Venomante, missioni nelle Savane (Lama Ardente, Compagnia di Ventura), Crociata Scarlatta, Terre Infette, riepilogo della morte e oggetti.",
     "1.4.15: la caccia di Torvald Piumagrigia (Nytharos, Zannatempesta, Vaelthara), stato di mercenario, incantamenti e oggetti.",
     "1.4.14: traduzione italiana completa: Fiera di Azzar e i suoi minigiochi, il nuovo Ranger con il Bushcraft e tutti i suoi talenti, le missioni tauren di Tre Totem, l'inizio orco a Colle Tagliente e gli obiettivi PvP.",
     "1.4.13: traduzione tedesca completata.",
@@ -90,6 +95,7 @@ ns.NOUVEAUTES = {
     "Statistiche per categoria: /coafr stats.",
   },
   ptBR = {
+    "1.4.16: tradução francesa ampliada.",
     "1.4.15: tradução francesa ampliada.",
     "1.4.14: talentos do Patrulheiro em francês; alemão e italiano completos.",
     "1.4.13: tradução alemã concluída.",
