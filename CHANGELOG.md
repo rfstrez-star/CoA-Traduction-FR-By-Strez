@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 1.4.17 — 21/12/2026
+
+- Traductions : quêtes de la Croisée (le tambour de Taz'iri, la mine envahie par la KapitalRisk, les nids de raptors), pierres de foyer de la Horde, classe Barbare, mode à vie unique, objets (13 194 textes en français).
+- Allemand et italien mis à jour au même niveau.
+
 ## 1.4.16 — 20/12/2026
 
 - Traductions : poisons de voleur et talents du vénomancien (Croc acide, Marques de couvée), quêtes des Tarides (Lame ardente, KapitalRisk, femme de Mankrik, déchiqueteur de Cabestan), Croisade écarlate, Maleterres, récapitulatif de la mort, objets et montures (13 126 textes en français).
