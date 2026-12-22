@@ -2,6 +2,7 @@
 local _, ns = ...
 ns.NOUVEAUTES = {
   frFR = {
+    "1.4.20 : traduction russe complète.",
     "1.4.19 : pierres de retraite de la Horde (Mort'proie, la Croisée), quêtes des Tarides (graines séchées, nids de raptors), bébé kodo, carquois de général forestier noir, objets.",
     "1.4.18 : traduction espagnole complète.",
     "1.4.17 : quêtes de la Croisée (tambour de Taz'iri, mine de la KapitalRisk, nids de raptors), pierres de foyer de la Horde, classe Barbare, objets.",
@@ -28,6 +29,7 @@ ns.NOUVEAUTES = {
     "Statistiques par catégorie : /coafr stats.",
   },
   deDE = {
+    "1.4.20: Russische Übersetzung vollständig.",
     "1.4.19: Steine des Rückzugs der Horde, Quests im Brachland, Kodojunges, Köcher des Generals der Dunklen Waldläufer und Gegenstände.",
     "1.4.18: Spanische Übersetzung vollständig.",
     "1.4.17: Quests am Wegekreuz (Taz'iris Trommel, Mine der Venture Co., Raptornester), Ruhesteine der Horde, Klasse Barbar und Gegenstände.",
@@ -49,6 +51,7 @@ ns.NOUVEAUTES = {
     "Statistik nach Kategorien: /coafr stats.",
   },
   esES = {
+    "1.4.20: traducción rusa completa.",
     "1.4.19: piedras de retiro de la Horda, misiones de Los Baldíos, cría de kodo, carcaj de general forestal oscuro y objetos.",
     "1.4.18: ¡traducción española completa! Todo el contenido propio de CoA está ahora en español: la Feria de Azzar y sus minijuegos, el nuevo Forestal y todos sus talentos, las misiones de Tres Tótems, la Tormenta de Maná, las piedras de retiro, las clases de CoA, los objetos y la interfaz.",
     "1.4.17: traducción francesa ampliada.",
@@ -69,6 +72,7 @@ ns.NOUVEAUTES = {
     "Estadísticas por categoría: /coafr stats.",
   },
   ruRU = {
+    "1.4.20: полный перевод на русский язык – весь контент CoA теперь переведён (Ярмарка Аззара, Следопыт и его таланты, Буря маны, камни отступления, классы CoA, предметы, интерфейс…).",
     "1.4.19: камни отступления Орды, задания в Степях, детеныш кодо и предметы.",
     "1.4.18: испанский перевод завершён.",
     "1.4.17: расширен французский перевод.",
@@ -89,6 +93,7 @@ ns.NOUVEAUTES = {
     "Статистика по категориям: /coafr stats.",
   },
   itIT = {
+    "1.4.20: traduzione russa completa.",
     "1.4.19: pietre del ritiro dell'Orda, missioni delle Savane, cucciolo di kodo, faretra del generale dei ranger oscuri e oggetti.",
     "1.4.18: traduzione spagnola completata.",
     "1.4.17: missioni del Crocevia (tamburo di Taz'iri, miniera della Compagnia di Ventura, nidi di raptor), pietre di ritorno dell'Orda, classe Barbaro e oggetti.",
@@ -110,6 +115,7 @@ ns.NOUVEAUTES = {
     "Statistiche per categoria: /coafr stats.",
   },
   ptBR = {
+    "1.4.20: tradução russa completa.",
     "1.4.19: pedras do retiro da Horda, missões dos Sertões, filhote de kodo e itens.",
     "1.4.18: tradução espanhola concluída.",
     "1.4.17: tradução francesa ampliada.",

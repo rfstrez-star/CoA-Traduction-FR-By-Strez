@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 1.4.20 — 22/12/2026
+
+- Traduction russe complète : elle couvre désormais tout le contenu traduit en français (Ярмарка Аззара, Следопыт et ses talents, Буря маны, камни отступления, classes de CoA, objets, interface…). Allemand, espagnol, italien et russe sont maintenant complets.
+
 ## 1.4.19 — 22/12/2026
 
 - Traductions : pierres de retraite de la Horde (Mort'proie, la Croisée, Trépas-d'Orgrim, Fossoyeuse), quêtes des Tarides (graines séchées, nids de raptors), bébé kodo, carquois de général forestier noir, répliques des Réprouvés, objets (13 318 textes en français).

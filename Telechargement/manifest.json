@@ -1,18 +1,18 @@
 {
- "version": "1.4.19",
+ "version": "1.4.20",
  "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/main/",
  "nouveautes": {
-  "frFR": "1.4.19 : pierres de retraite de la Horde (Mort'proie, la Croisée), quêtes des Tarides (graines séchées, nids de raptors), bébé kodo, carquois de général forestier noir, objets.",
-  "deDE": "1.4.19: Steine des Rückzugs der Horde, Quests im Brachland, Kodojunges, Köcher des Generals der Dunklen Waldläufer und Gegenstände.",
-  "esES": "1.4.19: piedras de retiro de la Horda, misiones de Los Baldíos, cría de kodo, carcaj de general forestal oscuro y objetos.",
-  "ruRU": "1.4.19: камни отступления Орды, задания в Степях, детеныш кодо и предметы.",
-  "itIT": "1.4.19: pietre del ritiro dell'Orda, missioni delle Savane, cucciolo di kodo, faretra del generale dei ranger oscuri e oggetti.",
-  "ptBR": "1.4.19: pedras do retiro da Horda, missões dos Sertões, filhote de kodo e itens."
+  "frFR": "1.4.20 : traduction russe complète.",
+  "deDE": "1.4.20: Russische Übersetzung vollständig.",
+  "esES": "1.4.20: traducción rusa completa.",
+  "ruRU": "1.4.20: полный перевод на русский язык – весь контент CoA теперь переведён (Ярмарка Аззара, Следопыт и его таланты, Буря маны, камни отступления, классы CoA, предметы, интерфейс…).",
+  "itIT": "1.4.20: traduzione russa completa.",
+  "ptBR": "1.4.20: tradução russa completa."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "94da24dc8972312c7155a75058075cc5229aa984dd31c77e7fe9bc9b8f888fa2",
+    "sha256": "172ee69a29d80f1e843d8d12a2f4e7b2d2f16e82d1268badc32ec78a7e8bd88e",
     "taille": 971
    },
    "Commandes.lua": {
@@ -188,11 +188,11 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "d8b2286959811164dcab6b80541e0b2bfad389f13cde6d6595f2d64817901bcc",
-    "taille": 12982
+    "sha256": "7025cc2a74e1606a3449c2db830d307bbefe636d17cb9076fa38d10f098dc628",
+    "taille": 13527
    },
    "Noyau.lua": {
-    "sha256": "84a10080a52ec5385b37d0d7b53e22ce5d73acd09546f9311adb49b7c1d35099",
+    "sha256": "749a815012bc440dd9d24b7f67f0abff23852f286375b904c2d62a5155cab23a",
     "taille": 22429
    },
    "Onglets.lua": {
@@ -390,8 +390,8 @@
     "taille": 832
    },
    "Donnees/Auto.lua": {
-    "sha256": "f84c37f83b18c5dd999e7a7e39fff0111d935159c1945bba030c734915221f46",
-    "taille": 615079
+    "sha256": "d54db2cb8859fd5d25b78c3d6983ac8ae021408abe7ef63be2157f13a3ee15ac",
+    "taille": 2732307
    },
    "Donnees/O_desc1.lua": {
     "sha256": "8e9257c0cf4ecd92024bc8f007fbe06e7d47f4138df2969da20fa6c559950652",
