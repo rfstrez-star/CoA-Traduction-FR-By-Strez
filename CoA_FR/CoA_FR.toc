@@ -2,7 +2,7 @@
 ## Title: CoA Translate by |cff35d0a5Strez|r |cffa0a0a0(MAJ du 22/12/2026)|r
 ## Author: Strez
 ## Notes: Conquest of Azeroth translated: FR, DE, ES, RU, IT, PT. Command: /coafr
-## Version: 1.4.18
+## Version: 1.4.19
 ## X-Date: 2026-12-12
 ## SavedVariables: CoAFR_Reglages, CoAFR_Releve
 

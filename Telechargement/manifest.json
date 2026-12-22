@@ -1,18 +1,18 @@
 {
- "version": "1.4.18",
+ "version": "1.4.19",
  "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/main/",
  "nouveautes": {
-  "frFR": "1.4.18 : traduction espagnole complète.",
-  "deDE": "1.4.18: Spanische Übersetzung vollständig.",
-  "esES": "1.4.18: ¡traducción española completa! Todo el contenido propio de CoA está ahora en español: la Feria de Azzar y sus minijuegos, el nuevo Forestal y todos sus talentos, las misiones de Tres Tótems, la Tormenta de Maná, las piedras de retiro, las clases de CoA, los objetos y la interfaz.",
-  "ruRU": "1.4.18: испанский перевод завершён.",
-  "itIT": "1.4.18: traduzione spagnola completata.",
-  "ptBR": "1.4.18: tradução espanhola concluída."
+  "frFR": "1.4.19 : pierres de retraite de la Horde (Mort'proie, la Croisée), quêtes des Tarides (graines séchées, nids de raptors), bébé kodo, carquois de général forestier noir, objets.",
+  "deDE": "1.4.19: Steine des Rückzugs der Horde, Quests im Brachland, Kodojunges, Köcher des Generals der Dunklen Waldläufer und Gegenstände.",
+  "esES": "1.4.19: piedras de retiro de la Horda, misiones de Los Baldíos, cría de kodo, carcaj de general forestal oscuro y objetos.",
+  "ruRU": "1.4.19: камни отступления Орды, задания в Степях, детеныш кодо и предметы.",
+  "itIT": "1.4.19: pietre del ritiro dell'Orda, missioni delle Savane, cucciolo di kodo, faretra del generale dei ranger oscuri e oggetti.",
+  "ptBR": "1.4.19: pedras do retiro da Horda, missões dos Sertões, filhote de kodo e itens."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "c4275be897d808dd80df088f67300cfdc2b4154e7818dc3800a6d6b73138b360",
+    "sha256": "94da24dc8972312c7155a75058075cc5229aa984dd31c77e7fe9bc9b8f888fa2",
     "taille": 971
    },
    "Commandes.lua": {
@@ -32,8 +32,8 @@
     "taille": 6704
    },
    "Donnees/Auto.lua": {
-    "sha256": "c4825187c3191008f0ae429e9e7f7a935a26a69f9a02127f115724ef933f0717",
-    "taille": 2162210
+    "sha256": "02f9e893f85c2de790a1751635a245e1877d698e5edcc83611a9d19213d4deeb",
+    "taille": 2174382
    },
    "Donnees/O_desc1.lua": {
     "sha256": "7904af0c4281856c054daa07bd80d416d78759c88749fc49fde358da69e442bd",
@@ -188,11 +188,11 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "e9e2a968e787d2656a0e7471d0a63d687fcbe95ea72fa75f503015b0635bf19b",
-    "taille": 12154
+    "sha256": "d8b2286959811164dcab6b80541e0b2bfad389f13cde6d6595f2d64817901bcc",
+    "taille": 12982
    },
    "Noyau.lua": {
-    "sha256": "067e0febf006b93ec5c1afde474b36381084bc03e127f2a780937907b862fddb",
+    "sha256": "84a10080a52ec5385b37d0d7b53e22ce5d73acd09546f9311adb49b7c1d35099",
     "taille": 22429
    },
    "Onglets.lua": {
@@ -214,12 +214,12 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "8687f27706539cd7d59732456048c05b3e70b179309fb17b1a41ad9ffa1980ab",
+    "sha256": "61a2d258268e6d7a4712bad5ff9ca4e0e1d3b57846ea3706e1b80f2affebe0f5",
     "taille": 709
    },
    "Donnees/Auto.lua": {
-    "sha256": "855df1f0113f898895648eac06091cb09c1e735f0eff51e149f8c3f467799d7a",
-    "taille": 2089823
+    "sha256": "9db63e126950e93337626bd2af7d9fcce6c5b2de5452af9e6e212f1b21f28fda",
+    "taille": 2101590
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "c35aafbc892b7647aee1be8c091cf91be9767c51ad7e0140cb1c83099dfe929f",
@@ -300,12 +300,12 @@
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "f8a74c88bbd245b11dcabd2d4166f35d186af2ce0b09b8a8b4cf6c7b0de38749",
+    "sha256": "5fe5da6632b9d29d8a1df639e66f030144839a2744592292cc996c4fcea4bbc4",
     "taille": 701
    },
    "Donnees/Auto.lua": {
-    "sha256": "308895746a79cbcae17f9fdcaebad602ad09c360a1a821154f2d17bcf9807548",
-    "taille": 2073620
+    "sha256": "602ee3726896fdd9595f1a54e16cfafd053720eb79c23c73b34bc1118c2d74d6",
+    "taille": 2085518
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "4fa0f179861bbe802cbcdbc948b64c3718e0dea6e10e2a228e8e5d60968c7281",
@@ -386,12 +386,12 @@
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "03f4652f50fe394abb1e44800ac2aeba0a5e3da5d92896fb28e89496fd8ee39f",
+    "sha256": "6b00d95f637b53c83b7a4476f8b6b335bd69750eef246aef7c553cfc77a6001a",
     "taille": 832
    },
    "Donnees/Auto.lua": {
-    "sha256": "a411a94b4c0fedf1b6b8aa5c0e34f879fae3658a77599526a8dd244497aac2cc",
-    "taille": 599421
+    "sha256": "f84c37f83b18c5dd999e7a7e39fff0111d935159c1945bba030c734915221f46",
+    "taille": 615079
    },
    "Donnees/O_desc1.lua": {
     "sha256": "8e9257c0cf4ecd92024bc8f007fbe06e7d47f4138df2969da20fa6c559950652",
@@ -492,12 +492,12 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "12cbbc9e504dbe4c9e470b1fcbbedc500763f84689529567e3d89d01e1744d4e",
+    "sha256": "655974e8cf40b4d6db097ce5757a2690a41d4c6bf5a8698756a6dee54f226927",
     "taille": 321
    },
    "Donnees/Auto.lua": {
-    "sha256": "df05905a2fe3a28ae5ec3d01ee3c935b88dbedae201718a6938042407a233c6d",
-    "taille": 2064969
+    "sha256": "86abee7ba10dcd5ae7cc1913b50c21aa8078258fd3c57d075e63a75eb66d40d2",
+    "taille": 2076892
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e408453e7c6ca473e32c236afb0b9c2e680ba750695e2d9978eabc2f8f14d60e",
@@ -510,12 +510,12 @@
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "7e1332209fecc46e9f1ee03687294b0e69b2026e74f9fb2c30349db472b3bda2",
+    "sha256": "3a4bda032672d10f2252c7e8fbea2a12bed99df782cf710fcb4416ea4ee55f8f",
     "taille": 456
    },
    "Donnees/Auto.lua": {
-    "sha256": "88aa556c5f49bdf15e6ac73231fea40ab0967f044540372f88b245addc2072ef",
-    "taille": 487855
+    "sha256": "559236ed19a15d4c0b256f0e535cbca5c715c6bdad8380c0ce4aded4947136f5",
+    "taille": 499816
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e261894b61c198c7213cbbc1c1f8095b776faaa27e2c0298b9777da52bd0975c",
