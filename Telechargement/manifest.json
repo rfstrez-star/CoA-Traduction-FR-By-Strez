@@ -1,18 +1,18 @@
 {
- "version": "1.4.17",
+ "version": "1.4.18",
  "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/main/",
  "nouveautes": {
-  "frFR": "1.4.17 : quêtes de la Croisée (tambour de Taz'iri, mine de la KapitalRisk, nids de raptors), pierres de foyer de la Horde, classe Barbare, objets.",
-  "deDE": "1.4.17: Quests am Wegekreuz (Taz'iris Trommel, Mine der Venture Co., Raptornester), Ruhesteine der Horde, Klasse Barbar und Gegenstände.",
-  "esES": "1.4.17: traducción francesa ampliada.",
-  "ruRU": "1.4.17: расширен французский перевод.",
-  "itIT": "1.4.17: missioni del Crocevia (tamburo di Taz'iri, miniera della Compagnia di Ventura, nidi di raptor), pietre di ritorno dell'Orda, classe Barbaro e oggetti.",
-  "ptBR": "1.4.17: tradução francesa ampliada."
+  "frFR": "1.4.18 : traduction espagnole complète.",
+  "deDE": "1.4.18: Spanische Übersetzung vollständig.",
+  "esES": "1.4.18: ¡traducción española completa! Todo el contenido propio de CoA está ahora en español: la Feria de Azzar y sus minijuegos, el nuevo Forestal y todos sus talentos, las misiones de Tres Tótems, la Tormenta de Maná, las piedras de retiro, las clases de CoA, los objetos y la interfaz.",
+  "ruRU": "1.4.18: испанский перевод завершён.",
+  "itIT": "1.4.18: traduzione spagnola completata.",
+  "ptBR": "1.4.18: tradução espanhola concluída."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "144401456d3ef5dc5a292bbf4c51b37ae9e64937e723fc71418be1d2b03a3bdb",
+    "sha256": "c4275be897d808dd80df088f67300cfdc2b4154e7818dc3800a6d6b73138b360",
     "taille": 971
    },
    "Commandes.lua": {
@@ -188,11 +188,11 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "dbcceb708443e5373502e4e2efd71b7c73b5d4217eefa017dbb97f3e7d2b63be",
-    "taille": 11589
+    "sha256": "e9e2a968e787d2656a0e7471d0a63d687fcbe95ea72fa75f503015b0635bf19b",
+    "taille": 12154
    },
    "Noyau.lua": {
-    "sha256": "8c233e1f4aa388542fc356495a7c063ef739e2221a9b9c86d1e1a36da6676449",
+    "sha256": "067e0febf006b93ec5c1afde474b36381084bc03e127f2a780937907b862fddb",
     "taille": 22429
    },
    "Onglets.lua": {
@@ -214,7 +214,7 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "b86b2b89e0a706fb91160f7d165fc6af9450bdec8dce2b2bd8e0a7cac74a22cf",
+    "sha256": "8687f27706539cd7d59732456048c05b3e70b179309fb17b1a41ad9ffa1980ab",
     "taille": 709
    },
    "Donnees/Auto.lua": {
@@ -300,12 +300,12 @@
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "ed3f740a50c0761165fb4c2d0466fa3828accb4a08a58025829b02d9d48fdbb1",
+    "sha256": "f8a74c88bbd245b11dcabd2d4166f35d186af2ce0b09b8a8b4cf6c7b0de38749",
     "taille": 701
    },
    "Donnees/Auto.lua": {
-    "sha256": "f93df6496743d9f0ede5c969295d1fb8f2276fbdae3be4ed07ec11fb720c70e5",
-    "taille": 469561
+    "sha256": "308895746a79cbcae17f9fdcaebad602ad09c360a1a821154f2d17bcf9807548",
+    "taille": 2073620
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "4fa0f179861bbe802cbcdbc948b64c3718e0dea6e10e2a228e8e5d60968c7281",
@@ -386,7 +386,7 @@
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "616ff5fe3fdb10c46713192b1d4487e4394a9e9fb9464a94815d9d07a8a810a1",
+    "sha256": "03f4652f50fe394abb1e44800ac2aeba0a5e3da5d92896fb28e89496fd8ee39f",
     "taille": 832
    },
    "Donnees/Auto.lua": {
@@ -492,7 +492,7 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "b2b2acd069f75fc9d74c7aa174a3aaa141a3164d5e18c39522e0e4c145f1c12b",
+    "sha256": "12cbbc9e504dbe4c9e470b1fcbbedc500763f84689529567e3d89d01e1744d4e",
     "taille": 321
    },
    "Donnees/Auto.lua": {
@@ -510,7 +510,7 @@
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "bfcacaca123bcb4bdf92ea0af49c07dacc2419b61b7cdd647411a7be4b20c9ed",
+    "sha256": "7e1332209fecc46e9f1ee03687294b0e69b2026e74f9fb2c30349db472b3bda2",
     "taille": 456
    },
    "Donnees/Auto.lua": {

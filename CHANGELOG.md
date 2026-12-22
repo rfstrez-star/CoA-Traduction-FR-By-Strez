@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 1.4.18 — 22/12/2026
+
+- Traduction espagnole complète : elle couvre désormais tout le contenu traduit en français (Feria de Azzar, Forestal et ses talents, Tres Tótems, Tormenta de Maná, pierres de retraite, classes de CoA, objets, interface…).
+
 ## 1.4.17 — 21/12/2026
 
 - Traductions : quêtes de la Croisée (le tambour de Taz'iri, la mine envahie par la KapitalRisk, les nids de raptors), pierres de foyer de la Horde, classe Barbare, mode à vie unique, objets (13 194 textes en français).
