@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 1.4.23 — 23/12/2026
+
+- Traductions : Peau-de-glace et bois du camp de Taillefroid, histoire d'Arvis Addle (worgen capturé à la Garde de nuit), Mitrailleuse Gatling du Bricoleur, pierres de retraite de l'Alliance, objets et montures (14 148 textes en français).
+- Mise à jour dans les cinq autres langues (allemand, espagnol, russe, italien complets ; portugais avec ces nouveautés). Noms des pierres de retraite harmonisés en espagnol et en portugais.
+
 ## 1.4.22 — 23/12/2026
 
 - Traductions : talents et infobulles du Bricoleur (Armure méca, lance-roquettes, bombes araignées, napalm, balises, Ma plus grande invention !, ZIGGI…), quêtes du camp de Taillefroid (13 964 textes en français).

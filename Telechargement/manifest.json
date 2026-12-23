@@ -1,18 +1,18 @@
 {
- "version": "1.4.22",
+ "version": "1.4.23",
  "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/main/",
  "nouveautes": {
-  "frFR": "1.4.22 : talents du Bricoleur (Armure méca, lance-roquettes, bombes araignées, napalm, balises, ZIGGI…), quêtes du camp de Taillefroid.",
-  "deDE": "1.4.22: Talente des Tüftlers (Mechanzug, Raketenwerfer, Spinnenbomben, Napalm, Baken, ZIGGI…), Quests im Kalthaulager.",
-  "esES": "1.4.22: talentos del Manitas (Mecatraje, Lanzacohetes, bombas araña, napalm, balizas, ZIGGI…), misiones del Campamento Tallafría.",
-  "ruRU": "1.4.22: таланты Изобретателя (Мехакостюм, Ракетомет, бомбы-пауки, напалм, маяки, ZIGGI…), задания Лагеря Холодного Камня.",
-  "itIT": "1.4.22: talenti dell'Inventore (Mechatuta, Lanciarazzi, Bombe Ragno, Napalm, Fari, ZIGGI…), missioni del Campo di Freddascure.",
-  "ptBR": "1.4.22: talentos do Faz-Tudo (Mecatraje, Lança-foguetes, Bombas-aranha, Napalm, Balizas, ZIGGI…), missões do Acampamento Talhafria."
+  "frFR": "1.4.23 : Peau-de-glace et bois du camp de Taillefroid, histoire d'Arvis Addle (worgen de la Garde de nuit), Mitrailleuse Gatling, pierres de retraite de l'Alliance, objets et montures.",
+  "deDE": "1.4.23: Eisfell und Holz für das Kalthaulager, Geschichte von Arvis Addle (Worgen der Nachtwache), Gatlingkanone, Steine des Rückzugs der Allianz, Gegenstände und Reittiere.",
+  "esES": "1.4.23: Pielhielo y madera del Campamento Tallafría, historia de Arvis Addle (huargen de la Guardia Nocturna), Ametralladora Gatling, piedras de retiro de la Alianza, objetos y monturas.",
+  "ruRU": "1.4.23: Ледяная Шкура и бревна для Лагеря Холодного Камня, история Арвиса Аддла (ворген Ночного дозора), Пулемет Гатлинга, камни отступления Альянса, предметы и транспорт.",
+  "itIT": "1.4.23: Pellegelida e legname per Freddascure, storia di Arvis Addle (worgen della Guardia Notturna), Mitragliatrice Gatling, pietre del ritiro dell'Alleanza, oggetti e cavalcature.",
+  "ptBR": "1.4.23: Couro-de-gelo e madeira do Acampamento Talhafria, história de Arvis Addle (worgen da Vigília Noturna), Metralhadora Gatling, pedras de retiro da Aliança, itens e montarias."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "c011bcb65bf2528d4c7fce561d5c02a4277dcf2eefc3b0a308a11d830c541996",
+    "sha256": "6e4a165e9d5ac4f910baa4a1ff12c9da012b752fc3fce7dfa034aae3b7fca129",
     "taille": 971
    },
    "Commandes.lua": {
@@ -32,8 +32,8 @@
     "taille": 6704
    },
    "Donnees/Auto.lua": {
-    "sha256": "dd84de908cc7143bd386f95daac78c2bdd4d295328ded629381ac47c1bb4b039",
-    "taille": 2296491
+    "sha256": "ed4f3d67f4a4cc93c0b9deea3eca3c7700612f8478b6287a40b42c4a5da6cef7",
+    "taille": 2327995
    },
    "Donnees/O_desc1.lua": {
     "sha256": "7904af0c4281856c054daa07bd80d416d78759c88749fc49fde358da69e442bd",
@@ -188,11 +188,11 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "a0822b48733f3cd17f1887bdfc9525e6f7f235d42481ad0d185abaa08ceca87a",
-    "taille": 15605
+    "sha256": "f128adec832170885d274e53c1b66e3049885b7c41a921a13d2fc0ad58bbad3c",
+    "taille": 16870
    },
    "Noyau.lua": {
-    "sha256": "d982f7e4c1742ffdd3179dc30054d97ccc969d1034645cf79bedd9a3d685ef4a",
+    "sha256": "e232a035ceb47fb7ec25990cde4276704cca2d58f0c20f0822d01840f7608775",
     "taille": 22429
    },
    "Onglets.lua": {
@@ -214,12 +214,12 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "e8a1b691308a5f269806b1560a7cf4f5b327dea9fe6da7792b9fc6245c90f89d",
+    "sha256": "03032b1c5afb62c1b58187331033501e4dbf8045bda1323ca4853521466c1e64",
     "taille": 709
    },
    "Donnees/Auto.lua": {
-    "sha256": "fd308e4d598b2924872c33dce18c5dd0746d411e66af45641163e1d3eabbb6e1",
-    "taille": 2220543
+    "sha256": "0659aace55fb43fa80500e7df8e8e37c38c65426fc781fb6bc88ed459e48a3d6",
+    "taille": 2251772
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "c35aafbc892b7647aee1be8c091cf91be9767c51ad7e0140cb1c83099dfe929f",
@@ -300,12 +300,12 @@
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "d0c886bd779051f95ea5d71880ac4ece13078d66bf355c64d9b733e67ad8dff2",
+    "sha256": "39f8f32b762dfd6efcd77d2d099fc31f9f177f6a3a2d5508cc58f2647fe48059",
     "taille": 701
    },
    "Donnees/Auto.lua": {
-    "sha256": "92a7b41e7ae7e24e3dfffa944c9e27700964cb8715f5f42d0fb6eabd83c79fe6",
-    "taille": 2203588
+    "sha256": "7d9555f714288470408293182cafd75299d54da8cb45c4cd3fa9ed8d52dc3bf7",
+    "taille": 2234265
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "4fa0f179861bbe802cbcdbc948b64c3718e0dea6e10e2a228e8e5d60968c7281",
@@ -386,12 +386,12 @@
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "ce80e96615c63400da710788b09a5c3f5156fb944a8c15efef001c7bb6bbc096",
+    "sha256": "b41ee50a0060c4dceff1c4b645a42527fe279d7680badb539f392d9b98fd1dda",
     "taille": 832
    },
    "Donnees/Auto.lua": {
-    "sha256": "1063ed65b337db38026199c4104a141b8cf2921b4af1b52ad6ed815ef3c98637",
-    "taille": 2890130
+    "sha256": "bd95d4de95ba926d23af9c50a3ae0a2090dd83876b956f9b2826b1752ef7fcd1",
+    "taille": 2929881
    },
    "Donnees/O_desc1.lua": {
     "sha256": "8e9257c0cf4ecd92024bc8f007fbe06e7d47f4138df2969da20fa6c559950652",
@@ -492,12 +492,12 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "934b480278b7600e8146e1aecaa0d74f12fdd30e0e3bc30ca0175566f2089d16",
+    "sha256": "0cd2be724892f083634cd1aa15499a15a9edd2e5394721dd650bc469e63734c4",
     "taille": 321
    },
    "Donnees/Auto.lua": {
-    "sha256": "7a7d03cc25c4b4f8d81e28c22e7bd3ec6243d7117f8802923b52ffb158082fdc",
-    "taille": 2194478
+    "sha256": "59535e2b80e097cb5f811b8956784185e689788e66b1e7b811891f25b4365c76",
+    "taille": 2225088
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e408453e7c6ca473e32c236afb0b9c2e680ba750695e2d9978eabc2f8f14d60e",
@@ -510,12 +510,12 @@
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "5d9db0ad96f13886051b15def632b281aa7d2b9bda4cbd88b9b890db624c63cf",
+    "sha256": "929d4c736c11e5e2bed5bd331ceb3c7a04941c09334448b14684f9ebb5d9ca00",
     "taille": 456
    },
    "Donnees/Auto.lua": {
-    "sha256": "8d0666a1cadf14ca2cd716b733b05133cebc26481dc84387f5c91427e3080273",
-    "taille": 615392
+    "sha256": "759945142d3028389a2899fdf53108ce4b84d68992b72b0ea2618a7976b058e9",
+    "taille": 645946
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e261894b61c198c7213cbbc1c1f8095b776faaa27e2c0298b9777da52bd0975c",
