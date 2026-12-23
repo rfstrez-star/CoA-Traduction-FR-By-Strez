@@ -1,18 +1,18 @@
 {
- "version": "1.4.21",
+ "version": "1.4.22",
  "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/main/",
  "nouveautes": {
-  "frFR": "1.4.21 : nouvelle classe Bricoleur (tourelles, mines explosives, modules, augmentations d'arme, nanobots), quêtes de la vallée des Frigères et de la forêt des Pins-Argentés, objets.",
-  "deDE": "1.4.21: neue Klasse Tüftler (Geschütze, Sprengminen, Module, Waffenaugmentierungen, Naniten), Quests im Eisklammtal und im Silberwald, Gegenstände.",
-  "esES": "1.4.21: nueva clase Manitas (torretas, minas explosivas, módulos, aumentos de arma, nanobots), misiones del Valle de Crestanevada y del Bosque de Argénteos, objetos.",
-  "ruRU": "1.4.21: новый класс Изобретатель (турели, взрывные мины, модули, улучшения оружия, нанороботы), задания Холодной долины и Серебряного бора, предметы.",
-  "itIT": "1.4.21: nuova classe Inventore (torrette, mine esplosive, moduli, potenziamenti dell'arma, nanobot), missioni della Valle di Crestafredda e della Foresta di Pinargento, oggetti.",
-  "ptBR": "1.4.21: nova classe Faz-Tudo (torretas, minas explosivas, módulos, aprimoramentos de arma, nanorrobôs), missões do Vale Cristálgida e da Floresta de Pinhaprata, itens."
+  "frFR": "1.4.22 : talents du Bricoleur (Armure méca, lance-roquettes, bombes araignées, napalm, balises, ZIGGI…), quêtes du camp de Taillefroid.",
+  "deDE": "1.4.22: Talente des Tüftlers (Mechanzug, Raketenwerfer, Spinnenbomben, Napalm, Baken, ZIGGI…), Quests im Kalthaulager.",
+  "esES": "1.4.22: talentos del Manitas (Mecatraje, Lanzacohetes, bombas araña, napalm, balizas, ZIGGI…), misiones del Campamento Tallafría.",
+  "ruRU": "1.4.22: таланты Изобретателя (Мехакостюм, Ракетомет, бомбы-пауки, напалм, маяки, ZIGGI…), задания Лагеря Холодного Камня.",
+  "itIT": "1.4.22: talenti dell'Inventore (Mechatuta, Lanciarazzi, Bombe Ragno, Napalm, Fari, ZIGGI…), missioni del Campo di Freddascure.",
+  "ptBR": "1.4.22: talentos do Faz-Tudo (Mecatraje, Lança-foguetes, Bombas-aranha, Napalm, Balizas, ZIGGI…), missões do Acampamento Talhafria."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "74edfb932efaed42710407eb1c67964d6955d684939b9b9bed83be2f0af78bcf",
+    "sha256": "c011bcb65bf2528d4c7fce561d5c02a4277dcf2eefc3b0a308a11d830c541996",
     "taille": 971
    },
    "Commandes.lua": {
@@ -32,8 +32,8 @@
     "taille": 6704
    },
    "Donnees/Auto.lua": {
-    "sha256": "c8e1f631943a986d264c7f850848f8919088b6b5bfcfe53f100c0021fcb47b7d",
-    "taille": 2208735
+    "sha256": "dd84de908cc7143bd386f95daac78c2bdd4d295328ded629381ac47c1bb4b039",
+    "taille": 2296491
    },
    "Donnees/O_desc1.lua": {
     "sha256": "7904af0c4281856c054daa07bd80d416d78759c88749fc49fde358da69e442bd",
@@ -188,11 +188,11 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "70604bac72db3ea1517fe7f669d5106b0664ffa87e1c5648c12affb2964ea0b9",
-    "taille": 14691
+    "sha256": "a0822b48733f3cd17f1887bdfc9525e6f7f235d42481ad0d185abaa08ceca87a",
+    "taille": 15605
    },
    "Noyau.lua": {
-    "sha256": "f0d07b4e25ab0a92de2144ee2d90e8932b78e81496448b4f9aaa33a783e1b8c0",
+    "sha256": "d982f7e4c1742ffdd3179dc30054d97ccc969d1034645cf79bedd9a3d685ef4a",
     "taille": 22429
    },
    "Onglets.lua": {
@@ -214,12 +214,12 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "62450b115b4b0edf78aac242dd61e9b732e8b738f245a97c0ba6adf902de2509",
+    "sha256": "e8a1b691308a5f269806b1560a7cf4f5b327dea9fe6da7792b9fc6245c90f89d",
     "taille": 709
    },
    "Donnees/Auto.lua": {
-    "sha256": "640b32e3c17b91d80664b39c2f82e9a0f31cf5ce958bf6e3ed48484e3931effd",
-    "taille": 2134828
+    "sha256": "fd308e4d598b2924872c33dce18c5dd0746d411e66af45641163e1d3eabbb6e1",
+    "taille": 2220543
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "c35aafbc892b7647aee1be8c091cf91be9767c51ad7e0140cb1c83099dfe929f",
@@ -300,12 +300,12 @@
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "dbc8bea45e30972f98901795dcc878b1b1f9650f20558a76ae9488250a014fd7",
+    "sha256": "d0c886bd779051f95ea5d71880ac4ece13078d66bf355c64d9b733e67ad8dff2",
     "taille": 701
    },
    "Donnees/Auto.lua": {
-    "sha256": "1f9e423f2ab7cc9ea0d7e596b8e50a7bccdd94d3308a25bc9329ee51b070c9e0",
-    "taille": 2118489
+    "sha256": "92a7b41e7ae7e24e3dfffa944c9e27700964cb8715f5f42d0fb6eabd83c79fe6",
+    "taille": 2203588
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "4fa0f179861bbe802cbcdbc948b64c3718e0dea6e10e2a228e8e5d60968c7281",
@@ -386,12 +386,12 @@
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "cbd8089f4cce547b0146c51eeb74282730e745c3d814f712b246f2df10f5ad24",
+    "sha256": "ce80e96615c63400da710788b09a5c3f5156fb944a8c15efef001c7bb6bbc096",
     "taille": 832
    },
    "Donnees/Auto.lua": {
-    "sha256": "9dfb5e753d9126fc8bdb1fdc1b96b2214fb24dad930fe7348345e460c31a8bcc",
-    "taille": 2776199
+    "sha256": "1063ed65b337db38026199c4104a141b8cf2921b4af1b52ad6ed815ef3c98637",
+    "taille": 2890130
    },
    "Donnees/O_desc1.lua": {
     "sha256": "8e9257c0cf4ecd92024bc8f007fbe06e7d47f4138df2969da20fa6c559950652",
@@ -492,12 +492,12 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "6a8b7a41cda48aba5450cbe7ab1f88476975c593f0f43cff249dde608b2117c3",
+    "sha256": "934b480278b7600e8146e1aecaa0d74f12fdd30e0e3bc30ca0175566f2089d16",
     "taille": 321
    },
    "Donnees/Auto.lua": {
-    "sha256": "bf79b815ba4db4e480e8eeac5ab62c1b3370499466a431430f5b99050fc5ff39",
-    "taille": 2109979
+    "sha256": "7a7d03cc25c4b4f8d81e28c22e7bd3ec6243d7117f8802923b52ffb158082fdc",
+    "taille": 2194478
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e408453e7c6ca473e32c236afb0b9c2e680ba750695e2d9978eabc2f8f14d60e",
@@ -510,12 +510,12 @@
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "2b0acdb97ad313d5b1a235a5f07c7aff3d3514c8c7d19ad8320884243bc74836",
+    "sha256": "5d9db0ad96f13886051b15def632b281aa7d2b9bda4cbd88b9b890db624c63cf",
     "taille": 456
    },
    "Donnees/Auto.lua": {
-    "sha256": "9f934b88c56b5bc1ccd6f0a5e2781784d93ee20e76a1482c07ddf536527367dd",
-    "taille": 532375
+    "sha256": "8d0666a1cadf14ca2cd716b733b05133cebc26481dc84387f5c91427e3080273",
+    "taille": 615392
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e261894b61c198c7213cbbc1c1f8095b776faaa27e2c0298b9777da52bd0975c",

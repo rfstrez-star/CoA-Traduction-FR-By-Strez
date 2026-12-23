@@ -2,6 +2,7 @@
 local _, ns = ...
 ns.NOUVEAUTES = {
   frFR = {
+    "1.4.22 : talents du Bricoleur (Armure méca, lance-roquettes, bombes araignées, napalm, balises, ZIGGI…), quêtes du camp de Taillefroid.",
     "1.4.21 : nouvelle classe Bricoleur (tourelles, mines explosives, modules, augmentations d'arme, nanobots), quêtes de la vallée des Frigères et de la forêt des Pins-Argentés, objets.",
     "1.4.20 : traduction russe complète.",
     "1.4.19 : pierres de retraite de la Horde (Mort'proie, la Croisée), quêtes des Tarides (graines séchées, nids de raptors), bébé kodo, carquois de général forestier noir, objets.",
@@ -30,6 +31,7 @@ ns.NOUVEAUTES = {
     "Statistiques par catégorie : /coafr stats.",
   },
   deDE = {
+    "1.4.22: Talente des Tüftlers (Mechanzug, Raketenwerfer, Spinnenbomben, Napalm, Baken, ZIGGI…), Quests im Kalthaulager.",
     "1.4.21: neue Klasse Tüftler (Geschütze, Sprengminen, Module, Waffenaugmentierungen, Naniten), Quests im Eisklammtal und im Silberwald, Gegenstände.",
     "1.4.20: Russische Übersetzung vollständig.",
     "1.4.19: Steine des Rückzugs der Horde, Quests im Brachland, Kodojunges, Köcher des Generals der Dunklen Waldläufer und Gegenstände.",
@@ -53,6 +55,7 @@ ns.NOUVEAUTES = {
     "Statistik nach Kategorien: /coafr stats.",
   },
   esES = {
+    "1.4.22: talentos del Manitas (Mecatraje, Lanzacohetes, bombas araña, napalm, balizas, ZIGGI…), misiones del Campamento Tallafría.",
     "1.4.21: nueva clase Manitas (torretas, minas explosivas, módulos, aumentos de arma, nanobots), misiones del Valle de Crestanevada y del Bosque de Argénteos, objetos.",
     "1.4.20: traducción rusa completa.",
     "1.4.19: piedras de retiro de la Horda, misiones de Los Baldíos, cría de kodo, carcaj de general forestal oscuro y objetos.",
@@ -75,6 +78,7 @@ ns.NOUVEAUTES = {
     "Estadísticas por categoría: /coafr stats.",
   },
   ruRU = {
+    "1.4.22: таланты Изобретателя (Мехакостюм, Ракетомет, бомбы-пауки, напалм, маяки, ZIGGI…), задания Лагеря Холодного Камня.",
     "1.4.21: новый класс Изобретатель (турели, взрывные мины, модули, улучшения оружия, нанороботы), задания Холодной долины и Серебряного бора, предметы.",
     "1.4.20: полный перевод на русский язык – весь контент CoA теперь переведён (Ярмарка Аззара, Следопыт и его таланты, Буря маны, камни отступления, классы CoA, предметы, интерфейс…).",
     "1.4.19: камни отступления Орды, задания в Степях, детеныш кодо и предметы.",
@@ -97,6 +101,7 @@ ns.NOUVEAUTES = {
     "Статистика по категориям: /coafr stats.",
   },
   itIT = {
+    "1.4.22: talenti dell'Inventore (Mechatuta, Lanciarazzi, Bombe Ragno, Napalm, Fari, ZIGGI…), missioni del Campo di Freddascure.",
     "1.4.21: nuova classe Inventore (torrette, mine esplosive, moduli, potenziamenti dell'arma, nanobot), missioni della Valle di Crestafredda e della Foresta di Pinargento, oggetti.",
     "1.4.20: traduzione russa completa.",
     "1.4.19: pietre del ritiro dell'Orda, missioni delle Savane, cucciolo di kodo, faretra del generale dei ranger oscuri e oggetti.",
@@ -120,6 +125,7 @@ ns.NOUVEAUTES = {
     "Statistiche per categoria: /coafr stats.",
   },
   ptBR = {
+    "1.4.22: talentos do Faz-Tudo (Mecatraje, Lança-foguetes, Bombas-aranha, Napalm, Balizas, ZIGGI…), missões do Acampamento Talhafria.",
     "1.4.21: nova classe Faz-Tudo (torretas, minas explosivas, módulos, aprimoramentos de arma, nanorrobôs), missões do Vale Cristálgida e da Floresta de Pinhaprata, itens.",
     "1.4.20: tradução russa completa.",
     "1.4.19: pedras do retiro da Horda, missões dos Sertões, filhote de kodo e itens.",

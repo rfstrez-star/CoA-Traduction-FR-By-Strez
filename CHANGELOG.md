@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 1.4.22 — 23/12/2026
+
+- Traductions : talents et infobulles du Bricoleur (Armure méca, lance-roquettes, bombes araignées, napalm, balises, Ma plus grande invention !, ZIGGI…), quêtes du camp de Taillefroid (13 964 textes en français).
+- Mise à jour dans les cinq autres langues (allemand, espagnol, russe, italien complets ; portugais avec ces nouveautés).
+
 ## 1.4.21 — 23/12/2026
 
 - Traductions : nouvelle classe Bricoleur (tourelle sentinelle, mines explosives, modules de puissance et de mana, augmentations d'arme à feu, nanobots, balises, constructions), quêtes de la vallée des Frigères et de la forêt des Pins-Argentés, objets et PNJ (13 572 textes en français).
