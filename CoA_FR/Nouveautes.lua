@@ -2,6 +2,7 @@
 local _, ns = ...
 ns.NOUVEAUTES = {
   frFR = {
+    "1.4.24 : sorts de la chasseresse (Sabre de chasseresse, Grâce de la lune, Flux lunaire, Balayage stellaire, Lame ombrale), quêtes du bois de la Pénombre (diamant d'Eleanor, silhouette ténébreuse), objets.",
     "1.4.23 : Peau-de-glace et bois du camp de Taillefroid, histoire d'Arvis Addle (worgen de la Garde de nuit), Mitrailleuse Gatling, pierres de retraite de l'Alliance, objets et montures.",
     "1.4.22 : talents du Bricoleur (Armure méca, lance-roquettes, bombes araignées, napalm, balises, ZIGGI…), quêtes du camp de Taillefroid.",
     "1.4.21 : nouvelle classe Bricoleur (tourelles, mines explosives, modules, augmentations d'arme, nanobots), quêtes de la vallée des Frigères et de la forêt des Pins-Argentés, objets.",
@@ -32,6 +33,7 @@ ns.NOUVEAUTES = {
     "Statistiques par catégorie : /coafr stats.",
   },
   deDE = {
+    "1.4.24: Zauber der Jägerin (Säbel der Jägerin, Gnade des Mondes, Mondfluss, Sternenfeger, Umbralklinge), Quests im Dämmerwald (Eleanors Diamant, Schattengestalt), Gegenstände.",
     "1.4.23: Eisfell und Holz für das Kalthaulager, Geschichte von Arvis Addle (Worgen der Nachtwache), Gatlingkanone, Steine des Rückzugs der Allianz, Gegenstände und Reittiere.",
     "1.4.22: Talente des Tüftlers (Mechanzug, Raketenwerfer, Spinnenbomben, Napalm, Baken, ZIGGI…), Quests im Kalthaulager.",
     "1.4.21: neue Klasse Tüftler (Geschütze, Sprengminen, Module, Waffenaugmentierungen, Naniten), Quests im Eisklammtal und im Silberwald, Gegenstände.",
@@ -57,6 +59,7 @@ ns.NOUVEAUTES = {
     "Statistik nach Kategorien: /coafr stats.",
   },
   esES = {
+    "1.4.24: hechizos de la cazadora (Sable de la cazadora, Gracia de la luna, Flujo lunar, Barrido estelar, Hoja umbría), misiones del Bosque del Ocaso (diamante de Eleanor, figura misteriosa), objetos.",
     "1.4.23: Pielhielo y madera del Campamento Tallafría, historia de Arvis Addle (huargen de la Guardia Nocturna), Ametralladora Gatling, piedras de retiro de la Alianza, objetos y monturas.",
     "1.4.22: talentos del Manitas (Mecatraje, Lanzacohetes, bombas araña, napalm, balizas, ZIGGI…), misiones del Campamento Tallafría.",
     "1.4.21: nueva clase Manitas (torretas, minas explosivas, módulos, aumentos de arma, nanobots), misiones del Valle de Crestanevada y del Bosque de Argénteos, objetos.",
@@ -81,6 +84,7 @@ ns.NOUVEAUTES = {
     "Estadísticas por categoría: /coafr stats.",
   },
   ruRU = {
+    "1.4.24: заклинания охотницы (Сабля охотницы, Благодать луны, Лунный поток, Звездная волна, Мрачный клинок), задания Сумеречного леса (бриллиант Элинор, таинственный незнакомец), предметы.",
     "1.4.23: Ледяная Шкура и бревна для Лагеря Холодного Камня, история Арвиса Аддла (ворген Ночного дозора), Пулемет Гатлинга, камни отступления Альянса, предметы и транспорт.",
     "1.4.22: таланты Изобретателя (Мехакостюм, Ракетомет, бомбы-пауки, напалм, маяки, ZIGGI…), задания Лагеря Холодного Камня.",
     "1.4.21: новый класс Изобретатель (турели, взрывные мины, модули, улучшения оружия, нанороботы), задания Холодной долины и Серебряного бора, предметы.",
@@ -105,6 +109,7 @@ ns.NOUVEAUTES = {
     "Статистика по категориям: /coafr stats.",
   },
   itIT = {
+    "1.4.24: incantesimi della cacciatrice (Sciabola della Cacciatrice, Grazia della Luna, Flusso Lunare, Spazzata Stellare, Lama Umbrale), missioni di Boscovespro, oggetti.",
     "1.4.23: Pellegelida e legname per Freddascure, storia di Arvis Addle (worgen della Guardia Notturna), Mitragliatrice Gatling, pietre del ritiro dell'Alleanza, oggetti e cavalcature.",
     "1.4.22: talenti dell'Inventore (Mechatuta, Lanciarazzi, Bombe Ragno, Napalm, Fari, ZIGGI…), missioni del Campo di Freddascure.",
     "1.4.21: nuova classe Inventore (torrette, mine esplosive, moduli, potenziamenti dell'arma, nanobot), missioni della Valle di Crestafredda e della Foresta di Pinargento, oggetti.",
@@ -130,6 +135,7 @@ ns.NOUVEAUTES = {
     "Statistiche per categoria: /coafr stats.",
   },
   ptBR = {
+    "1.4.24: feitiços da caçadora (Sabre da Caçadora, Graça da Lua, Fluxo Lunar, Varredura Estelar, Lâmina Umbral), missões da Floresta do Crepúsculo, itens.",
     "1.4.23: Couro-de-gelo e madeira do Acampamento Talhafria, história de Arvis Addle (worgen da Vigília Noturna), Metralhadora Gatling, pedras de retiro da Aliança, itens e montarias.",
     "1.4.22: talentos do Faz-Tudo (Mecatraje, Lança-foguetes, Bombas-aranha, Napalm, Balizas, ZIGGI…), missões do Acampamento Talhafria.",
     "1.4.21: nova classe Faz-Tudo (torretas, minas explosivas, módulos, aprimoramentos de arma, nanorrobôs), missões do Vale Cristálgida e da Floresta de Pinhaprata, itens.",

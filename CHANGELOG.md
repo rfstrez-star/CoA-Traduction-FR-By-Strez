@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 1.4.24 — 23/12/2026
+
+- Traductions : sorts de la chasseresse liés aux Étoiles éparses (Sabre de chasseresse, Grâce de la lune, Flux lunaire, Balayage stellaire, Lame ombrale, Renaissance des marées), quêtes du bois de la Pénombre (le diamant d'Eleanor, la silhouette ténébreuse), objets (14 255 textes en français).
+- Mise à jour dans les cinq autres langues (allemand, espagnol, russe, italien complets ; portugais avec ces nouveautés).
+
 ## 1.4.23 — 23/12/2026
 
 - Traductions : Peau-de-glace et bois du camp de Taillefroid, histoire d'Arvis Addle (worgen capturé à la Garde de nuit), Mitrailleuse Gatling du Bricoleur, pierres de retraite de l'Alliance, objets et montures (14 148 textes en français).

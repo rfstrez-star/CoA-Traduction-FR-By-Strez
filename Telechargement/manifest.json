@@ -1,18 +1,18 @@
 {
- "version": "1.4.23",
+ "version": "1.4.24",
  "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/main/",
  "nouveautes": {
-  "frFR": "1.4.23 : Peau-de-glace et bois du camp de Taillefroid, histoire d'Arvis Addle (worgen de la Garde de nuit), Mitrailleuse Gatling, pierres de retraite de l'Alliance, objets et montures.",
-  "deDE": "1.4.23: Eisfell und Holz für das Kalthaulager, Geschichte von Arvis Addle (Worgen der Nachtwache), Gatlingkanone, Steine des Rückzugs der Allianz, Gegenstände und Reittiere.",
-  "esES": "1.4.23: Pielhielo y madera del Campamento Tallafría, historia de Arvis Addle (huargen de la Guardia Nocturna), Ametralladora Gatling, piedras de retiro de la Alianza, objetos y monturas.",
-  "ruRU": "1.4.23: Ледяная Шкура и бревна для Лагеря Холодного Камня, история Арвиса Аддла (ворген Ночного дозора), Пулемет Гатлинга, камни отступления Альянса, предметы и транспорт.",
-  "itIT": "1.4.23: Pellegelida e legname per Freddascure, storia di Arvis Addle (worgen della Guardia Notturna), Mitragliatrice Gatling, pietre del ritiro dell'Alleanza, oggetti e cavalcature.",
-  "ptBR": "1.4.23: Couro-de-gelo e madeira do Acampamento Talhafria, história de Arvis Addle (worgen da Vigília Noturna), Metralhadora Gatling, pedras de retiro da Aliança, itens e montarias."
+  "frFR": "1.4.24 : sorts de la chasseresse (Sabre de chasseresse, Grâce de la lune, Flux lunaire, Balayage stellaire, Lame ombrale), quêtes du bois de la Pénombre (diamant d'Eleanor, silhouette ténébreuse), objets.",
+  "deDE": "1.4.24: Zauber der Jägerin (Säbel der Jägerin, Gnade des Mondes, Mondfluss, Sternenfeger, Umbralklinge), Quests im Dämmerwald (Eleanors Diamant, Schattengestalt), Gegenstände.",
+  "esES": "1.4.24: hechizos de la cazadora (Sable de la cazadora, Gracia de la luna, Flujo lunar, Barrido estelar, Hoja umbría), misiones del Bosque del Ocaso (diamante de Eleanor, figura misteriosa), objetos.",
+  "ruRU": "1.4.24: заклинания охотницы (Сабля охотницы, Благодать луны, Лунный поток, Звездная волна, Мрачный клинок), задания Сумеречного леса (бриллиант Элинор, таинственный незнакомец), предметы.",
+  "itIT": "1.4.24: incantesimi della cacciatrice (Sciabola della Cacciatrice, Grazia della Luna, Flusso Lunare, Spazzata Stellare, Lama Umbrale), missioni di Boscovespro, oggetti.",
+  "ptBR": "1.4.24: feitiços da caçadora (Sabre da Caçadora, Graça da Lua, Fluxo Lunar, Varredura Estelar, Lâmina Umbral), missões da Floresta do Crepúsculo, itens."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "6e4a165e9d5ac4f910baa4a1ff12c9da012b752fc3fce7dfa034aae3b7fca129",
+    "sha256": "5c9f560c48a41a680c56e813afb6d3516f4f0ea30d9056ec0029710a7f175223",
     "taille": 971
    },
    "Commandes.lua": {
@@ -32,8 +32,8 @@
     "taille": 6704
    },
    "Donnees/Auto.lua": {
-    "sha256": "ed4f3d67f4a4cc93c0b9deea3eca3c7700612f8478b6287a40b42c4a5da6cef7",
-    "taille": 2327995
+    "sha256": "bc43eb47b1bda1b9d20a84ca651f58a0c6764287c9bf739ae0712897758fee5c",
+    "taille": 2352949
    },
    "Donnees/O_desc1.lua": {
     "sha256": "7904af0c4281856c054daa07bd80d416d78759c88749fc49fde358da69e442bd",
@@ -188,11 +188,11 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "f128adec832170885d274e53c1b66e3049885b7c41a921a13d2fc0ad58bbad3c",
-    "taille": 16870
+    "sha256": "5dc6b5a11ac2a1c999d71f7def08dc8dd12155d94d9b0827eb1781e278debc64",
+    "taille": 18168
    },
    "Noyau.lua": {
-    "sha256": "e232a035ceb47fb7ec25990cde4276704cca2d58f0c20f0822d01840f7608775",
+    "sha256": "91c87239965e9904820a97fdfbadde034cb96659a66c44fe4adbc786c4082223",
     "taille": 22429
    },
    "Onglets.lua": {
@@ -214,12 +214,12 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "03032b1c5afb62c1b58187331033501e4dbf8045bda1323ca4853521466c1e64",
+    "sha256": "3c375b0182837f2337a884664be1cd895763725d8b19180c8baa066c9b3f1b0c",
     "taille": 709
    },
    "Donnees/Auto.lua": {
-    "sha256": "0659aace55fb43fa80500e7df8e8e37c38c65426fc781fb6bc88ed459e48a3d6",
-    "taille": 2251772
+    "sha256": "77fb00c264da5b02547239600043096e8a38294184485e8d5321fdd0671afac0",
+    "taille": 2276421
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "c35aafbc892b7647aee1be8c091cf91be9767c51ad7e0140cb1c83099dfe929f",
@@ -300,12 +300,12 @@
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "39f8f32b762dfd6efcd77d2d099fc31f9f177f6a3a2d5508cc58f2647fe48059",
+    "sha256": "bfd49765f69b0a4798a083df3f856a1f273b0d66d542931cb34714f87180898f",
     "taille": 701
    },
    "Donnees/Auto.lua": {
-    "sha256": "7d9555f714288470408293182cafd75299d54da8cb45c4cd3fa9ed8d52dc3bf7",
-    "taille": 2234265
+    "sha256": "c6f5aebfe7d9e587025bb341989c14a3b1b07b5ca59c5e4a258b9bb6c7644275",
+    "taille": 2258759
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "4fa0f179861bbe802cbcdbc948b64c3718e0dea6e10e2a228e8e5d60968c7281",
@@ -386,12 +386,12 @@
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "b41ee50a0060c4dceff1c4b645a42527fe279d7680badb539f392d9b98fd1dda",
+    "sha256": "37a22a76b17406319e2baa24e12957f3861e92ce66fd1e8c0a859c06bbd0f84e",
     "taille": 832
    },
    "Donnees/Auto.lua": {
-    "sha256": "bd95d4de95ba926d23af9c50a3ae0a2090dd83876b956f9b2826b1752ef7fcd1",
-    "taille": 2929881
+    "sha256": "2099a9cf79ee6fcae3d8e8a0d914e4dfd4117dae1d79709b886e3f0f502036b4",
+    "taille": 2962327
    },
    "Donnees/O_desc1.lua": {
     "sha256": "8e9257c0cf4ecd92024bc8f007fbe06e7d47f4138df2969da20fa6c559950652",
@@ -492,12 +492,12 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "0cd2be724892f083634cd1aa15499a15a9edd2e5394721dd650bc469e63734c4",
+    "sha256": "616bdc5a109cb20eac177392bc43eedb189229a0437e105203ea83dd6f30bfb1",
     "taille": 321
    },
    "Donnees/Auto.lua": {
-    "sha256": "59535e2b80e097cb5f811b8956784185e689788e66b1e7b811891f25b4365c76",
-    "taille": 2225088
+    "sha256": "6bf3e17a73094fdaaac62df983bb989bae789e7aee3679c4778407e127099191",
+    "taille": 2249214
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e408453e7c6ca473e32c236afb0b9c2e680ba750695e2d9978eabc2f8f14d60e",
@@ -510,12 +510,12 @@
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "929d4c736c11e5e2bed5bd331ceb3c7a04941c09334448b14684f9ebb5d9ca00",
+    "sha256": "051744985cd74552a2d07324a67f753c358e686ca9af432070c605a459874127",
     "taille": 456
    },
    "Donnees/Auto.lua": {
-    "sha256": "759945142d3028389a2899fdf53108ce4b84d68992b72b0ea2618a7976b058e9",
-    "taille": 645946
+    "sha256": "618f6a417f605619fcdd3241ffef21999a3d328579dd6456deeb88bcb621b867",
+    "taille": 669864
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e261894b61c198c7213cbbc1c1f8095b776faaa27e2c0298b9777da52bd0975c",
