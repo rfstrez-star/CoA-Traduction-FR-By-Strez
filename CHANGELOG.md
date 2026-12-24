@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 1.4.25 — 24/12/2026
+
+- Traduction portugaise complète : 12 799 textes (Patrulheiro et ses talents, Faz-Tudo, Feira de Azzar, Tempestade de Mana, Pedras de Retiro, classes de CoA, objets, interface…). Les six langues sont maintenant complètes.
+
 ## 1.4.24 — 23/12/2026
 
 - Traductions : sorts de la chasseresse liés aux Étoiles éparses (Sabre de chasseresse, Grâce de la lune, Flux lunaire, Balayage stellaire, Lame ombrale, Renaissance des marées), quêtes du bois de la Pénombre (le diamant d'Eleanor, la silhouette ténébreuse), objets (14 255 textes en français).

@@ -13,7 +13,7 @@
 > - 🇪🇸 **Español:** CoA en español (¡ahora completo!) – elige el idioma con `/coafr langue es`.
 > - 🇷🇺 **Русский:** CoA на русском (теперь полностью!, шрифт с кириллицей включён) – выберите язык командой `/coafr langue ru`.
 > - 🇮🇹 **Italiano:** CoA in italiano – scegli la lingua con `/coafr langue it`.
-> - 🇧🇷 **Português:** CoA em português – escolha o idioma com `/coafr langue pt`.
+> - 🇧🇷 **Português:** CoA em português (agora completo!) – escolha o idioma com `/coafr langue pt`.
 
 ![Le même journal de quêtes en français, en allemand et en russe](Images/langues.jpg)
 
@@ -102,7 +102,7 @@ Maintenez **ALT** pour revoir l'anglais d'origine : dans les infobulles, mais au
 | Español | oficial: misiones, objetos, PNJ, diálogos, logros, interfaz | traducido por completo |
 | Русский | официально: задания, предметы, НИП, заклинания, диалоги, интерфейс (шрифт с кириллицей включён) | полностью переведено |
 | Italiano | interfaccia di WoW | tradotto completamente |
-| Português | interface, itens, PNJs, parte das missões | aos poucos |
+| Português | missões, diálogos, dicas, feitiços, itens, conquistas, zonas e interface | traduzido por completo |
 
 Les relevés et propositions envoyés depuis une autre langue servent à traduire le contenu de CoA dans cette langue.
 

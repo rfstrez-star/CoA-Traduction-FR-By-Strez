@@ -1,18 +1,18 @@
 {
- "version": "1.4.24",
+ "version": "1.4.25",
  "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/main/",
  "nouveautes": {
-  "frFR": "1.4.24 : sorts de la chasseresse (Sabre de chasseresse, Grâce de la lune, Flux lunaire, Balayage stellaire, Lame ombrale), quêtes du bois de la Pénombre (diamant d'Eleanor, silhouette ténébreuse), objets.",
-  "deDE": "1.4.24: Zauber der Jägerin (Säbel der Jägerin, Gnade des Mondes, Mondfluss, Sternenfeger, Umbralklinge), Quests im Dämmerwald (Eleanors Diamant, Schattengestalt), Gegenstände.",
-  "esES": "1.4.24: hechizos de la cazadora (Sable de la cazadora, Gracia de la luna, Flujo lunar, Barrido estelar, Hoja umbría), misiones del Bosque del Ocaso (diamante de Eleanor, figura misteriosa), objetos.",
-  "ruRU": "1.4.24: заклинания охотницы (Сабля охотницы, Благодать луны, Лунный поток, Звездная волна, Мрачный клинок), задания Сумеречного леса (бриллиант Элинор, таинственный незнакомец), предметы.",
-  "itIT": "1.4.24: incantesimi della cacciatrice (Sciabola della Cacciatrice, Grazia della Luna, Flusso Lunare, Spazzata Stellare, Lama Umbrale), missioni di Boscovespro, oggetti.",
-  "ptBR": "1.4.24: feitiços da caçadora (Sabre da Caçadora, Graça da Lua, Fluxo Lunar, Varredura Estelar, Lâmina Umbral), missões da Floresta do Crepúsculo, itens."
+  "frFR": "1.4.25 : traduction portugaise complète.",
+  "deDE": "1.4.25: Portugiesische Übersetzung vollständig.",
+  "esES": "1.4.25: traducción portuguesa completa.",
+  "ruRU": "1.4.25: полный перевод на португальский язык.",
+  "itIT": "1.4.25: traduzione portoghese completa.",
+  "ptBR": "1.4.25: tradução completa para o português – todo o conteúdo do CoA agora está traduzido (Patrulheiro e seus talentos, Faz-Tudo, Feira de Azzar, Tempestade de Mana, Pedras de Retiro, classes do CoA, itens, interface…)."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "5c9f560c48a41a680c56e813afb6d3516f4f0ea30d9056ec0029710a7f175223",
+    "sha256": "2afe10344160a3f99d3dfd6f675fd88888e65064502748968d6c3cf6218f80e1",
     "taille": 971
    },
    "Commandes.lua": {
@@ -188,11 +188,11 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "5dc6b5a11ac2a1c999d71f7def08dc8dd12155d94d9b0827eb1781e278debc64",
-    "taille": 18168
+    "sha256": "0d7aafc2555a8589bf1d795581dc9a3c8afaee7beba314edc740a54f5942459d",
+    "taille": 18689
    },
    "Noyau.lua": {
-    "sha256": "91c87239965e9904820a97fdfbadde034cb96659a66c44fe4adbc786c4082223",
+    "sha256": "d39c2e57c0f8f5c13433f2e9f9163b85d772f1857322157a7f74bf29e62539e8",
     "taille": 22429
    },
    "Onglets.lua": {
@@ -510,12 +510,12 @@
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "051744985cd74552a2d07324a67f753c358e686ca9af432070c605a459874127",
+    "sha256": "145f3d10c24c8acd2235030ed5ba0c1ac09b05326df65906f8a903e625651e18",
     "taille": 456
    },
    "Donnees/Auto.lua": {
-    "sha256": "618f6a417f605619fcdd3241ffef21999a3d328579dd6456deeb88bcb621b867",
-    "taille": 669864
+    "sha256": "e8ca14c6bdcc4688049d8c956aa08b4cd480d98e2ccb729c8fed4aed806b471c",
+    "taille": 2234884
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e261894b61c198c7213cbbc1c1f8095b776faaa27e2c0298b9777da52bd0975c",
