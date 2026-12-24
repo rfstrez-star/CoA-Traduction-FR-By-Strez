@@ -1,0 +1,22 @@
+## Interface: 30300
+## Title: CoA Codex by |cff35d0a5Strez|r
+## Title-frFR: CoA Codex by |cff35d0a5Strez|r
+## Author: Strez
+## Notes: In-game encyclopedia of the 21 Conquest of Azeroth classes. EN, FR, DE, ES, RU, IT, PT. Command: /codex
+## Notes-frFR: L'encyclopédie en jeu des 21 classes de Conquest of Azeroth. Commande : /codex
+## Version: 1.0.0
+## OptionalDeps: CoA_FR
+## SavedVariables: CoACodex_Reglages
+
+Strez.lua
+Langues.lua
+Donnees\Classes.lua
+Donnees\Noms_frFR.lua
+Donnees\Noms_deDE.lua
+Donnees\Noms_esES.lua
+Donnees\Noms_ruRU.lua
+Donnees\Noms_itIT.lua
+Donnees\Noms_ptBR.lua
+Noyau.lua
+Fenetre.lua
+Demarrage.lua

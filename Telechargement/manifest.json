@@ -1,19 +1,19 @@
 {
- "version": "1.4.26",
+ "version": "1.5.0",
  "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/main/",
  "nouveautes": {
-  "frFR": "1.4.26 : objets, illusions d'arme et montures, infobulles, quête de Sombre-Comté.",
-  "deDE": "1.4.26: Gegenstände, Waffenillusionen und Reittiere, Tooltips, Quest in Dunkelhain.",
-  "esES": "1.4.26: objetos, ilusiones de arma y monturas, descripciones, misión de Villa Oscura.",
-  "ruRU": "1.4.26: предметы, иллюзии оружия и транспорт, подсказки, задание в Темнолесье.",
-  "itIT": "1.4.26: oggetti, illusioni d'arma e cavalcature, descrizioni, missione di Contea Oscura.",
-  "ptBR": "1.4.26: itens, ilusões de arma e montarias, dicas, missão da Vila Sombria."
+  "frFR": "1.5.0 : grosse mise à jour des 21 classes de CoA : tous les noms de sorts et de talents, et presque toutes leurs descriptions.",
+  "deDE": "1.5.0: Großes Update für die 21 CoA-Klassen: alle Zauber- und Talentnamen und fast alle Beschreibungen.",
+  "esES": "1.5.0: gran actualización de las 21 clases de CoA: todos los nombres de hechizos y talentos, y casi todas sus descripciones.",
+  "ruRU": "1.5.0: большое обновление для 21 класса CoA: все названия заклинаний и талантов и почти все их описания.",
+  "itIT": "1.5.0: grande aggiornamento delle 21 classi di CoA: tutti i nomi di incantesimi e talenti e quasi tutte le descrizioni.",
+  "ptBR": "1.5.0: grande atualização das 21 classes de CoA: todos os nomes de feitiços e talentos e quase todas as descrições."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "a571e61e0cd15541e36fc0c27fc8bac1e65fc7815734563395bc1559717a8a73",
-    "taille": 971
+    "sha256": "d7b8df42ad7f531748f6a81af93f7344e19c5da9058c7e14631623f229d4251d",
+    "taille": 992
    },
    "Commandes.lua": {
     "sha256": "6bcdb8b3a8917a7d6c88b33babad5a37f4e6286e7a97d9c52a1d5830253f286d",
@@ -119,6 +119,10 @@
     "sha256": "5ae332246ae8094805ffeb3c5b84a5cc7cc909cb179e7d4e07d40befdb8fb44e",
     "taille": 46238
    },
+   "Donnees/Sorts_CoA.lua": {
+    "sha256": "a50279dd6302d32f6723505137cc797384e8440d13b872a925cdd0de855edd25",
+    "taille": 893075
+   },
    "Donnees/Textes.lua": {
     "sha256": "d0b855ef7f9cbe77081814190e8fbbb391e912940f324c0b1c5e584a5b34ae4a",
     "taille": 1976797
@@ -188,12 +192,12 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "4f0649a50a60b01876e452c5daaaa2e6b4bc66179d354d94285c8a04f4efd4f8",
-    "taille": 19290
+    "sha256": "23384219a69738bc28e303844b8b1ac3332b156e01b41a36758e95f2d2d92428",
+    "taille": 20113
    },
    "Noyau.lua": {
-    "sha256": "dc14b840fb092d650ff2a64955c9c282402b76ead748ced4f83c688b8515240a",
-    "taille": 22429
+    "sha256": "e29e7c84c5ac66e865ca9776eb42f9f79f0f22a3996613b57466496c66ada886",
+    "taille": 22801
    },
    "Onglets.lua": {
     "sha256": "521192c40aa6cc66734df2585783044f74d4b0bb66ad7e04ad96ad90ead1a6e8",
@@ -214,8 +218,8 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "6e1cc95b49edbeba4f1616b4b91a5aea532e18277c48f65a656aa5305c1f4123",
-    "taille": 709
+    "sha256": "0eb0a3c3bed8b0493340bd6094d82d4a36fa5bff748fa15005cf97cf6372e930",
+    "taille": 730
    },
    "Donnees/Auto.lua": {
     "sha256": "49ce5fe857432d9bcd54ac9f8b116641dc6b239cf691218d90e6c46cc551ce68",
@@ -293,6 +297,10 @@
     "sha256": "3f83023a7285587e930e2b14c037e0d3fe7f4ab04533643378447bc71576831e",
     "taille": 64822
    },
+   "Donnees/Sorts_CoA.lua": {
+    "sha256": "2a6548f36501f33eaf2a0b9bb4d3d6271467082ee37f5dee35be72333a5e2013",
+    "taille": 841062
+   },
    "Langue.lua": {
     "sha256": "6750c61475e2c3795231d20d6074088515a831bd510605bf0082465c10d82ee7",
     "taille": 148874
@@ -300,8 +308,8 @@
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "5b68d02b5bec117d61f3c7b1f2aff872c8b9f17d8c6cbdc5dd715b1f180bb23d",
-    "taille": 701
+    "sha256": "448ce3c41f0a7ac8202b6f77a14dcff79d537506630bd18656b97478ee6fb301",
+    "taille": 722
    },
    "Donnees/Auto.lua": {
     "sha256": "384bfffb8ecfaee2eab893d4edefd2f48d939b7a4c83ed34c4ac32593cefbc42",
@@ -379,6 +387,10 @@
     "sha256": "77faa39b4783b14453462ed4ffe12a2f4159a2d8b240718d29c28344294e4bbc",
     "taille": 67061
    },
+   "Donnees/Sorts_CoA.lua": {
+    "sha256": "3a0a55f25982f87c2b4170f68f382408029423d2d490db434854f0f283aae6d3",
+    "taille": 839515
+   },
    "Langue.lua": {
     "sha256": "435e0cc168491ff257ce6ac8ab2d764fcd4b5f43c368be5e4a36ada656e969da",
     "taille": 140424
@@ -386,8 +398,8 @@
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "2144f79ecc2871a4b08f05301e3aac32eae548779bf0991de9bd066f66929c20",
-    "taille": 832
+    "sha256": "0b102795864f3252c79c1e9511dbe184b9d4f5a144ff3b481b8cdf1682ecefc5",
+    "taille": 853
    },
    "Donnees/Auto.lua": {
     "sha256": "bfa16a2a12f732cc2dec9b4a5b11ae069567f1f7e083f9424a07d003c4f86d38",
@@ -477,6 +489,10 @@
     "sha256": "905a7ff029e320a0dd4f8e72eaf6e829fb0f5ccd964cab82b44861fb430846ca",
     "taille": 90162
    },
+   "Donnees/Sorts_CoA.lua": {
+    "sha256": "64c3d026ea441b74afdcd68cc07b4d67cb8ea12ae2f26db25d95f6bacc299ef2",
+    "taille": 1155285
+   },
    "Langue.lua": {
     "sha256": "2b06bc1be4b66ab7f81abe93104ce33255f60e6936aaeae995580c59e870ecf2",
     "taille": 195161
@@ -492,8 +508,8 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "cfd1d08e4e1389568ad23e1e1a346552923b6b0f60d9dca82454cdcc3640e3b3",
-    "taille": 321
+    "sha256": "f1fb21542fff24604a72bd6dbaf2f3780ff0774929c92dacd1a6784bc96cc79f",
+    "taille": 342
    },
    "Donnees/Auto.lua": {
     "sha256": "34164ce7681396a072891be18538605da9a3b1ca3de924ac9780929533278b22",
@@ -503,6 +519,10 @@
     "sha256": "e408453e7c6ca473e32c236afb0b9c2e680ba750695e2d9978eabc2f8f14d60e",
     "taille": 731299
    },
+   "Donnees/Sorts_CoA.lua": {
+    "sha256": "dff6b695fce3f75eae18c947cb70e2acdcfbffa79cdf7709498fd79741947068",
+    "taille": 833626
+   },
    "Langue.lua": {
     "sha256": "d09d9635bda15c9ff68c97cbcf37101fa8456b42b4902c60f7ddab5a10ad4263",
     "taille": 141612
@@ -510,8 +530,8 @@
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "4bef80f5f9c52faf941f9e2e675ea45d042acf6ccb3ca8d45faf462511efca4f",
-    "taille": 456
+    "sha256": "e2b2880b04982033533b3e2d368a6871691485de64427084cceb05a6bd4c61b3",
+    "taille": 477
    },
    "Donnees/Auto.lua": {
     "sha256": "718f497b18b707b8ae8d8609ab0485305f5f1023d512a6da24d681dcef682ee2",
@@ -544,6 +564,10 @@
    "Donnees/O_zone1.lua": {
     "sha256": "d20a1065c5c14f222269b579172b062a2a231365df3246e8867290aeb1fb4192",
     "taille": 40110
+   },
+   "Donnees/Sorts_CoA.lua": {
+    "sha256": "3ae5880f47dab056d47902ca27290d8b2f3e633057d27d656a319cc9ecbd858f",
+    "taille": 815304
    },
    "Langue.lua": {
     "sha256": "a9c6ae2f710ed9570671b0e966f61e777048c09ceba35374a55e28858f1ffad4",
@@ -661,6 +685,110 @@
     "UI.lua": {
      "sha256": "7d80a1aa5c7c098a78d7de98cd18bb236b7db79a562f4c30e596cdea31a51378",
      "taille": 19997
+    }
+   }
+  },
+  {
+   "depot": "CoA-Traduction-FR-By-Strez/tree/main/CoA_Codex",
+   "dossier": "CoA_Codex",
+   "noms": {
+    "frFR": "CoA Codex",
+    "deDE": "CoA Codex",
+    "esES": "CoA Codex",
+    "ruRU": "CoA Codex",
+    "itIT": "CoA Codex",
+    "ptBR": "CoA Codex"
+   },
+   "descriptions": {
+    "frFR": "L'encyclopédie en jeu des 21 classes : sorts, talents, recherche par effet et prochains sorts à débloquer.",
+    "deDE": "Das Nachschlagewerk der 21 Klassen im Spiel: Zauber, Talente, Suche nach Effekt und kommende Zauber.",
+    "esES": "La enciclopedia de las 21 clases dentro del juego: hechizos, talentos, búsqueda por efecto y próximos hechizos.",
+    "ruRU": "Внутриигровая энциклопедия 21 класса: заклинания, таланты, поиск по эффекту и ближайшие заклинания.",
+    "itIT": "L'enciclopedia in gioco delle 21 classi: incantesimi, talenti, ricerca per effetto e prossimi incantesimi.",
+    "ptBR": "A enciclopédia das 21 classes dentro do jogo: feitiços, talentos, busca por efeito e próximos feitiços."
+   },
+   "version": "1.0.0",
+   "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/main/CoA_Codex/",
+   "fichiers": {
+    "CoA_Codex.toc": {
+     "sha256": "36eea0ae5d65f631d19e5fb5d7d4e0ae43299c09ee9a412bad252c2161fd96df",
+     "taille": 623
+    },
+    "Demarrage.lua": {
+     "sha256": "705ce59f84044582efb3364fc5438de6aebd9dc574c8fd18dd18afa4c63ad548",
+     "taille": 3367
+    },
+    "Donnees/Classes.lua": {
+     "sha256": "d3514c97d4c6082b16766509e3fd040cc11413c69ee53ba4bbf662d5fc299114",
+     "taille": 132439
+    },
+    "Donnees/Noms_deDE.lua": {
+     "sha256": "43232cd37834af77d634e2e65c57663e832e735bd783883f8ebb4ca038d4297f",
+     "taille": 843593
+    },
+    "Donnees/Noms_esES.lua": {
+     "sha256": "75e0dba50f7b270ee4180b11ac51743a2091e4d4a43db7fbd0770170859b5bbf",
+     "taille": 842300
+    },
+    "Donnees/Noms_frFR.lua": {
+     "sha256": "86b3f35ea8117c4314c33f77050d3a37907840625559dfd2d2b12025274b24a0",
+     "taille": 863065
+    },
+    "Donnees/Noms_itIT.lua": {
+     "sha256": "6ed44689820455ec88c0f28f90b3fdc9ef323d1c0d1eedc7c023dc7e9b4c7564",
+     "taille": 833027
+    },
+    "Donnees/Noms_ptBR.lua": {
+     "sha256": "d8642d870e0f00819e331f92d0a615f95c374fcc385c5577736ccf2840589211",
+     "taille": 814625
+    },
+    "Donnees/Noms_ruRU.lua": {
+     "sha256": "2a312ea044b574192df71980feb380c6ec04fb1161c417bbac4e6530f11f346c",
+     "taille": 1176411
+    },
+    "Fenetre.lua": {
+     "sha256": "2055b7f90e80cb22a40d5fc3bc10feb749c192b37a558273414f1545ca42376a",
+     "taille": 18781
+    },
+    "LISEZMOI.txt": {
+     "sha256": "d90c91f89eb39e8338607ef23e54bc0547e6d7df0d521c52a3859293c54620a5",
+     "taille": 757
+    },
+    "Langues.lua": {
+     "sha256": "522e40f6cb7db1ae6367d93e3b4f1e0f7774477725feae3f731ee7beaa562b33",
+     "taille": 17474
+    },
+    "Media/DejaVuSansCondensed.ttf": {
+     "sha256": "8b4d7f13947aa922594024f078cc9e89e8aa1ae6172150cbfe83f234be4f8985",
+     "taille": 682828
+    },
+    "Media/LICENCE_DejaVu.txt": {
+     "sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9",
+     "taille": 3859
+    },
+    "Media/case.tga": {
+     "sha256": "9dd1d5fd27927c940ee26e1520dbc7a5253a1257b53a21db07e1edb3b37667b2",
+     "taille": 4140
+    },
+    "Media/coche.tga": {
+     "sha256": "1f2ce4793c2cb6121b459baf716aa9bc7985ce86b19198b16ecd08c3b9409731",
+     "taille": 4140
+    },
+    "Media/codex.tga": {
+     "sha256": "c76be82614bebcb3939db103332b31143cd9b7b2b50e2a9c052971bd66149585",
+     "taille": 16428
+    },
+    "Media/croix.tga": {
+     "sha256": "7c9b4706593ac18849321b272fb0ffc27e6e2d07c0dd2fae4e1cd30b319a269b",
+     "taille": 4140
+    },
+    "Noyau.lua": {
+     "sha256": "225564e53290b93780d95dac19944581640bf11b7ff46d2de893e6fdb7537aaf",
+     "taille": 11015
+    },
+    "Strez.lua": {
+     "sha256": "d6391cca940a6f45396e2ac48e8212ca0d2dd5423d73fc8fef0a6d9f47a20797",
+     "taille": 3277
     }
    }
   }

@@ -1,5 +1,13 @@
 # Historique des versions
 
+## 1.5.0 — 24/12/2026
+
+- Grosse mise à jour des 21 classes de Conquest of Azeroth, dans les six langues : tous les noms de sorts et de talents, et presque toutes leurs descriptions.
+- Les descriptions de sorts sont reconnues même quand le jeu y ajoute des couleurs.
+- Traductions communes avec le nouvel addon CoA Codex by Strez, l'encyclopédie des classes en jeu.
+- CoA Codex est proposé dans l'installateur, avec les autres addons de Strez.
+- Identifiants des sorts : ascension-wow-database, par ArmandBahi.
+
 ## 1.4.26 — 24/12/2026
 
 - Traductions : objets, illusions d'arme et montures, infobulles, quête de Sombre-Comté (14 375 textes en français).

@@ -1,0 +1,16 @@
+CoA Codex by Strez - 1.0.0
+L'encyclopédie en jeu des 21 classes de Conquest of Azeroth.
+
+INSTALLATION
+Fermez le jeu, copiez le dossier CoA_Codex dans Interface\AddOns, relancez.
+Commandes : /codex (ouvrir), /codex minimap (afficher ou masquer le bouton).
+CoA Translate by Strez est facultatif : s'il est installé, le Codex affiche aussi ses traductions.
+
+EN - Close the game, copy the CoA_Codex folder into Interface\AddOns, restart.
+Commands: /codex (open), /codex minimap (show or hide the button).
+
+CRÉDITS / CREDITS
+Identifiants, niveaux et arbres des sorts : ascension-wow-database, par ArmandBahi
+https://github.com/ArmandBahi/ascension-wow-database
+Police DejaVu Sans Condensed : voir Media\LICENCE_DejaVu.txt
+Contact : addons.coa.strez@gmail.com

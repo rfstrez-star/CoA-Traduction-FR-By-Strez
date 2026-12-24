@@ -4,7 +4,7 @@
 local _, ns = ...
 CoAFR = ns
 
-ns.VERSION = "1.4.26"
+ns.VERSION = "1.5.0"
 ns.DATE = "2026-12-24"     -- date de la derniere mise a jour (AAAA-MM-JJ)
 ns.MAX_RELEVE = 20000
 ns.textes = {}     -- [categorie][cle anglaise] = francais
@@ -253,6 +253,13 @@ local RECHARGES = { Sec = "s", Min = "min", Hr = "h", Hour = "h", Hrs = "h", Hou
 
 -- cle : texte anglais deja passe par Gabarit. Renvoie la phrase francaise complete.
 function ns.Description(cle, nombres)
+  -- Descriptions de sorts de CoA, rangees entieres et sans codes couleur.
+  local modeles = ns.textes.modele
+  if modeles then
+    local nu = cle:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("|T.-|t", ""):gsub("|n", "\n")
+    local m = modeles[nu:match("^%s*(.-)%s*$")]
+    if m then return (m:gsub("{(%d+)}", function(i) return nombres[tonumber(i)] end)) end
+  end
   local liste = ns.textes.desc
   if not liste then return end
   local debut, fin = "", ""

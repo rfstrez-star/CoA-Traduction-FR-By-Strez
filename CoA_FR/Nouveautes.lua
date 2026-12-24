@@ -2,6 +2,7 @@
 local _, ns = ...
 ns.NOUVEAUTES = {
   frFR = {
+    "1.5.0 : grosse mise à jour des 21 classes de CoA : tous les noms de sorts et de talents, et presque toutes leurs descriptions.",
     "1.4.26 : objets, illusions d'arme et montures, infobulles, quête de Sombre-Comté.",
     "1.4.25 : traduction portugaise complète.",
     "1.4.24 : sorts de la chasseresse (Sabre de chasseresse, Grâce de la lune, Flux lunaire, Balayage stellaire, Lame ombrale), quêtes du bois de la Pénombre (diamant d'Eleanor, silhouette ténébreuse), objets.",
@@ -35,6 +36,7 @@ ns.NOUVEAUTES = {
     "Statistiques par catégorie : /coafr stats.",
   },
   deDE = {
+    "1.5.0: Großes Update für die 21 CoA-Klassen: alle Zauber- und Talentnamen und fast alle Beschreibungen.",
     "1.4.26: Gegenstände, Waffenillusionen und Reittiere, Tooltips, Quest in Dunkelhain.",
     "1.4.25: Portugiesische Übersetzung vollständig.",
     "1.4.24: Zauber der Jägerin (Säbel der Jägerin, Gnade des Mondes, Mondfluss, Sternenfeger, Umbralklinge), Quests im Dämmerwald (Eleanors Diamant, Schattengestalt), Gegenstände.",
@@ -63,6 +65,7 @@ ns.NOUVEAUTES = {
     "Statistik nach Kategorien: /coafr stats.",
   },
   esES = {
+    "1.5.0: gran actualización de las 21 clases de CoA: todos los nombres de hechizos y talentos, y casi todas sus descripciones.",
     "1.4.26: objetos, ilusiones de arma y monturas, descripciones, misión de Villa Oscura.",
     "1.4.25: traducción portuguesa completa.",
     "1.4.24: hechizos de la cazadora (Sable de la cazadora, Gracia de la luna, Flujo lunar, Barrido estelar, Hoja umbría), misiones del Bosque del Ocaso (diamante de Eleanor, figura misteriosa), objetos.",
@@ -90,6 +93,7 @@ ns.NOUVEAUTES = {
     "Estadísticas por categoría: /coafr stats.",
   },
   ruRU = {
+    "1.5.0: большое обновление для 21 класса CoA: все названия заклинаний и талантов и почти все их описания.",
     "1.4.26: предметы, иллюзии оружия и транспорт, подсказки, задание в Темнолесье.",
     "1.4.25: полный перевод на португальский язык.",
     "1.4.24: заклинания охотницы (Сабля охотницы, Благодать луны, Лунный поток, Звездная волна, Мрачный клинок), задания Сумеречного леса (бриллиант Элинор, таинственный незнакомец), предметы.",
@@ -117,6 +121,7 @@ ns.NOUVEAUTES = {
     "Статистика по категориям: /coafr stats.",
   },
   itIT = {
+    "1.5.0: grande aggiornamento delle 21 classi di CoA: tutti i nomi di incantesimi e talenti e quasi tutte le descrizioni.",
     "1.4.26: oggetti, illusioni d'arma e cavalcature, descrizioni, missione di Contea Oscura.",
     "1.4.25: traduzione portoghese completa.",
     "1.4.24: incantesimi della cacciatrice (Sciabola della Cacciatrice, Grazia della Luna, Flusso Lunare, Spazzata Stellare, Lama Umbrale), missioni di Boscovespro, oggetti.",
@@ -145,6 +150,7 @@ ns.NOUVEAUTES = {
     "Statistiche per categoria: /coafr stats.",
   },
   ptBR = {
+    "1.5.0: grande atualização das 21 classes de CoA: todos os nomes de feitiços e talentos e quase todas as descrições.",
     "1.4.26: itens, ilusões de arma e montarias, dicas, missão da Vila Sombria.",
     "1.4.25: tradução completa para o português – todo o conteúdo do CoA agora está traduzido (Patrulheiro e seus talentos, Faz-Tudo, Feira de Azzar, Tempestade de Mana, Pedras de Retiro, classes do CoA, itens, interface…).",
     "1.4.24: feitiços da caçadora (Sabre da Caçadora, Graça da Lua, Fluxo Lunar, Varredura Estelar, Lâmina Umbral), missões da Floresta do Crepúsculo, itens.",
