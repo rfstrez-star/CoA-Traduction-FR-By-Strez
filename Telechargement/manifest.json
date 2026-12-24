@@ -1,18 +1,18 @@
 {
- "version": "1.4.25",
+ "version": "1.4.26",
  "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/main/",
  "nouveautes": {
-  "frFR": "1.4.25 : traduction portugaise complète.",
-  "deDE": "1.4.25: Portugiesische Übersetzung vollständig.",
-  "esES": "1.4.25: traducción portuguesa completa.",
-  "ruRU": "1.4.25: полный перевод на португальский язык.",
-  "itIT": "1.4.25: traduzione portoghese completa.",
-  "ptBR": "1.4.25: tradução completa para o português – todo o conteúdo do CoA agora está traduzido (Patrulheiro e seus talentos, Faz-Tudo, Feira de Azzar, Tempestade de Mana, Pedras de Retiro, classes do CoA, itens, interface…)."
+  "frFR": "1.4.26 : objets, illusions d'arme et montures, infobulles, quête de Sombre-Comté.",
+  "deDE": "1.4.26: Gegenstände, Waffenillusionen und Reittiere, Tooltips, Quest in Dunkelhain.",
+  "esES": "1.4.26: objetos, ilusiones de arma y monturas, descripciones, misión de Villa Oscura.",
+  "ruRU": "1.4.26: предметы, иллюзии оружия и транспорт, подсказки, задание в Темнолесье.",
+  "itIT": "1.4.26: oggetti, illusioni d'arma e cavalcature, descrizioni, missione di Contea Oscura.",
+  "ptBR": "1.4.26: itens, ilusões de arma e montarias, dicas, missão da Vila Sombria."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "2afe10344160a3f99d3dfd6f675fd88888e65064502748968d6c3cf6218f80e1",
+    "sha256": "a571e61e0cd15541e36fc0c27fc8bac1e65fc7815734563395bc1559717a8a73",
     "taille": 971
    },
    "Commandes.lua": {
@@ -32,8 +32,8 @@
     "taille": 6704
    },
    "Donnees/Auto.lua": {
-    "sha256": "bc43eb47b1bda1b9d20a84ca651f58a0c6764287c9bf739ae0712897758fee5c",
-    "taille": 2352949
+    "sha256": "b0caf9c260168f1e2da65df90f2c1507055af243cbacc45cd8d041a29adf29f7",
+    "taille": 2362363
    },
    "Donnees/O_desc1.lua": {
     "sha256": "7904af0c4281856c054daa07bd80d416d78759c88749fc49fde358da69e442bd",
@@ -188,11 +188,11 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "0d7aafc2555a8589bf1d795581dc9a3c8afaee7beba314edc740a54f5942459d",
-    "taille": 18689
+    "sha256": "4f0649a50a60b01876e452c5daaaa2e6b4bc66179d354d94285c8a04f4efd4f8",
+    "taille": 19290
    },
    "Noyau.lua": {
-    "sha256": "d39c2e57c0f8f5c13433f2e9f9163b85d772f1857322157a7f74bf29e62539e8",
+    "sha256": "dc14b840fb092d650ff2a64955c9c282402b76ead748ced4f83c688b8515240a",
     "taille": 22429
    },
    "Onglets.lua": {
@@ -214,12 +214,12 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "3c375b0182837f2337a884664be1cd895763725d8b19180c8baa066c9b3f1b0c",
+    "sha256": "6e1cc95b49edbeba4f1616b4b91a5aea532e18277c48f65a656aa5305c1f4123",
     "taille": 709
    },
    "Donnees/Auto.lua": {
-    "sha256": "77fb00c264da5b02547239600043096e8a38294184485e8d5321fdd0671afac0",
-    "taille": 2276421
+    "sha256": "49ce5fe857432d9bcd54ac9f8b116641dc6b239cf691218d90e6c46cc551ce68",
+    "taille": 2285687
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "c35aafbc892b7647aee1be8c091cf91be9767c51ad7e0140cb1c83099dfe929f",
@@ -300,12 +300,12 @@
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "bfd49765f69b0a4798a083df3f856a1f273b0d66d542931cb34714f87180898f",
+    "sha256": "5b68d02b5bec117d61f3c7b1f2aff872c8b9f17d8c6cbdc5dd715b1f180bb23d",
     "taille": 701
    },
    "Donnees/Auto.lua": {
-    "sha256": "c6f5aebfe7d9e587025bb341989c14a3b1b07b5ca59c5e4a258b9bb6c7644275",
-    "taille": 2258759
+    "sha256": "384bfffb8ecfaee2eab893d4edefd2f48d939b7a4c83ed34c4ac32593cefbc42",
+    "taille": 2268059
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "4fa0f179861bbe802cbcdbc948b64c3718e0dea6e10e2a228e8e5d60968c7281",
@@ -386,12 +386,12 @@
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "37a22a76b17406319e2baa24e12957f3861e92ce66fd1e8c0a859c06bbd0f84e",
+    "sha256": "2144f79ecc2871a4b08f05301e3aac32eae548779bf0991de9bd066f66929c20",
     "taille": 832
    },
    "Donnees/Auto.lua": {
-    "sha256": "2099a9cf79ee6fcae3d8e8a0d914e4dfd4117dae1d79709b886e3f0f502036b4",
-    "taille": 2962327
+    "sha256": "bfa16a2a12f732cc2dec9b4a5b11ae069567f1f7e083f9424a07d003c4f86d38",
+    "taille": 2974667
    },
    "Donnees/O_desc1.lua": {
     "sha256": "8e9257c0cf4ecd92024bc8f007fbe06e7d47f4138df2969da20fa6c559950652",
@@ -492,12 +492,12 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "616bdc5a109cb20eac177392bc43eedb189229a0437e105203ea83dd6f30bfb1",
+    "sha256": "cfd1d08e4e1389568ad23e1e1a346552923b6b0f60d9dca82454cdcc3640e3b3",
     "taille": 321
    },
    "Donnees/Auto.lua": {
-    "sha256": "6bf3e17a73094fdaaac62df983bb989bae789e7aee3679c4778407e127099191",
-    "taille": 2249214
+    "sha256": "34164ce7681396a072891be18538605da9a3b1ca3de924ac9780929533278b22",
+    "taille": 2258556
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e408453e7c6ca473e32c236afb0b9c2e680ba750695e2d9978eabc2f8f14d60e",
@@ -510,12 +510,12 @@
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "145f3d10c24c8acd2235030ed5ba0c1ac09b05326df65906f8a903e625651e18",
+    "sha256": "4bef80f5f9c52faf941f9e2e675ea45d042acf6ccb3ca8d45faf462511efca4f",
     "taille": 456
    },
    "Donnees/Auto.lua": {
-    "sha256": "e8ca14c6bdcc4688049d8c956aa08b4cd480d98e2ccb729c8fed4aed806b471c",
-    "taille": 2234884
+    "sha256": "718f497b18b707b8ae8d8609ab0485305f5f1023d512a6da24d681dcef682ee2",
+    "taille": 2244115
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e261894b61c198c7213cbbc1c1f8095b776faaa27e2c0298b9777da52bd0975c",

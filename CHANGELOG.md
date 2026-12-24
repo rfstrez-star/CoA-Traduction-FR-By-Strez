@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 1.4.26 — 24/12/2026
+
+- Traductions : objets, illusions d'arme et montures, infobulles, quête de Sombre-Comté (14 375 textes en français).
+- Mise à jour dans les cinq autres langues (toutes complètes).
+
 ## 1.4.25 — 24/12/2026
 
 - Traduction portugaise complète : 12 799 textes (Patrulheiro et ses talents, Faz-Tudo, Feira de Azzar, Tempestade de Mana, Pedras de Retiro, classes de CoA, objets, interface…). Les six langues sont maintenant complètes.
