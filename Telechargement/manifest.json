@@ -1,6 +1,6 @@
 {
  "version": "1.5.0",
- "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/main/",
+ "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/e6e551d1a22c474c023062976ccdfdea94e1ce2d/",
  "nouveautes": {
   "frFR": "1.5.0 : grosse mise à jour des 21 classes de CoA : tous les noms de sorts et de talents, et presque toutes leurs descriptions.",
   "deDE": "1.5.0: Großes Update für die 21 CoA-Klassen: alle Zauber- und Talentnamen und fast alle Beschreibungen.",
@@ -708,7 +708,7 @@
     "ptBR": "A enciclopédia das 21 classes dentro do jogo: feitiços, talentos, busca por efeito e próximos feitiços."
    },
    "version": "1.0.0",
-   "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/main/CoA_Codex/",
+   "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/e6e551d1a22c474c023062976ccdfdea94e1ce2d/",
    "fichiers": {
     "CoA_Codex.toc": {
      "sha256": "36eea0ae5d65f631d19e5fb5d7d4e0ae43299c09ee9a412bad252c2161fd96df",
