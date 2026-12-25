@@ -4,7 +4,7 @@
 local _, ns = ...
 CoAFR = ns
 
-ns.VERSION = "1.5.2"
+ns.VERSION = "1.5.3"
 ns.DATE = "2026-12-25"     -- date de la derniere mise a jour (AAAA-MM-JJ)
 ns.MAX_RELEVE = 20000
 ns.textes = {}     -- [categorie][cle anglaise] = francais
@@ -293,8 +293,23 @@ local function sansCodes(cle)
   return (cle:gsub("|T.-|t", ""):gsub("|c%x%x%x%x%x%x%x%x", ""))
 end
 
+-- Infobulle ouverte depuis une fenetre de CoA Codex : ses textes viennent du Codex
+-- (deja traduits, ou volontairement en anglais), on ne les note pas.
+local function depuisCodex()
+  local b = GameTooltip
+  local f = b and (not b.IsShown or b:IsShown()) and b.GetOwner and b:GetOwner()
+  for _ = 1, 8 do
+    if not f then return false end
+    local nom = f.GetName and f:GetName()
+    if nom and nom:find("^CoACodex") then return true end
+    f = f.GetParent and f:GetParent()
+  end
+  return false
+end
+
 function ns.Noter(cat, cle)
   if not ns.reglages or not ns.reglages.releve or ns.conflit or ns.muet or tropPersonnel(cle, cat)
+    or depuisCodex()
     or cle == "$N" or cat == "objectif" and cle:find("|n", 1, true) or not sansCodes(cle):find("[A-Za-z][A-Za-z]") then return end
   local releve = CoAFR_Releve
   if releve.total >= ns.MAX_RELEVE then return end

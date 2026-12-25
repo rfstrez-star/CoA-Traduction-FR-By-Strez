@@ -25,6 +25,7 @@ local PRIVES = {
   "lfrparent", "lfrqueue", "lfrbrowse", "lfg", "lfd", "calendar", "pvp", "battlefield", "worldstate", "who", "channel", "macro",
   "leaderboard", "ladder", "social", "roster", "invite", "recruit", "party", "chat",
   "group", "achievement", "armory", "loot",
+  "coacodex",   -- fenetres de CoA Codex : deja traduites par lui, rien a noter
 }
 local TYPES_EXCLUS = {
   EditBox = true, ScrollingMessageFrame = true, MessageFrame = true, SimpleHTML = true,

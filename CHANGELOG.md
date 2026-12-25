@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 1.5.3 — 25/12/2026
+
+- Relevé : les textes affichés par CoA Codex (ses fenêtres et les infobulles ouvertes depuis lui) ne sont plus notés. Les relevés envoyés sont beaucoup plus courts.
+
 ## 1.5.2 — 25/12/2026
 
 - Traductions : quête des bébés Tête-tonnerre, Fort Cœur-de-l'Air, objets et infobulles (14 596 textes en français).

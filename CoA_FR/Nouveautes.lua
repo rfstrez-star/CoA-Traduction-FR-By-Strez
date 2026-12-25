@@ -2,6 +2,7 @@
 local _, ns = ...
 ns.NOUVEAUTES = {
   frFR = {
+    "1.5.3 : le relevé ne note plus les textes de CoA Codex (relevés plus courts).",
     "1.5.2 : quête des bébés Tête-tonnerre, Fort Cœur-de-l'Air, objets et infobulles.",
     "1.5.1 : nouveaux talents et infobulles des classes de CoA (Chasseur de sorcières, Primaliste, forme maudite des worgens…), objets et quêtes ; les noms de sorts suivent CoA Codex.",
     "1.5.0 : grosse mise à jour des 21 classes de CoA : tous les noms de sorts et de talents, et presque toutes leurs descriptions.",
@@ -38,6 +39,7 @@ ns.NOUVEAUTES = {
     "Statistiques par catégorie : /coafr stats.",
   },
   deDE = {
+    "1.5.3: Die Textsammlung erfasst keine Texte aus CoA Codex mehr (kürzere Sammlungen).",
     "1.5.2: Quest der Donnerkopf-Jungtiere, neue Orte, Gegenstände und Tooltips.",
     "1.5.1: Neue Talente und Tooltips der CoA-Klassen, Gegenstände und Quests; Zaubernamen wie in CoA Codex.",
     "1.5.0: Großes Update für die 21 CoA-Klassen: alle Zauber- und Talentnamen und fast alle Beschreibungen.",
@@ -69,6 +71,7 @@ ns.NOUVEAUTES = {
     "Statistik nach Kategorien: /coafr stats.",
   },
   esES = {
+    "1.5.3: el registro ya no anota los textos de CoA Codex (registros más cortos).",
     "1.5.2: misión de las crías de cabeza de trueno, nuevos lugares, objetos y descripciones.",
     "1.5.1: nuevos talentos y descripciones de las clases de CoA, objetos y misiones; nombres de hechizos como en CoA Codex.",
     "1.5.0: gran actualización de las 21 clases de CoA: todos los nombres de hechizos y talentos, y casi todas sus descripciones.",
@@ -99,6 +102,7 @@ ns.NOUVEAUTES = {
     "Estadísticas por categoría: /coafr stats.",
   },
   ruRU = {
+    "1.5.3: сбор текстов больше не записывает тексты из CoA Codex (сборы стали короче).",
     "1.5.2: задание с детенышами громоглавов, новые места, предметы и подсказки.",
     "1.5.1: новые таланты и подсказки классов CoA, предметы и задания; названия заклинаний как в CoA Codex.",
     "1.5.0: большое обновление для 21 класса CoA: все названия заклинаний и талантов и почти все их описания.",
@@ -129,6 +133,7 @@ ns.NOUVEAUTES = {
     "Статистика по категориям: /coafr stats.",
   },
   itIT = {
+    "1.5.3: la raccolta non annota più i testi di CoA Codex (raccolte più brevi).",
     "1.5.2: missione dei cuccioli Testatuono, nuovi luoghi, oggetti e descrizioni.",
     "1.5.1: nuovi talenti e descrizioni delle classi di CoA, oggetti e missioni; nomi degli incantesimi come in CoA Codex.",
     "1.5.0: grande aggiornamento delle 21 classi di CoA: tutti i nomi di incantesimi e talenti e quasi tutte le descrizioni.",
@@ -160,6 +165,7 @@ ns.NOUVEAUTES = {
     "Statistiche per categoria: /coafr stats.",
   },
   ptBR = {
+    "1.5.3: a coleta não registra mais os textos do CoA Codex (coletas mais curtas).",
     "1.5.2: missão dos filhotes Cabeça-de-Trovão, novos lugares, itens e dicas.",
     "1.5.1: novos talentos e dicas das classes do CoA, itens e missões; nomes de feitiços como no CoA Codex.",
     "1.5.0: grande atualização das 21 classes de CoA: todos os nomes de feitiços e talentos e quase todas as descrições.",
