@@ -1,8 +1,8 @@
 ## Interface: 30300
-## Title: CoA Translate by |cff35d0a5Strez|r |cffa0a0a0(MAJ du 24/12/2026)|r
+## Title: CoA Translate by |cff35d0a5Strez|r |cffa0a0a0(MAJ du 25/12/2026)|r
 ## Author: Strez
 ## Notes: Conquest of Azeroth translated: FR, DE, ES, RU, IT, PT. Command: /coafr
-## Version: 1.5.0
+## Version: 1.5.1
 ## X-Date: 2026-12-24
 ## SavedVariables: CoAFR_Reglages, CoAFR_Releve
 

@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 1.5.1 — 25/12/2026
+
+- Traductions : nouveaux talents et infobulles des classes de CoA (Chasseur de sorcières, Primaliste, Cultiste, forme maudite des worgens…), objets et quêtes (14 533 textes en français). Les noms de sorts suivent ceux de CoA Codex.
+- Mise à jour dans les cinq autres langues (toutes complètes).
+
 ## 1.5.0 — 24/12/2026
 
 - Grosse mise à jour des 21 classes de Conquest of Azeroth, dans les six langues : tous les noms de sorts et de talents, et presque toutes leurs descriptions.
