@@ -1,18 +1,18 @@
 {
- "version": "1.5.1",
- "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/8d7490d9f00fc954753dca3866e655fb1856af68/",
+ "version": "1.5.2",
+ "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/408ccb1c3e6947da68eee0a2f9a11067ab807cb0/",
  "nouveautes": {
-  "frFR": "1.5.1 : nouveaux talents et infobulles des classes de CoA (Chasseur de sorcières, Primaliste, forme maudite des worgens…), objets et quêtes ; les noms de sorts suivent CoA Codex.",
-  "deDE": "1.5.1: Neue Talente und Tooltips der CoA-Klassen, Gegenstände und Quests; Zaubernamen wie in CoA Codex.",
-  "esES": "1.5.1: nuevos talentos y descripciones de las clases de CoA, objetos y misiones; nombres de hechizos como en CoA Codex.",
-  "ruRU": "1.5.1: новые таланты и подсказки классов CoA, предметы и задания; названия заклинаний как в CoA Codex.",
-  "itIT": "1.5.1: nuovi talenti e descrizioni delle classi di CoA, oggetti e missioni; nomi degli incantesimi come in CoA Codex.",
-  "ptBR": "1.5.1: novos talentos e dicas das classes do CoA, itens e missões; nomes de feitiços como no CoA Codex."
+  "frFR": "1.5.2 : quête des bébés Tête-tonnerre, Fort Cœur-de-l'Air, objets et infobulles.",
+  "deDE": "1.5.2: Quest der Donnerkopf-Jungtiere, neue Orte, Gegenstände und Tooltips.",
+  "esES": "1.5.2: misión de las crías de cabeza de trueno, nuevos lugares, objetos y descripciones.",
+  "ruRU": "1.5.2: задание с детенышами громоглавов, новые места, предметы и подсказки.",
+  "itIT": "1.5.2: missione dei cuccioli Testatuono, nuovi luoghi, oggetti e descrizioni.",
+  "ptBR": "1.5.2: missão dos filhotes Cabeça-de-Trovão, novos lugares, itens e dicas."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "bec71592fb6c6b3dc8ce0d614510995466b127631b468b1dee3d2418f2fccb74",
+    "sha256": "e1760ce5d924f164881a2584141cb087b94bb20b737e8f98b8b3715747e19c67",
     "taille": 992
    },
    "Commandes.lua": {
@@ -32,8 +32,8 @@
     "taille": 6704
    },
    "Donnees/Auto.lua": {
-    "sha256": "ea8a82b7957b78b5dd3ab6edd64cc21097df8324334b0bc302a0fff7bb531e42",
-    "taille": 2409749
+    "sha256": "89d6aa900148deca3fccc4d647f5097c756e7ff5f1dc629e48bfe8f6d1dbbea6",
+    "taille": 2425696
    },
    "Donnees/O_desc1.lua": {
     "sha256": "7904af0c4281856c054daa07bd80d416d78759c88749fc49fde358da69e442bd",
@@ -192,11 +192,11 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "573eede623cf54c3bfff7f7a1e4a14d61b5d7b5217b8f25bae2c610aa08d2bca",
-    "taille": 20957
+    "sha256": "adea2f33fe4d9916b3fd5b5cb5af5a2b24ef36b56dc701a45eb8038e982d0718",
+    "taille": 21542
    },
    "Noyau.lua": {
-    "sha256": "df2af4aba6ea4b6b234ae1df6c94df76d9be60eaec163a9ab1d5703c38cd919c",
+    "sha256": "8c2a6af2250a311734e6433dc5123df795cd8fd64c5dc19aa414ef70370bd6b7",
     "taille": 22801
    },
    "Onglets.lua": {
@@ -218,12 +218,12 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "ce50e50df7439600f8720457db5c8421fd4e64ecaa12ef93a1362785ac200528",
+    "sha256": "f3958981167ab2efcf13d71940a1a7d84cd8521cd6dbad948a0b140702fd2742",
     "taille": 730
    },
    "Donnees/Auto.lua": {
-    "sha256": "e4fa2692d22650738bc3c3759f46f47143f1633eeb682db2076b343646f94494",
-    "taille": 2332547
+    "sha256": "86dd234448c5a622b96ed5143da7a5cb52dde63b9a7f0af3a21187ffbc6941e3",
+    "taille": 2347927
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "c35aafbc892b7647aee1be8c091cf91be9767c51ad7e0140cb1c83099dfe929f",
@@ -308,12 +308,12 @@
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "390420587ccd9c4eb81d8279054c9a3380b9d2d29ecace1a3ce68fadd8a382a9",
+    "sha256": "61d6a2da56aac92a8167c33e9e5f2ad94850418f86211d8b0492e943761e6e83",
     "taille": 722
    },
    "Donnees/Auto.lua": {
-    "sha256": "71f337f274cfbba44d8dd2c62337d39dd04225f01ed0065dc4ac71995a5249ef",
-    "taille": 2314394
+    "sha256": "9ea81ca865461d134393f822b29f7e5337d4e738f8e23aa488d72cbd37890624",
+    "taille": 2329921
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "4fa0f179861bbe802cbcdbc948b64c3718e0dea6e10e2a228e8e5d60968c7281",
@@ -398,12 +398,12 @@
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "b74cdbb593287f51340a899d2c171f37af484bc4e0e8f6f531a23e21d5e6080f",
+    "sha256": "4343c618207ffd01ca7b555ad8891f95045e7a00169894d893e23c6c758b8d58",
     "taille": 853
    },
    "Donnees/Auto.lua": {
-    "sha256": "a7505a72ae63fc03e9520fce2b813b8a784590e92c61061e543ef6590ddf13f5",
-    "taille": 3035010
+    "sha256": "bbe1ae9ba6f00ab18123784e0e9c2a620b1530a2a6182dca78e101190652b889",
+    "taille": 3055692
    },
    "Donnees/O_desc1.lua": {
     "sha256": "8e9257c0cf4ecd92024bc8f007fbe06e7d47f4138df2969da20fa6c559950652",
@@ -508,12 +508,12 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "1d6c34eaa36c35eec8bbcf1ec437ba3faab0274e5d6af5625919acf6b92c1e65",
+    "sha256": "98c7cc6cc68c7f27ea4503a8a501ac19f707a4fe4d238a675abd35767bc80e03",
     "taille": 342
    },
    "Donnees/Auto.lua": {
-    "sha256": "6c5f45fd9a1a3e505ade59c224f397de130ce385008840c067116997fa8c72a5",
-    "taille": 2304320
+    "sha256": "231c90d8d1d21b1ecc25fe893f7168d6705d6c498cfaf65e0d1ece61ba4259f8",
+    "taille": 2319462
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e408453e7c6ca473e32c236afb0b9c2e680ba750695e2d9978eabc2f8f14d60e",
@@ -530,12 +530,12 @@
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "2790b399dd0bed8ac5c53c8cc993f695d8839580e23f7d16f527f416a9d0b565",
+    "sha256": "8b25f544d4ff128cb70c0fa0481bd4767379f673079051796705dbaf69e5c446",
     "taille": 477
    },
    "Donnees/Auto.lua": {
-    "sha256": "cdc015b424db18a6684c15e25defa51df702f68e069f0d1b522fd02caaa5ddfb",
-    "taille": 2289203
+    "sha256": "966f520d1f557446c06c384cf055dfb4d45392206c3a03098ac88c0a23c42fc9",
+    "taille": 2304404
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e261894b61c198c7213cbbc1c1f8095b776faaa27e2c0298b9777da52bd0975c",
