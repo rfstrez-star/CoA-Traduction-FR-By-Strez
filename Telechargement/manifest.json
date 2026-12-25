@@ -1,18 +1,18 @@
 {
- "version": "1.5.2",
- "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/408ccb1c3e6947da68eee0a2f9a11067ab807cb0/",
+ "version": "1.5.3",
+ "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/72573a4c2752a7dfe1fb906cf7152e44fc462edf/",
  "nouveautes": {
-  "frFR": "1.5.2 : quête des bébés Tête-tonnerre, Fort Cœur-de-l'Air, objets et infobulles.",
-  "deDE": "1.5.2: Quest der Donnerkopf-Jungtiere, neue Orte, Gegenstände und Tooltips.",
-  "esES": "1.5.2: misión de las crías de cabeza de trueno, nuevos lugares, objetos y descripciones.",
-  "ruRU": "1.5.2: задание с детенышами громоглавов, новые места, предметы и подсказки.",
-  "itIT": "1.5.2: missione dei cuccioli Testatuono, nuovi luoghi, oggetti e descrizioni.",
-  "ptBR": "1.5.2: missão dos filhotes Cabeça-de-Trovão, novos lugares, itens e dicas."
+  "frFR": "1.5.3 : le relevé ne note plus les textes de CoA Codex (relevés plus courts).",
+  "deDE": "1.5.3: Die Textsammlung erfasst keine Texte aus CoA Codex mehr (kürzere Sammlungen).",
+  "esES": "1.5.3: el registro ya no anota los textos de CoA Codex (registros más cortos).",
+  "ruRU": "1.5.3: сбор текстов больше не записывает тексты из CoA Codex (сборы стали короче).",
+  "itIT": "1.5.3: la raccolta non annota più i testi di CoA Codex (raccolte più brevi).",
+  "ptBR": "1.5.3: a coleta não registra mais os textos do CoA Codex (coletas mais curtas)."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "e1760ce5d924f164881a2584141cb087b94bb20b737e8f98b8b3715747e19c67",
+    "sha256": "df8a23397cb805952b375aabce98a2a069c23deb809802db675924e3cf73067f",
     "taille": 992
    },
    "Commandes.lua": {
@@ -140,8 +140,8 @@
     "taille": 11159
    },
    "Interface.lua": {
-    "sha256": "c0f91006c3f93409693916cc6241b5e3ce0a2d6ad661d7423e786bb974be91fb",
-    "taille": 14399
+    "sha256": "5ea1009cdc27ca812c69c61e0ba937ee6f2ab3762f2e45dd78587f7b50bfcc78",
+    "taille": 14479
    },
    "Media/buffs.tga": {
     "sha256": "4f2d74318eaadbf64e040b61076b2f2cd696267f8875ac895dbd1db27a1e260c",
@@ -192,12 +192,12 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "adea2f33fe4d9916b3fd5b5cb5af5a2b24ef36b56dc701a45eb8038e982d0718",
-    "taille": 21542
+    "sha256": "20eccb8a3039c5c68df4f89164ada3040334ae593dc76ed2f435d89fe9026399",
+    "taille": 22126
    },
    "Noyau.lua": {
-    "sha256": "8c2a6af2250a311734e6433dc5123df795cd8fd64c5dc19aa414ef70370bd6b7",
-    "taille": 22801
+    "sha256": "af372cf2afd595f294d7e622abbeff4cd60df776799f0006d44dbce4352fb771",
+    "taille": 23327
    },
    "Onglets.lua": {
     "sha256": "521192c40aa6cc66734df2585783044f74d4b0bb66ad7e04ad96ad90ead1a6e8",
@@ -218,7 +218,7 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "f3958981167ab2efcf13d71940a1a7d84cd8521cd6dbad948a0b140702fd2742",
+    "sha256": "fc925d48ac76c7948d55f11cecc9d9363c8180786be68a131fa3ff174616f4fa",
     "taille": 730
    },
    "Donnees/Auto.lua": {
@@ -308,7 +308,7 @@
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "61d6a2da56aac92a8167c33e9e5f2ad94850418f86211d8b0492e943761e6e83",
+    "sha256": "641024f8e0e36f4cd7132dad5e1750f028373dffc6c462671f9c7636273e9c1d",
     "taille": 722
    },
    "Donnees/Auto.lua": {
@@ -398,7 +398,7 @@
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "4343c618207ffd01ca7b555ad8891f95045e7a00169894d893e23c6c758b8d58",
+    "sha256": "9fab33131b8a9f81094b7ebf909162f5932f9db797fc9690f2ef61c66b5b0270",
     "taille": 853
    },
    "Donnees/Auto.lua": {
@@ -508,7 +508,7 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "98c7cc6cc68c7f27ea4503a8a501ac19f707a4fe4d238a675abd35767bc80e03",
+    "sha256": "8f4ec11539ab8a8de7ba1898b6b9bd07fd4ea92209709448fffa71de3082055a",
     "taille": 342
    },
    "Donnees/Auto.lua": {
@@ -530,7 +530,7 @@
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "8b25f544d4ff128cb70c0fa0481bd4767379f673079051796705dbaf69e5c446",
+    "sha256": "a2a9ca1555e73d0ced8b6aa275a6c26fade49f5fadf917c0e0ae363291eb75eb",
     "taille": 477
    },
    "Donnees/Auto.lua": {
