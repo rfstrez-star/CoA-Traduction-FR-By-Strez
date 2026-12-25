@@ -1,18 +1,18 @@
 {
- "version": "1.5.0",
- "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/e6e551d1a22c474c023062976ccdfdea94e1ce2d/",
+ "version": "1.5.1",
+ "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/8d7490d9f00fc954753dca3866e655fb1856af68/",
  "nouveautes": {
-  "frFR": "1.5.0 : grosse mise à jour des 21 classes de CoA : tous les noms de sorts et de talents, et presque toutes leurs descriptions.",
-  "deDE": "1.5.0: Großes Update für die 21 CoA-Klassen: alle Zauber- und Talentnamen und fast alle Beschreibungen.",
-  "esES": "1.5.0: gran actualización de las 21 clases de CoA: todos los nombres de hechizos y talentos, y casi todas sus descripciones.",
-  "ruRU": "1.5.0: большое обновление для 21 класса CoA: все названия заклинаний и талантов и почти все их описания.",
-  "itIT": "1.5.0: grande aggiornamento delle 21 classi di CoA: tutti i nomi di incantesimi e talenti e quasi tutte le descrizioni.",
-  "ptBR": "1.5.0: grande atualização das 21 classes de CoA: todos os nomes de feitiços e talentos e quase todas as descrições."
+  "frFR": "1.5.1 : nouveaux talents et infobulles des classes de CoA (Chasseur de sorcières, Primaliste, forme maudite des worgens…), objets et quêtes ; les noms de sorts suivent CoA Codex.",
+  "deDE": "1.5.1: Neue Talente und Tooltips der CoA-Klassen, Gegenstände und Quests; Zaubernamen wie in CoA Codex.",
+  "esES": "1.5.1: nuevos talentos y descripciones de las clases de CoA, objetos y misiones; nombres de hechizos como en CoA Codex.",
+  "ruRU": "1.5.1: новые таланты и подсказки классов CoA, предметы и задания; названия заклинаний как в CoA Codex.",
+  "itIT": "1.5.1: nuovi talenti e descrizioni delle classi di CoA, oggetti e missioni; nomi degli incantesimi come in CoA Codex.",
+  "ptBR": "1.5.1: novos talentos e dicas das classes do CoA, itens e missões; nomes de feitiços como no CoA Codex."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "d7b8df42ad7f531748f6a81af93f7344e19c5da9058c7e14631623f229d4251d",
+    "sha256": "bec71592fb6c6b3dc8ce0d614510995466b127631b468b1dee3d2418f2fccb74",
     "taille": 992
    },
    "Commandes.lua": {
@@ -32,8 +32,8 @@
     "taille": 6704
    },
    "Donnees/Auto.lua": {
-    "sha256": "b0caf9c260168f1e2da65df90f2c1507055af243cbacc45cd8d041a29adf29f7",
-    "taille": 2362363
+    "sha256": "ea8a82b7957b78b5dd3ab6edd64cc21097df8324334b0bc302a0fff7bb531e42",
+    "taille": 2409749
    },
    "Donnees/O_desc1.lua": {
     "sha256": "7904af0c4281856c054daa07bd80d416d78759c88749fc49fde358da69e442bd",
@@ -192,11 +192,11 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "23384219a69738bc28e303844b8b1ac3332b156e01b41a36758e95f2d2d92428",
-    "taille": 20113
+    "sha256": "573eede623cf54c3bfff7f7a1e4a14d61b5d7b5217b8f25bae2c610aa08d2bca",
+    "taille": 20957
    },
    "Noyau.lua": {
-    "sha256": "e29e7c84c5ac66e865ca9776eb42f9f79f0f22a3996613b57466496c66ada886",
+    "sha256": "df2af4aba6ea4b6b234ae1df6c94df76d9be60eaec163a9ab1d5703c38cd919c",
     "taille": 22801
    },
    "Onglets.lua": {
@@ -218,12 +218,12 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "0eb0a3c3bed8b0493340bd6094d82d4a36fa5bff748fa15005cf97cf6372e930",
+    "sha256": "ce50e50df7439600f8720457db5c8421fd4e64ecaa12ef93a1362785ac200528",
     "taille": 730
    },
    "Donnees/Auto.lua": {
-    "sha256": "49ce5fe857432d9bcd54ac9f8b116641dc6b239cf691218d90e6c46cc551ce68",
-    "taille": 2285687
+    "sha256": "e4fa2692d22650738bc3c3759f46f47143f1633eeb682db2076b343646f94494",
+    "taille": 2332547
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "c35aafbc892b7647aee1be8c091cf91be9767c51ad7e0140cb1c83099dfe929f",
@@ -308,12 +308,12 @@
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "448ce3c41f0a7ac8202b6f77a14dcff79d537506630bd18656b97478ee6fb301",
+    "sha256": "390420587ccd9c4eb81d8279054c9a3380b9d2d29ecace1a3ce68fadd8a382a9",
     "taille": 722
    },
    "Donnees/Auto.lua": {
-    "sha256": "384bfffb8ecfaee2eab893d4edefd2f48d939b7a4c83ed34c4ac32593cefbc42",
-    "taille": 2268059
+    "sha256": "71f337f274cfbba44d8dd2c62337d39dd04225f01ed0065dc4ac71995a5249ef",
+    "taille": 2314394
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "4fa0f179861bbe802cbcdbc948b64c3718e0dea6e10e2a228e8e5d60968c7281",
@@ -398,12 +398,12 @@
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "0b102795864f3252c79c1e9511dbe184b9d4f5a144ff3b481b8cdf1682ecefc5",
+    "sha256": "b74cdbb593287f51340a899d2c171f37af484bc4e0e8f6f531a23e21d5e6080f",
     "taille": 853
    },
    "Donnees/Auto.lua": {
-    "sha256": "bfa16a2a12f732cc2dec9b4a5b11ae069567f1f7e083f9424a07d003c4f86d38",
-    "taille": 2974667
+    "sha256": "a7505a72ae63fc03e9520fce2b813b8a784590e92c61061e543ef6590ddf13f5",
+    "taille": 3035010
    },
    "Donnees/O_desc1.lua": {
     "sha256": "8e9257c0cf4ecd92024bc8f007fbe06e7d47f4138df2969da20fa6c559950652",
@@ -508,12 +508,12 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "f1fb21542fff24604a72bd6dbaf2f3780ff0774929c92dacd1a6784bc96cc79f",
+    "sha256": "1d6c34eaa36c35eec8bbcf1ec437ba3faab0274e5d6af5625919acf6b92c1e65",
     "taille": 342
    },
    "Donnees/Auto.lua": {
-    "sha256": "34164ce7681396a072891be18538605da9a3b1ca3de924ac9780929533278b22",
-    "taille": 2258556
+    "sha256": "6c5f45fd9a1a3e505ade59c224f397de130ce385008840c067116997fa8c72a5",
+    "taille": 2304320
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e408453e7c6ca473e32c236afb0b9c2e680ba750695e2d9978eabc2f8f14d60e",
@@ -530,12 +530,12 @@
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "e2b2880b04982033533b3e2d368a6871691485de64427084cceb05a6bd4c61b3",
+    "sha256": "2790b399dd0bed8ac5c53c8cc993f695d8839580e23f7d16f527f416a9d0b565",
     "taille": 477
    },
    "Donnees/Auto.lua": {
-    "sha256": "718f497b18b707b8ae8d8609ab0485305f5f1023d512a6da24d681dcef682ee2",
-    "taille": 2244115
+    "sha256": "cdc015b424db18a6684c15e25defa51df702f68e069f0d1b522fd02caaa5ddfb",
+    "taille": 2289203
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e261894b61c198c7213cbbc1c1f8095b776faaa27e2c0298b9777da52bd0975c",
