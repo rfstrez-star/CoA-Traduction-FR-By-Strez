@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 1.5.2 — 25/12/2026
+
+- Traductions : quête des bébés Tête-tonnerre, Fort Cœur-de-l'Air, objets et infobulles (14 596 textes en français).
+- Mise à jour dans les cinq autres langues (toutes complètes).
+
 ## 1.5.1 — 25/12/2026
 
 - Traductions : nouveaux talents et infobulles des classes de CoA (Chasseur de sorcières, Primaliste, Cultiste, forme maudite des worgens…), objets et quêtes (14 533 textes en français). Les noms de sorts suivent ceux de CoA Codex.
