@@ -143,6 +143,11 @@ L["vous avez rejoint le salon %s : tapez /%d pour y parler."] = "вы вошли
 L["salon de discussion quitté."] = "вы вышли из канала чата."
 L["%d nouveaux textes notés dans les fenêtres ouvertes."] = "Записано новых текстов в открытых окнах: %d."
 L["Annonce JcJ"] = "Объявление PvP"
+L["Commencé !"] = "Началось!"
+L["Hiver"] = "Зима"
+L["Printemps"] = "Весна"
+L["Été"] = "Лето"
+L["Automne"] = "Осень"
 ns.mots.a = " – "
 ns.mots.recharge = " (восстановление: %s %s)"
 ns.mots.unites = { ["sec"] = "сек.", ["secs"] = "сек.", ["second"] = "сек.", ["seconds"] = "сек.", ["min"] = "мин.", ["mins"] = "мин.", ["minute"] = "мин.", ["minutes"] = "мин.", ["hour"] = "ч.", ["hours"] = "ч.", ["hr"] = "ч.", ["hrs"] = "ч.", ["day"] = "дн.", ["days"] = "дн." }

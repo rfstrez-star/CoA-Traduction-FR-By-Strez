@@ -143,6 +143,11 @@ L["vous avez rejoint le salon %s : tapez /%d pour y parler."] = "Du bist dem Kan
 L["salon de discussion quitté."] = "Chatkanal verlassen."
 L["%d nouveaux textes notés dans les fenêtres ouvertes."] = "%d neue Texte in den offenen Fenstern notiert."
 L["Annonce JcJ"] = "PvP-Ansage"
+L["Commencé !"] = "Gestartet!"
+L["Hiver"] = "Winter"
+L["Printemps"] = "Frühling"
+L["Été"] = "Sommer"
+L["Automne"] = "Herbst"
 ns.mots.a = " bis "
 ns.mots.recharge = " (%s %s Abklingzeit)"
 ns.mots.unites = { ["sec"] = "Sek.", ["secs"] = "Sek.", ["second"] = "Sek.", ["seconds"] = "Sek.", ["min"] = "Min.", ["mins"] = "Min.", ["minute"] = "Min.", ["minutes"] = "Min.", ["hour"] = "Std.", ["hours"] = "Std.", ["hr"] = "Std.", ["hrs"] = "Std.", ["day"] = "Tag(e)", ["days"] = "Tag(e)" }

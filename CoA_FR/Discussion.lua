@@ -111,6 +111,7 @@ end
 -- Annonce des files de champ de bataille du serveur :
 -- « [BG Queue Announcer]: Random Battleground -- [10-59] [1/2] ».
 local ANNONCEUR = "BG Queue Announcer"
+local SAISONS = { Winter = "Hiver", Spring = "Printemps", Summer = "Été", Autumn = "Automne", Fall = "Automne" }
 function ns.TraduireAnnonce(message)
   local a, b = message:find(ANNONCEUR, 1, true)
   if not a then return message end
@@ -120,10 +121,21 @@ function ns.TraduireAnnonce(message)
     -- Le nom peut etre precede d'une couleur (« |cffffff00Random Battleground »).
     local couleur, texte = nom:match("^(|c%x%x%x%x%x%x%x%x)(.*)$")
     if not couleur then couleur, texte = "", nom end
-    local fr = ns.Traduire(texte, "zone") or ns.Traduire(texte, "interface") or texte
+    local fin = ""
+    if texte:sub(-2) == "|r" then texte, fin = texte:sub(1, -3), "|r" end
+    local function nomBG(x) return ns.Traduire(x, "zone") or ns.Traduire(x, "interface") end
+    local fr = nomBG(texte)
+    if not fr then
+      -- Variante saisonniere : « Warsong Gulch (Winter) ».
+      local base, saison = texte:match("^(.-) %((%a+)%)$")
+      local frBase = base and nomBG(base)
+      if frBase and SAISONS[saison] then fr = frBase .. " (" .. ns.T(SAISONS[saison]) .. ")" end
+    end
+    fr = fr or texte
     ns.muet = avant
-    return debut .. couleur .. fr .. sep
+    return debut .. couleur .. fr .. fin .. sep
   end)
+  reste = reste:gsub("(%]%s*)Started!", function(x) return x .. ns.T("Commencé !") end)
   return message:sub(1, a - 1) .. ns.T("Annonce JcJ") .. reste
 end
 

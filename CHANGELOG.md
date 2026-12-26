@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 1.5.10 — 26/12/2026
+
+- Carte du monde en plein écran : le jeu la détache de l'interface, l'addon l'ignorait. Elle est de nouveau traduite (titre, menus continent/zone, zones survolées).
+- Annonces de champ de bataille : nom coloré refermé (« Random Battleground »), variantes saisonnières (« Warsong Gulch (Winter) ») et « Started! » traduits.
+
 ## 1.5.9 — 26/12/2026
 
 - Correction : pendant qu'ALT était maintenu (anglais affiché), les textes réécrits par le jeu étaient retenus à tort comme intraduisibles et restaient ensuite en anglais (carte du monde, menus…). Ce n'est plus le cas.

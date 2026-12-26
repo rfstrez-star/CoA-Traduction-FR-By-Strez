@@ -160,6 +160,13 @@ function visiter(cadre, profondeur, prive)
   enfants(profondeur + 1, prive, cadre:GetChildren())
 end
 
+-- Fenetres a parcourir : celles de l'interface, plus la carte du monde quand elle
+-- est en plein ecran (le jeu la detache alors de l'interface).
+local function lesRacines()
+  local t = { UIParent:GetChildren() }
+  if type(WorldMapFrame) == "table" and WorldMapFrame.GetParent and WorldMapFrame:GetParent() ~= UIParent then t[#t + 1] = WorldMapFrame end
+  return t
+end
 local racines, position, attente = {}, 1, 0
 
 function ns.RevoirInterface()
@@ -171,7 +178,7 @@ end
 ns.PasserInterface = function()
   if not ns.reglages.actif or InCombatLockdown() then return end
   if position > #racines then
-    racines, position = { UIParent:GetChildren() }, 1
+    racines, position = lesRacines(), 1
   end
   examines = 0
   local fin = math.min(position + PAR_PASSAGE - 1, #racines)
@@ -231,7 +238,9 @@ local function sorteDeTexte(texte)
     if s == "prive" then sorte = "prive" end
     racine, cadre = cadre, cadre:GetParent()
   end
-  if cadre ~= UIParent or not racine then return "exclu" end   -- pas encore rattache
+  -- Pas encore rattache a l'interface (la carte plein ecran compte comme rattachee).
+  local carte = WorldMapFrame and racine == WorldMapFrame
+  if (cadre ~= UIParent and not carte) or not racine then return "exclu" end
   if racine:GetName() == nil then sorte = "prive" end
   sortesTexte[texte] = sorte
   return sorte
@@ -297,7 +306,7 @@ end
 local file = {}
 
 function ns.Preparer()
-  file = { UIParent:GetChildren() }
+  file = lesRacines()
 end
 
 ns.PreparerSuite = function()
@@ -370,7 +379,7 @@ ns.AuDemarrage(function()
   cadre:RegisterEvent("ADDON_LOADED")   -- fenetres que le jeu charge a la demande
   cadre:SetScript("OnEvent", function()
     ns.Preparer()
-    racines, position = { UIParent:GetChildren() }, 1
+    racines, position = lesRacines(), 1
   end)
   cadre:SetScript("OnUpdate", function(_, ecoule)
     guetter()

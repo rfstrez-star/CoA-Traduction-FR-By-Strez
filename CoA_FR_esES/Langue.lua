@@ -143,6 +143,11 @@ L["vous avez rejoint le salon %s : tapez /%d pour y parler."] = "te has unido al
 L["salon de discussion quitté."] = "canal de chat abandonado."
 L["%d nouveaux textes notés dans les fenêtres ouvertes."] = "%d textos nuevos anotados en las ventanas abiertas."
 L["Annonce JcJ"] = "Aviso JcJ"
+L["Commencé !"] = "¡Ha comenzado!"
+L["Hiver"] = "Invierno"
+L["Printemps"] = "Primavera"
+L["Été"] = "Verano"
+L["Automne"] = "Otoño"
 ns.mots.a = " a "
 ns.mots.recharge = " (%s %s de reutilización)"
 ns.mots.unites = { ["sec"] = "s", ["secs"] = "s", ["second"] = "s", ["seconds"] = "s", ["min"] = "min", ["mins"] = "min", ["minute"] = "min", ["minutes"] = "min", ["hour"] = "h", ["hours"] = "h", ["hr"] = "h", ["hrs"] = "h", ["day"] = "día(s)", ["days"] = "día(s)" }

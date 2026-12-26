@@ -2,6 +2,7 @@
 local _, ns = ...
 ns.NOUVEAUTES = {
   frFR = {
+    "1.5.10 : la carte du monde en plein écran est de nouveau traduite (titre, continents, zones survolées). Annonces de champ de bataille : saisons (Hiver…) et « Commencé ! » traduits.",
     "1.5.9 : correction : après avoir maintenu ALT ou fait Alt+Tab, certains textes (carte du monde…) restaient en anglais. Tout se retraduit maintenant dès qu'ALT est relâché.",
     "1.5.8 : collection d'objets cosmétiques (noms des objets, montures, familiers et ensembles, lieux d'obtention), objectifs de quête et bretzels des Fer-Noir.",
     "1.5.7 : boîte aux lettres (boutons de Postal Ouvrir, Retour, Tout ouvrir ; durées « 29 jours »), en-tête « Objectifs » du suivi des quêtes.",
@@ -45,6 +46,7 @@ ns.NOUVEAUTES = {
     "Statistiques par catégorie : /coafr stats.",
   },
   deDE = {
+    "1.5.10: Die Weltkarte im Vollbild wird wieder übersetzt (Titel, Kontinente, Zonen beim Überfahren). Schlachtfeld-Ansagen: Jahreszeiten (Winter…) und „Gestartet!“ übersetzt.",
     "1.5.9: Fehlerbehebung: Nach dem Halten von ALT oder Alt+Tab blieben manche Texte (Weltkarte…) auf Englisch. Jetzt wird alles wieder übersetzt, sobald ALT losgelassen wird.",
     "1.5.8: Kosmetiksammlung (Namen von Gegenständen, Reittieren, Haustieren und Sets, Fundorte), Questziele und Brezeln der Dunkeleisenzwerge.",
     "1.5.7: Briefkasten (Postal-Schaltflächen, Restlaufzeit « 29 Tage »), Überschrift « Ziele » der Questverfolgung.",
@@ -83,6 +85,7 @@ ns.NOUVEAUTES = {
     "Statistik nach Kategorien: /coafr stats.",
   },
   esES = {
+    "1.5.10: el mapa del mundo a pantalla completa vuelve a estar traducido (título, continentes, zonas al pasar el ratón). Avisos de campo de batalla: estaciones (Invierno…) y «¡Ha comenzado!» traducidos.",
     "1.5.9: corrección: tras mantener ALT o usar Alt+Tab, algunos textos (mapa del mundo…) se quedaban en inglés. Ahora todo vuelve a traducirse al soltar ALT.",
     "1.5.8: colección de objetos cosméticos (nombres de objetos, monturas, mascotas y conjuntos, dónde obtenerlos), objetivos de misión y pretzels de los Hierro Negro.",
     "1.5.7: buzón (botones de Postal, duración « 29 días »), encabezado « Objetivos » del seguimiento de misiones.",
@@ -120,6 +123,7 @@ ns.NOUVEAUTES = {
     "Estadísticas por categoría: /coafr stats.",
   },
   ruRU = {
+    "1.5.10: карта мира в полноэкранном режиме снова переведена (заголовок, континенты, зоны при наведении). Объявления полей боя: сезоны (Зима…) и «Началось!» переведены.",
     "1.5.9: исправление: после удержания ALT или Alt+Tab некоторые тексты (карта мира…) оставались на английском. Теперь всё снова переводится, как только ALT отпущен.",
     "1.5.8: коллекция косметики (названия предметов, транспорта, питомцев и комплектов, где их получить), цели заданий и крендели Черного Железа.",
     "1.5.7: почтовый ящик (кнопки Postal, срок « 29 дн. »), заголовок « Задачи » в списке отслеживания заданий.",
@@ -157,6 +161,7 @@ ns.NOUVEAUTES = {
     "Статистика по категориям: /coafr stats.",
   },
   itIT = {
+    "1.5.10: la mappa del mondo a schermo intero è di nuovo tradotta (titolo, continenti, zone al passaggio del mouse). Annunci dei campi di battaglia: stagioni (Inverno…) e «Iniziato!» tradotti.",
     "1.5.9: correzione: dopo aver tenuto premuto ALT o usato Alt+Tab, alcuni testi (mappa del mondo…) restavano in inglese. Ora tutto torna tradotto appena si rilascia ALT.",
     "1.5.8: collezione di oggetti cosmetici (nomi di oggetti, cavalcature, mascotte e set, dove ottenerli), obiettivi delle missioni e pretzel dei Ferroscuro.",
     "1.5.7: cassetta postale (pulsanti di Postal, durata « 29 giorni »), intestazione « Obiettivi » del tracciamento missioni.",
@@ -195,6 +200,7 @@ ns.NOUVEAUTES = {
     "Statistiche per categoria: /coafr stats.",
   },
   ptBR = {
+    "1.5.10: o mapa-múndi em tela cheia voltou a ser traduzido (título, continentes, zonas ao passar o mouse). Avisos de campo de batalha: estações (Inverno…) e «Começou!» traduzidos.",
     "1.5.9: correção: depois de segurar ALT ou usar Alt+Tab, alguns textos (mapa-múndi…) ficavam em inglês. Agora tudo volta a ser traduzido assim que ALT é solto.",
     "1.5.8: coleção de itens cosméticos (nomes de itens, montarias, mascotes e conjuntos, onde obtê-los), objetivos de missão e pretzels dos Ferro Negro.",
     "1.5.7: caixa de correio (botões do Postal, duração « 29 dias »), cabeçalho « Objetivos » do rastreamento de missões.",
