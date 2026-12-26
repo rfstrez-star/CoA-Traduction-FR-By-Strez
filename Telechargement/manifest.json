@@ -1,13 +1,13 @@
 {
  "version": "1.5.6",
- "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/629906a2332de744ce8eae487c375db327181c12/",
+ "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/8751c9d4a1b05fdaa11bbfee26641a808361a490/",
  "nouveautes": {
-  "frFR": "1.5.5 : débuts du Nécromancien (journal nécromantique, cercle rituel, Halbert la Canaille), règles Homme de fer et Haut risque, quêtes de Désolace, objets.",
-  "deDE": "1.5.5: Anfänge des Nekromanten (nekromantisches Tagebuch, Ritualkreis), Regeln für Eisenmann und hohes Risiko, Quests in Desolace, Gegenstände.",
-  "esES": "1.5.5: inicios del Nigromante (diario nigromántico, círculo ritual), reglas de Hombre de Hierro y alto riesgo, misiones de Desolace, objetos.",
-  "ruRU": "1.5.5: начало пути некроманта (некромантский дневник, ритуальный круг, Халберт Негодяй), правила «Железного человека» и высокого риска, задания Пустошей, предметы.",
-  "itIT": "1.5.5: inizi del Negromante (diario negromantico, cerchio rituale), regole di Uomo di Ferro e rischio elevato, missioni di Desolanda, oggetti.",
-  "ptBR": "1.5.5: início do Necromante (diário necromântico, círculo ritual, Halbert, o Canalha), regras de Homem de Ferro e Alto Risco, missões de Desolação, itens."
+  "frFR": "1.5.6 : menus de la collection d'objets cosmétiques traduits, textes affichés pendant le jeu traduits (« (2 absorbés) », Esquive, Parade, erreurs rouges, alertes au centre), annonce JcJ, Strangleronce et objets.",
+  "deDE": "1.5.6: Menüs der Kosmetiksammlung übersetzt, Texte während des Spiels übersetzt (« (2 absorbiert) », Ausweichen, Parieren, rote Fehlermeldungen, Warnungen in der Bildschirmmitte), Schlingendorntal und Gegenstände.",
+  "esES": "1.5.6: menús de la colección de objetos cosméticos traducidos, textos que aparecen al jugar traducidos (« (2 absorbido) », Esquivar, Parar, errores rojos, avisos en el centro), Vega de Tuercespina y objetos.",
+  "ruRU": "1.5.6: переведены меню коллекции косметики и тексты, появляющиеся во время игры (« (2 поглощено) », уклонение, парирование, красные ошибки, предупреждения в центре экрана), Тернистая долина и предметы.",
+  "itIT": "1.5.6: menu della collezione di oggetti cosmetici tradotti, testi che compaiono durante il gioco tradotti (« (2 assorbiti) », Schivata, Parata, errori rossi, avvisi al centro), Rovotorto e oggetti.",
+  "ptBR": "1.5.6: menus da coleção de itens cosméticos traduzidos, textos que aparecem durante o jogo traduzidos (« (2 absorvido) », Esquiva, Aparo, erros vermelhos, alertas no centro), Selva do Espinhaço e itens."
  },
  "dossiers": {
   "CoA_FR": {
@@ -196,8 +196,8 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "8946d5b147fabb7856cfa436979baf8f72dba5b10fc01ab1bb37327f590570b0",
-    "taille": 24320
+    "sha256": "253e477687d0ebe510614ddb894bf8eef02f37eb8a4bd8837e8f353d2a4287ec",
+    "taille": 25781
    },
    "Noyau.lua": {
     "sha256": "972468055d0b31af7db167260125d3e9ad86e632b68aaf7596cfce9020cff8ed",
