@@ -1,18 +1,18 @@
 {
- "version": "1.5.8",
- "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/5352a4f2a1d230d26cb53db7e154f5fa62c7a8ae/",
+ "version": "1.5.9",
+ "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/323a5a49ec4fe308dae03251506fdea59258dee6/",
  "nouveautes": {
-  "frFR": "1.5.8 : collection d'objets cosmétiques (noms des objets, montures, familiers et ensembles, lieux d'obtention), objectifs de quête et bretzels des Fer-Noir.",
-  "deDE": "1.5.8: Kosmetiksammlung (Namen von Gegenständen, Reittieren, Haustieren und Sets, Fundorte), Questziele und Brezeln der Dunkeleisenzwerge.",
-  "esES": "1.5.8: colección de objetos cosméticos (nombres de objetos, monturas, mascotas y conjuntos, dónde obtenerlos), objetivos de misión y pretzels de los Hierro Negro.",
-  "ruRU": "1.5.8: коллекция косметики (названия предметов, транспорта, питомцев и комплектов, где их получить), цели заданий и крендели Черного Железа.",
-  "itIT": "1.5.8: collezione di oggetti cosmetici (nomi di oggetti, cavalcature, mascotte e set, dove ottenerli), obiettivi delle missioni e pretzel dei Ferroscuro.",
-  "ptBR": "1.5.8: coleção de itens cosméticos (nomes de itens, montarias, mascotes e conjuntos, onde obtê-los), objetivos de missão e pretzels dos Ferro Negro."
+  "frFR": "1.5.9 : correction : après avoir maintenu ALT ou fait Alt+Tab, certains textes (carte du monde…) restaient en anglais. Tout se retraduit maintenant dès qu'ALT est relâché.",
+  "deDE": "1.5.9: Fehlerbehebung: Nach dem Halten von ALT oder Alt+Tab blieben manche Texte (Weltkarte…) auf Englisch. Jetzt wird alles wieder übersetzt, sobald ALT losgelassen wird.",
+  "esES": "1.5.9: corrección: tras mantener ALT o usar Alt+Tab, algunos textos (mapa del mundo…) se quedaban en inglés. Ahora todo vuelve a traducirse al soltar ALT.",
+  "ruRU": "1.5.9: исправление: после удержания ALT или Alt+Tab некоторые тексты (карта мира…) оставались на английском. Теперь всё снова переводится, как только ALT отпущен.",
+  "itIT": "1.5.9: correzione: dopo aver tenuto premuto ALT o usato Alt+Tab, alcuni testi (mappa del mondo…) restavano in inglese. Ora tutto torna tradotto appena si rilascia ALT.",
+  "ptBR": "1.5.9: correção: depois de segurar ALT ou usar Alt+Tab, alguns textos (mapa-múndi…) ficavam em inglês. Agora tudo volta a ser traduzido assim que ALT é solto."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "cf4f82a973688ead0bd731c3914aa55aa9418c4cb869627d43b090e42f1cc76e",
+    "sha256": "7bd7083b340fb1ba021878055fc5984481b513cf3b2bb7e152574e1e67b68309",
     "taille": 1006
    },
    "Commandes.lua": {
@@ -144,8 +144,8 @@
     "taille": 11159
    },
    "Interface.lua": {
-    "sha256": "6077374c54003bd903f946f14b3cd1e333cdcc6d61db11159da1b4ec7dbdf4b7",
-    "taille": 14653
+    "sha256": "fc0186c87f8086c93121da230c9920ae6576e1e0e9cf03ee6f18b97258e99531",
+    "taille": 14854
    },
    "Media/buffs.tga": {
     "sha256": "4f2d74318eaadbf64e040b61076b2f2cd696267f8875ac895dbd1db27a1e260c",
@@ -196,12 +196,12 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "1c2c5f703762712c535ba736a4bd63f170119668a8149c40b46b4eae2f0164bf",
-    "taille": 27701
+    "sha256": "811f4ddd3d2ee81c4323e5dc0e0838b57ec92e8aeaa102a38f6d7b0056f775c1",
+    "taille": 28871
    },
    "Noyau.lua": {
-    "sha256": "822f9bf85a31edd3300f3de85b2c03f28cbee3b67c4b2518c135a84ad636cd78",
-    "taille": 23327
+    "sha256": "69776470884042e553d35ad5400be5c32ef8060674ba2471e637b6462d0feca0",
+    "taille": 23822
    },
    "Onglets.lua": {
     "sha256": "d7eefa399b41074ef9d79b861bf6d00ff2a9e42d081498b39fab7ab76010520f",
@@ -222,7 +222,7 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "13b999ac8a56f9da839c7dfa183772f8a8580c2b8dad830852030dc31c62e21b",
+    "sha256": "3cadd7e7c814f427f0eb259794755543cd6b6d3a4fa78d5b862d2b24315f55ac",
     "taille": 730
    },
    "Donnees/Auto.lua": {
@@ -312,7 +312,7 @@
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "1171d432ed036c56fe340d8b215922ea9eea21855df5c17a5261d7dbe01391a1",
+    "sha256": "a5cd85f7c8cf9fd9f5f4cb37c2727a06333780bb523691def40eeff16fb707f3",
     "taille": 722
    },
    "Donnees/Auto.lua": {
@@ -402,7 +402,7 @@
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "3e7b998a8aea837899671fe2ba4ed19e610ba19b20658e012c330664fc8171b6",
+    "sha256": "24dc1d88f9ccd16e9825673884d4b4c21ffb4544abe4ffc6b65b9964856fb6ad",
     "taille": 853
    },
    "Donnees/Auto.lua": {
@@ -512,7 +512,7 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "16cc70d53a70ef518878c365ea681a5fa7f1a4d4a6c6dcf20a6f01ce0d339b43",
+    "sha256": "b9975212531a89e44675f138cce2d16239ee65ee055609c254f7fee6afa3ad5c",
     "taille": 342
    },
    "Donnees/Auto.lua": {
@@ -534,7 +534,7 @@
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "062cebdfdeb7fe1b4ce7b34beb3af6276fad5baba759dabd8e4a6fd274f5483b",
+    "sha256": "c20f9d4e09ea03c3c49a86d5c3c65a41a867a1838cf32d7cae595fc3a0d8c37a",
     "taille": 477
    },
    "Donnees/Auto.lua": {
