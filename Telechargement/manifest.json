@@ -1,18 +1,18 @@
 {
- "version": "1.5.3",
- "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/72573a4c2752a7dfe1fb906cf7152e44fc462edf/",
+ "version": "1.5.4",
+ "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/b52b98c4ee42a70c50f0629f77959f92dfb14d68/",
  "nouveautes": {
-  "frFR": "1.5.3 : le relevé ne note plus les textes de CoA Codex (relevés plus courts).",
-  "deDE": "1.5.3: Die Textsammlung erfasst keine Texte aus CoA Codex mehr (kürzere Sammlungen).",
-  "esES": "1.5.3: el registro ya no anota los textos de CoA Codex (registros más cortos).",
-  "ruRU": "1.5.3: сбор текстов больше не записывает тексты из CoA Codex (сборы стали короче).",
-  "itIT": "1.5.3: la raccolta non annota più i testi di CoA Codex (raccolte più brevi).",
-  "ptBR": "1.5.3: a coleta não registra mais os textos do CoA Codex (coletas mais curtas)."
+  "frFR": "1.5.4 : menus déroulants de la carte du monde traduits (continents, zones), nouvelles quêtes du Loch Modan (Brasserie des Frères, passeur du loch, Vieux Carapatte).",
+  "deDE": "1.5.4: Auswahlmenüs der Weltkarte übersetzt (Kontinente, Zonen), neue Quests in Loch Modan (Brauerei der Brüder, Fährmann, Der alte Krabbler).",
+  "esES": "1.5.4: menús desplegables del mapa del mundo traducidos (continentes, zonas), nuevas misiones del Loch Modan (cervecería de los Hermanos, barquero del lago, Viejo Correteos).",
+  "ruRU": "1.5.4: выпадающие меню карты мира переведены (континенты, зоны), новые задания Лок Модана (пивоварня братьев, паромщик, Старый Шустрик).",
+  "itIT": "1.5.4: menu a tendina della mappa del mondo tradotti (continenti, zone), nuove missioni di Loch Modan (birrificio dei Fratelli, traghettatore, Vecchio Zampettone).",
+  "ptBR": "1.5.4: menus suspensos do mapa-múndi traduzidos (continentes, zonas), novas missões de Loch Modan (cervejaria dos Irmãos, balseiro do lago, Velho Pernudo)."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "df8a23397cb805952b375aabce98a2a069c23deb809802db675924e3cf73067f",
+    "sha256": "36a12bdd16fd7ace641a1092d7d542a21d4032c5987bfec6a379329061360d7b",
     "taille": 992
    },
    "Commandes.lua": {
@@ -32,8 +32,8 @@
     "taille": 6704
    },
    "Donnees/Auto.lua": {
-    "sha256": "89d6aa900148deca3fccc4d647f5097c756e7ff5f1dc629e48bfe8f6d1dbbea6",
-    "taille": 2425696
+    "sha256": "e40c98fc304f8d630023439457a775cc8eca618b20ea2e29145aa57dd8764055",
+    "taille": 2444868
    },
    "Donnees/O_desc1.lua": {
     "sha256": "7904af0c4281856c054daa07bd80d416d78759c88749fc49fde358da69e442bd",
@@ -192,16 +192,16 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "20eccb8a3039c5c68df4f89164ada3040334ae593dc76ed2f435d89fe9026399",
-    "taille": 22126
+    "sha256": "92639f1b92e6b840d3a797263964ee7a1221f4f86a065941aea43b4f0b496b67",
+    "taille": 23225
    },
    "Noyau.lua": {
-    "sha256": "af372cf2afd595f294d7e622abbeff4cd60df776799f0006d44dbce4352fb771",
+    "sha256": "58e9ccc8cd3eb16a9e8e89cd14059f6f772225aa84777b63b852df5011e55737",
     "taille": 23327
    },
    "Onglets.lua": {
-    "sha256": "521192c40aa6cc66734df2585783044f74d4b0bb66ad7e04ad96ad90ead1a6e8",
-    "taille": 83163
+    "sha256": "350a4de6a465416b4ac1c717901a426ab59dcba521e21f4f1c3c68e83b98a346",
+    "taille": 83263
    },
    "Partage.lua": {
     "sha256": "f10b367ab27ef028c20e62f3950afce8e56b450814b6be9644f102753c618cc2",
@@ -218,12 +218,12 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "fc925d48ac76c7948d55f11cecc9d9363c8180786be68a131fa3ff174616f4fa",
+    "sha256": "7b601b0eb4c0315c13576e4315ad09ddff157455dd3fd76008194c9bb787aa57",
     "taille": 730
    },
    "Donnees/Auto.lua": {
-    "sha256": "86dd234448c5a622b96ed5143da7a5cb52dde63b9a7f0af3a21187ffbc6941e3",
-    "taille": 2347927
+    "sha256": "d2340ba62db49345e12127dced3a75d4411cf0c5f4489a86d2791b3ed714030f",
+    "taille": 2366778
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "c35aafbc892b7647aee1be8c091cf91be9767c51ad7e0140cb1c83099dfe929f",
@@ -308,12 +308,12 @@
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "641024f8e0e36f4cd7132dad5e1750f028373dffc6c462671f9c7636273e9c1d",
+    "sha256": "3e1770b728554747373724f9776ade73f3d9f17e6157b1637270d97d64ff87d3",
     "taille": 722
    },
    "Donnees/Auto.lua": {
-    "sha256": "9ea81ca865461d134393f822b29f7e5337d4e738f8e23aa488d72cbd37890624",
-    "taille": 2329921
+    "sha256": "8ca72490a64e263e848c473355fbcfccc07a5d17f9c6f4de15c450f6dc8cc47d",
+    "taille": 2348361
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "4fa0f179861bbe802cbcdbc948b64c3718e0dea6e10e2a228e8e5d60968c7281",
@@ -398,12 +398,12 @@
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "9fab33131b8a9f81094b7ebf909162f5932f9db797fc9690f2ef61c66b5b0270",
+    "sha256": "a393011758b07a29a458e3ea327791b8e05b968ab8054b3549166c14c86cb3b3",
     "taille": 853
    },
    "Donnees/Auto.lua": {
-    "sha256": "bbe1ae9ba6f00ab18123784e0e9c2a620b1530a2a6182dca78e101190652b889",
-    "taille": 3055692
+    "sha256": "63d1454fff17b474403c293ecf802a46af4c389c7daa5d6d5c1b228f516dfbca",
+    "taille": 3079669
    },
    "Donnees/O_desc1.lua": {
     "sha256": "8e9257c0cf4ecd92024bc8f007fbe06e7d47f4138df2969da20fa6c559950652",
@@ -508,12 +508,12 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "8f4ec11539ab8a8de7ba1898b6b9bd07fd4ea92209709448fffa71de3082055a",
+    "sha256": "14183df03f54d056bb47ec189ec8ab50ead7e87268b9f129e9b87eeaa9cf9ba5",
     "taille": 342
    },
    "Donnees/Auto.lua": {
-    "sha256": "231c90d8d1d21b1ecc25fe893f7168d6705d6c498cfaf65e0d1ece61ba4259f8",
-    "taille": 2319462
+    "sha256": "b60f4ae11976ba517838c5db5587de46fb896b29ab5e2847aff30bee0e5f421a",
+    "taille": 2337478
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e408453e7c6ca473e32c236afb0b9c2e680ba750695e2d9978eabc2f8f14d60e",
@@ -530,12 +530,12 @@
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "a2a9ca1555e73d0ced8b6aa275a6c26fade49f5fadf917c0e0ae363291eb75eb",
+    "sha256": "9df2f7d637034ee294bb8f1fa594a5051a251f39f319aaa3ec73ab69d786f29b",
     "taille": 477
    },
    "Donnees/Auto.lua": {
-    "sha256": "966f520d1f557446c06c384cf055dfb4d45392206c3a03098ac88c0a23c42fc9",
-    "taille": 2304404
+    "sha256": "24c885806ecc03bcada41f24bc3b74083019c4a92658210572fefac7b1f8d2cc",
+    "taille": 2322578
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e261894b61c198c7213cbbc1c1f8095b776faaa27e2c0298b9777da52bd0975c",
