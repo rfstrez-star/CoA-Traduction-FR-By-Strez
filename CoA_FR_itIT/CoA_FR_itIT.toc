@@ -2,7 +2,7 @@
 ## Title: CoA Translate by |cff35d0a5Strez|r |cffa0a0a0- Italiano|r
 ## Author: Strez
 ## Notes: Pacchetto italiano per CoA_FR. Lascialo attivo: viene caricato solo se scegli l'italiano.
-## Version: 1.5.4
+## Version: 1.5.5
 ## Dependencies: CoA_FR
 ## LoadOnDemand: 1
 

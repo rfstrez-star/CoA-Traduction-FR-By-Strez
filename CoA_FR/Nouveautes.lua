@@ -2,6 +2,7 @@
 local _, ns = ...
 ns.NOUVEAUTES = {
   frFR = {
+    "1.5.5 : débuts du Nécromancien (journal nécromantique, cercle rituel, Halbert la Canaille), règles Homme de fer et Haut risque, quêtes de Désolace, objets.",
     "1.5.4 : menus déroulants de la carte du monde traduits (continents, zones), nouvelles quêtes du Loch Modan (Brasserie des Frères, passeur du loch, Vieux Carapatte).",
     "1.5.3 : le relevé ne note plus les textes de CoA Codex (relevés plus courts).",
     "1.5.2 : quête des bébés Tête-tonnerre, Fort Cœur-de-l'Air, objets et infobulles.",
@@ -40,6 +41,7 @@ ns.NOUVEAUTES = {
     "Statistiques par catégorie : /coafr stats.",
   },
   deDE = {
+    "1.5.5: Anfänge des Nekromanten (nekromantisches Tagebuch, Ritualkreis), Regeln für Eisenmann und hohes Risiko, Quests in Desolace, Gegenstände.",
     "1.5.4: Auswahlmenüs der Weltkarte übersetzt (Kontinente, Zonen), neue Quests in Loch Modan (Brauerei der Brüder, Fährmann, Der alte Krabbler).",
     "1.5.3: Die Textsammlung erfasst keine Texte aus CoA Codex mehr (kürzere Sammlungen).",
     "1.5.2: Quest der Donnerkopf-Jungtiere, neue Orte, Gegenstände und Tooltips.",
@@ -73,6 +75,7 @@ ns.NOUVEAUTES = {
     "Statistik nach Kategorien: /coafr stats.",
   },
   esES = {
+    "1.5.5: inicios del Nigromante (diario nigromántico, círculo ritual), reglas de Hombre de Hierro y alto riesgo, misiones de Desolace, objetos.",
     "1.5.4: menús desplegables del mapa del mundo traducidos (continentes, zonas), nuevas misiones del Loch Modan (cervecería de los Hermanos, barquero del lago, Viejo Correteos).",
     "1.5.3: el registro ya no anota los textos de CoA Codex (registros más cortos).",
     "1.5.2: misión de las crías de cabeza de trueno, nuevos lugares, objetos y descripciones.",
@@ -105,6 +108,7 @@ ns.NOUVEAUTES = {
     "Estadísticas por categoría: /coafr stats.",
   },
   ruRU = {
+    "1.5.5: начало пути некроманта (некромантский дневник, ритуальный круг, Халберт Негодяй), правила «Железного человека» и высокого риска, задания Пустошей, предметы.",
     "1.5.4: выпадающие меню карты мира переведены (континенты, зоны), новые задания Лок Модана (пивоварня братьев, паромщик, Старый Шустрик).",
     "1.5.3: сбор текстов больше не записывает тексты из CoA Codex (сборы стали короче).",
     "1.5.2: задание с детенышами громоглавов, новые места, предметы и подсказки.",
@@ -137,6 +141,7 @@ ns.NOUVEAUTES = {
     "Статистика по категориям: /coafr stats.",
   },
   itIT = {
+    "1.5.5: inizi del Negromante (diario negromantico, cerchio rituale), regole di Uomo di Ferro e rischio elevato, missioni di Desolanda, oggetti.",
     "1.5.4: menu a tendina della mappa del mondo tradotti (continenti, zone), nuove missioni di Loch Modan (birrificio dei Fratelli, traghettatore, Vecchio Zampettone).",
     "1.5.3: la raccolta non annota più i testi di CoA Codex (raccolte più brevi).",
     "1.5.2: missione dei cuccioli Testatuono, nuovi luoghi, oggetti e descrizioni.",
@@ -170,6 +175,7 @@ ns.NOUVEAUTES = {
     "Statistiche per categoria: /coafr stats.",
   },
   ptBR = {
+    "1.5.5: início do Necromante (diário necromântico, círculo ritual, Halbert, o Canalha), regras de Homem de Ferro e Alto Risco, missões de Desolação, itens.",
     "1.5.4: menus suspensos do mapa-múndi traduzidos (continentes, zonas), novas missões de Loch Modan (cervejaria dos Irmãos, balseiro do lago, Velho Pernudo).",
     "1.5.3: a coleta não registra mais os textos do CoA Codex (coletas mais curtas).",
     "1.5.2: missão dos filhotes Cabeça-de-Trovão, novos lugares, itens e dicas.",

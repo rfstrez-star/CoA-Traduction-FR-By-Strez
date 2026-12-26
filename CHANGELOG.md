@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 1.5.5 — 26/12/2026
+
+- Traductions : débuts du Nécromancien (journal nécromantique, cercle rituel, Halbert la Canaille, ruines de Comté-du-Nord), règles des défis Homme de fer et Haut risque, quêtes de Désolace, cadeaux du Voile d'hiver, objets (14 917 textes en français).
+- Mise à jour dans les cinq autres langues (toutes complètes).
+
 ## 1.5.4 — 26/12/2026
 
 - Carte du monde : les menus déroulants (continents, zones, niveaux) sont traduits, en petite fenêtre comme en plein écran.
