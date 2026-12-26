@@ -1,18 +1,18 @@
 {
- "version": "1.5.4",
- "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/b52b98c4ee42a70c50f0629f77959f92dfb14d68/",
+ "version": "1.5.5",
+ "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/2cca2b69c1ace21059c15e3ebf21d0d53a5b28df/",
  "nouveautes": {
-  "frFR": "1.5.4 : menus déroulants de la carte du monde traduits (continents, zones), nouvelles quêtes du Loch Modan (Brasserie des Frères, passeur du loch, Vieux Carapatte).",
-  "deDE": "1.5.4: Auswahlmenüs der Weltkarte übersetzt (Kontinente, Zonen), neue Quests in Loch Modan (Brauerei der Brüder, Fährmann, Der alte Krabbler).",
-  "esES": "1.5.4: menús desplegables del mapa del mundo traducidos (continentes, zonas), nuevas misiones del Loch Modan (cervecería de los Hermanos, barquero del lago, Viejo Correteos).",
-  "ruRU": "1.5.4: выпадающие меню карты мира переведены (континенты, зоны), новые задания Лок Модана (пивоварня братьев, паромщик, Старый Шустрик).",
-  "itIT": "1.5.4: menu a tendina della mappa del mondo tradotti (continenti, zone), nuove missioni di Loch Modan (birrificio dei Fratelli, traghettatore, Vecchio Zampettone).",
-  "ptBR": "1.5.4: menus suspensos do mapa-múndi traduzidos (continentes, zonas), novas missões de Loch Modan (cervejaria dos Irmãos, balseiro do lago, Velho Pernudo)."
+  "frFR": "1.5.5 : débuts du Nécromancien (journal nécromantique, cercle rituel, Halbert la Canaille), règles Homme de fer et Haut risque, quêtes de Désolace, objets.",
+  "deDE": "1.5.5: Anfänge des Nekromanten (nekromantisches Tagebuch, Ritualkreis), Regeln für Eisenmann und hohes Risiko, Quests in Desolace, Gegenstände.",
+  "esES": "1.5.5: inicios del Nigromante (diario nigromántico, círculo ritual), reglas de Hombre de Hierro y alto riesgo, misiones de Desolace, objetos.",
+  "ruRU": "1.5.5: начало пути некроманта (некромантский дневник, ритуальный круг, Халберт Негодяй), правила «Железного человека» и высокого риска, задания Пустошей, предметы.",
+  "itIT": "1.5.5: inizi del Negromante (diario negromantico, cerchio rituale), regole di Uomo di Ferro e rischio elevato, missioni di Desolanda, oggetti.",
+  "ptBR": "1.5.5: início do Necromante (diário necromântico, círculo ritual, Halbert, o Canalha), regras de Homem de Ferro e Alto Risco, missões de Desolação, itens."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "36a12bdd16fd7ace641a1092d7d542a21d4032c5987bfec6a379329061360d7b",
+    "sha256": "89ea05f10b3f08774d7cd0199fde860f9671f01b51c3574f4ed213042dd72652",
     "taille": 992
    },
    "Commandes.lua": {
@@ -32,8 +32,8 @@
     "taille": 6704
    },
    "Donnees/Auto.lua": {
-    "sha256": "e40c98fc304f8d630023439457a775cc8eca618b20ea2e29145aa57dd8764055",
-    "taille": 2444868
+    "sha256": "562330589821a44a48bd4adb8f1c215882e1f8acdb7ca100bfd7fa7c06bd75bf",
+    "taille": 2472674
    },
    "Donnees/O_desc1.lua": {
     "sha256": "7904af0c4281856c054daa07bd80d416d78759c88749fc49fde358da69e442bd",
@@ -192,11 +192,11 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "92639f1b92e6b840d3a797263964ee7a1221f4f86a065941aea43b4f0b496b67",
-    "taille": 23225
+    "sha256": "8946d5b147fabb7856cfa436979baf8f72dba5b10fc01ab1bb37327f590570b0",
+    "taille": 24320
    },
    "Noyau.lua": {
-    "sha256": "58e9ccc8cd3eb16a9e8e89cd14059f6f772225aa84777b63b852df5011e55737",
+    "sha256": "bd77a3b65b5dd63e1cbccfe8c8e1d1f56b67eeb097a49e94de77177ff5d6b509",
     "taille": 23327
    },
    "Onglets.lua": {
@@ -218,12 +218,12 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "7b601b0eb4c0315c13576e4315ad09ddff157455dd3fd76008194c9bb787aa57",
+    "sha256": "12e540dafce4b6205545e1b5649ee48c74fcb3008f851e105ec30e88faaad5be",
     "taille": 730
    },
    "Donnees/Auto.lua": {
-    "sha256": "d2340ba62db49345e12127dced3a75d4411cf0c5f4489a86d2791b3ed714030f",
-    "taille": 2366778
+    "sha256": "6974aa217f652ef76f1470c3b43900a73b32a875762b168e7121199f73aa9377",
+    "taille": 2394088
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "c35aafbc892b7647aee1be8c091cf91be9767c51ad7e0140cb1c83099dfe929f",
@@ -308,12 +308,12 @@
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "3e1770b728554747373724f9776ade73f3d9f17e6157b1637270d97d64ff87d3",
+    "sha256": "ff156c5d4f4f71ee2cc51e482cfa89536592f0f137892b612e78058715bfc5d5",
     "taille": 722
    },
    "Donnees/Auto.lua": {
-    "sha256": "8ca72490a64e263e848c473355fbcfccc07a5d17f9c6f4de15c450f6dc8cc47d",
-    "taille": 2348361
+    "sha256": "507a2476daf1c4a0d4b34f3f72df425c3824aeedbb0105faf9cce41201a1be55",
+    "taille": 2374928
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "4fa0f179861bbe802cbcdbc948b64c3718e0dea6e10e2a228e8e5d60968c7281",
@@ -398,12 +398,12 @@
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "a393011758b07a29a458e3ea327791b8e05b968ab8054b3549166c14c86cb3b3",
+    "sha256": "7b779175a725e395b94224fd35a1005895b34f5bcd10278a13d78cfa44da3f90",
     "taille": 853
    },
    "Donnees/Auto.lua": {
-    "sha256": "63d1454fff17b474403c293ecf802a46af4c389c7daa5d6d5c1b228f516dfbca",
-    "taille": 3079669
+    "sha256": "d67e8be3143795dcbe2b38e20b56d550a40de0bb987fd2b5eab7cb82dbd8f510",
+    "taille": 3115326
    },
    "Donnees/O_desc1.lua": {
     "sha256": "8e9257c0cf4ecd92024bc8f007fbe06e7d47f4138df2969da20fa6c559950652",
@@ -508,12 +508,12 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "14183df03f54d056bb47ec189ec8ab50ead7e87268b9f129e9b87eeaa9cf9ba5",
+    "sha256": "3b1f699250fd5c7939dee864038c61cc82c6d2b701029d3531adf1699883492a",
     "taille": 342
    },
    "Donnees/Auto.lua": {
-    "sha256": "b60f4ae11976ba517838c5db5587de46fb896b29ab5e2847aff30bee0e5f421a",
-    "taille": 2337478
+    "sha256": "b7bc33e0fd22e1cbc6bb39e11a796ac7c2001269c3f676cc8853aa2bcbc194ed",
+    "taille": 2364206
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e408453e7c6ca473e32c236afb0b9c2e680ba750695e2d9978eabc2f8f14d60e",
@@ -530,12 +530,12 @@
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "9df2f7d637034ee294bb8f1fa594a5051a251f39f319aaa3ec73ab69d786f29b",
+    "sha256": "9b935074e896178dd1baf6f471b59cb75500c265e3f743df7445f6d5b22c0cc8",
     "taille": 477
    },
    "Donnees/Auto.lua": {
-    "sha256": "24c885806ecc03bcada41f24bc3b74083019c4a92658210572fefac7b1f8d2cc",
-    "taille": 2322578
+    "sha256": "9238fdcd4ccd9037193e3a0cadb47c03f793df764aad1ce7b11e42a1616f7f83",
+    "taille": 2349164
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e261894b61c198c7213cbbc1c1f8095b776faaa27e2c0298b9777da52bd0975c",
