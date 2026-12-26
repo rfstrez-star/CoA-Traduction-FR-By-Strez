@@ -1,6 +1,6 @@
 {
- "version": "1.5.5",
- "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/2cca2b69c1ace21059c15e3ebf21d0d53a5b28df/",
+ "version": "1.5.6",
+ "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/629906a2332de744ce8eae487c375db327181c12/",
  "nouveautes": {
   "frFR": "1.5.5 : débuts du Nécromancien (journal nécromantique, cercle rituel, Halbert la Canaille), règles Homme de fer et Haut risque, quêtes de Désolace, objets.",
   "deDE": "1.5.5: Anfänge des Nekromanten (nekromantisches Tagebuch, Ritualkreis), Regeln für Eisenmann und hohes Risiko, Quests in Desolace, Gegenstände.",
@@ -12,8 +12,8 @@
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "89ea05f10b3f08774d7cd0199fde860f9671f01b51c3574f4ed213042dd72652",
-    "taille": 992
+    "sha256": "f1dd67295e26a08bed26a334928175f792efd9c6a42478dd317c4649e10209bf",
+    "taille": 1006
    },
    "Commandes.lua": {
     "sha256": "6bcdb8b3a8917a7d6c88b33babad5a37f4e6286e7a97d9c52a1d5830253f286d",
@@ -28,12 +28,12 @@
     "taille": 2853
    },
    "Discussion.lua": {
-    "sha256": "e65b25740811f04e97f48bb98cd303e4c048855e3310991401afe6882e792c91",
-    "taille": 6704
+    "sha256": "d5e34af69c8d5e6b5600e4a9248c789f77b3b680fff2771dfe2330303e76d413",
+    "taille": 6926
    },
    "Donnees/Auto.lua": {
-    "sha256": "562330589821a44a48bd4adb8f1c215882e1f8acdb7ca100bfd7fa7c06bd75bf",
-    "taille": 2472674
+    "sha256": "58448b2302a641f1fbfafbd1f55fb2ee1add641aaf46d275e26dd8380f5f2064",
+    "taille": 2483292
    },
    "Donnees/O_desc1.lua": {
     "sha256": "7904af0c4281856c054daa07bd80d416d78759c88749fc49fde358da69e442bd",
@@ -131,6 +131,10 @@
     "sha256": "d9d89e9b5e88a819ccdb83691368e76484a49208b13a00666ce41b0dcaafa4db",
     "taille": 13504
    },
+   "Flottants.lua": {
+    "sha256": "06e6db44536b1916732a506bb7acf65bf10a25e71e468421551b08aaf3069628",
+    "taille": 5244
+   },
    "HautsFaits.lua": {
     "sha256": "728631c3db7b63e20a331cddf3b2130ff9fa01c436f82ffbb7733a81ffa6b300",
     "taille": 1956
@@ -196,12 +200,12 @@
     "taille": 24320
    },
    "Noyau.lua": {
-    "sha256": "bd77a3b65b5dd63e1cbccfe8c8e1d1f56b67eeb097a49e94de77177ff5d6b509",
+    "sha256": "972468055d0b31af7db167260125d3e9ad86e632b68aaf7596cfce9020cff8ed",
     "taille": 23327
    },
    "Onglets.lua": {
-    "sha256": "350a4de6a465416b4ac1c717901a426ab59dcba521e21f4f1c3c68e83b98a346",
-    "taille": 83263
+    "sha256": "d7eefa399b41074ef9d79b861bf6d00ff2a9e42d081498b39fab7ab76010520f",
+    "taille": 84071
    },
    "Partage.lua": {
     "sha256": "f10b367ab27ef028c20e62f3950afce8e56b450814b6be9644f102753c618cc2",
@@ -218,12 +222,12 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "12e540dafce4b6205545e1b5649ee48c74fcb3008f851e105ec30e88faaad5be",
+    "sha256": "0f6572119f3faf83ed0ea97aaf512c595585105aaadd2a1c17867170c4a3ff8f",
     "taille": 730
    },
    "Donnees/Auto.lua": {
-    "sha256": "6974aa217f652ef76f1470c3b43900a73b32a875762b168e7121199f73aa9377",
-    "taille": 2394088
+    "sha256": "c62c92b448819926fa806e1940b044c8dea6138bbda522671b9433cad583783f",
+    "taille": 2404269
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "c35aafbc892b7647aee1be8c091cf91be9767c51ad7e0140cb1c83099dfe929f",
@@ -308,12 +312,12 @@
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "ff156c5d4f4f71ee2cc51e482cfa89536592f0f137892b612e78058715bfc5d5",
+    "sha256": "1e6b556b7a75c6aeaa0f2cb28ae441980f4be2d740a050f65e9f1fca1f987a6e",
     "taille": 722
    },
    "Donnees/Auto.lua": {
-    "sha256": "507a2476daf1c4a0d4b34f3f72df425c3824aeedbb0105faf9cce41201a1be55",
-    "taille": 2374928
+    "sha256": "991a4195e7fb804f2cfce4b615e2ec6732c5582ec9d549ea0e244c9f6b4981ab",
+    "taille": 2385028
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "4fa0f179861bbe802cbcdbc948b64c3718e0dea6e10e2a228e8e5d60968c7281",
@@ -398,12 +402,12 @@
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "7b779175a725e395b94224fd35a1005895b34f5bcd10278a13d78cfa44da3f90",
+    "sha256": "27345dee05c774de94ebaefc089108dae4ddcdb98b2074814a8de36391a43472",
     "taille": 853
    },
    "Donnees/Auto.lua": {
-    "sha256": "d67e8be3143795dcbe2b38e20b56d550a40de0bb987fd2b5eab7cb82dbd8f510",
-    "taille": 3115326
+    "sha256": "bda45faf90cb3f4b1c70e2e8e805a27df57c3d66c5fc547fc485a7326bb8d1e7",
+    "taille": 3128676
    },
    "Donnees/O_desc1.lua": {
     "sha256": "8e9257c0cf4ecd92024bc8f007fbe06e7d47f4138df2969da20fa6c559950652",
@@ -508,12 +512,12 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "3b1f699250fd5c7939dee864038c61cc82c6d2b701029d3531adf1699883492a",
+    "sha256": "61280c5a82e67a2a3eecec97630eecdf33d905dc3ba9c27e09cf28e8cf71ce2a",
     "taille": 342
    },
    "Donnees/Auto.lua": {
-    "sha256": "b7bc33e0fd22e1cbc6bb39e11a796ac7c2001269c3f676cc8853aa2bcbc194ed",
-    "taille": 2364206
+    "sha256": "3c9bb5e2a40a77831f85e36a9f2e74d614c8aa3bc87dda6b76fbd1ae458f224e",
+    "taille": 2374290
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e408453e7c6ca473e32c236afb0b9c2e680ba750695e2d9978eabc2f8f14d60e",
@@ -530,12 +534,12 @@
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "9b935074e896178dd1baf6f471b59cb75500c265e3f743df7445f6d5b22c0cc8",
+    "sha256": "974e25a0adf16d25ed31931849afb61700b9f20a23b930a511d395e0d168dea8",
     "taille": 477
    },
    "Donnees/Auto.lua": {
-    "sha256": "9238fdcd4ccd9037193e3a0cadb47c03f793df764aad1ce7b11e42a1616f7f83",
-    "taille": 2349164
+    "sha256": "ca36bdbd40431c79724c9bd5f6053190e0e8d30e4b8b2df8e78e250bc80b7b34",
+    "taille": 2359218
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e261894b61c198c7213cbbc1c1f8095b776faaa27e2c0298b9777da52bd0975c",
