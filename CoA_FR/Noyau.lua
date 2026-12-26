@@ -4,7 +4,7 @@
 local _, ns = ...
 CoAFR = ns
 
-ns.VERSION = "1.5.8"
+ns.VERSION = "1.5.9"
 ns.DATE = "2026-12-26"     -- date de la derniere mise a jour (AAAA-MM-JJ)
 ns.MAX_RELEVE = 20000
 ns.textes = {}     -- [categorie][cle anglaise] = francais
@@ -595,8 +595,23 @@ cadre:SetScript("OnEvent", function(_, evenement, arg1)
     local bas = IsAltKeyDown() and true or false
     if bas ~= altBas then
       altBas = bas
+      ns.altAnglais = bas
       ns.Proteger(ns.MontrerAnglais)(bas)
     end
+  end
+end)
+-- ALT relache hors du jeu (Alt+Tab) : le jeu ne le signale pas. Tant que l'anglais
+-- est affiche, on verifie la touche et on remet la traduction des qu'elle est lachee.
+local veille = 0
+cadre:SetScript("OnUpdate", function(_, ecoule)
+  if not altBas then return end
+  veille = veille + ecoule
+  if veille < 0.2 then return end
+  veille = 0
+  if not IsAltKeyDown() then
+    altBas = false
+    ns.altAnglais = false
+    ns.Proteger(ns.MontrerAnglais)(false)
   end
 end)
 

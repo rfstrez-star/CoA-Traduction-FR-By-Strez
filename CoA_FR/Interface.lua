@@ -238,7 +238,9 @@ local function sorteDeTexte(texte)
 end
 
 local function ecrit(texte)
-  if occupe or not ns.reglages.actif then return end
+  -- ALT maintenu (anglais affiche expres) : on ne touche a rien et surtout on ne
+  -- retient pas ces textes comme « intraduisibles », sinon ils resteraient anglais.
+  if occupe or not ns.reglages.actif or ns.suspendu or ns.altAnglais then return end
   local t = texte:GetText()
   if not t or connus[t] or ns.poses[t] or not t:find("%a") then return end
   -- En combat, les comptes a rebours changent sans arret : on les laisse.

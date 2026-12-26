@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 1.5.9 — 26/12/2026
+
+- Correction : pendant qu'ALT était maintenu (anglais affiché), les textes réécrits par le jeu étaient retenus à tort comme intraduisibles et restaient ensuite en anglais (carte du monde, menus…). Ce n'est plus le cas.
+- Alt+Tab : si ALT est relâché hors du jeu, l'addon le remarque tout seul et remet la traduction.
+
 ## 1.5.8 — 26/12/2026
 
 - Traductions : collection d'objets cosmétiques (noms des objets, montures, familiers et ensembles, lieux d'obtention), objectifs de quête, bretzels des Fer-Noir (15 260 textes en français), dans les six langues.
