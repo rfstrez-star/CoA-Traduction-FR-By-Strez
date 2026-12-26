@@ -1,5 +1,12 @@
 # Historique des versions
 
+## 1.5.6 — 26/12/2026
+
+- Collection d'objets cosmétiques : le menu « Filtrer » et ses sous-menus sont traduits. Plus généralement, les menus déroulants ouverts depuis les fenêtres du jeu sont traduits, et leurs entrées inconnues sont notées dans le relevé.
+- Textes affichés pendant le jeu : suffixes des nombres flottants et du journal de combat (« (2 absorbés) », « (3 bloqués) »…), mots du texte de combat (Esquive, Parade, Rate…), messages d'erreur rouges, alertes et emotes de boss au centre de l'écran.
+- Discussion : le nom du champ de bataille de l'annonce JcJ est traduit même en couleur.
+- Traductions : Strangleronce (mercenaires de Krazzle, icône de Barbe-de-fer), objets et PNJ (15 036 textes en français), dans les six langues.
+
 ## 1.5.5 — 26/12/2026
 
 - Traductions : débuts du Nécromancien (journal nécromantique, cercle rituel, Halbert la Canaille, ruines de Comté-du-Nord), règles des défis Homme de fer et Haut risque, quêtes de Désolace, cadeaux du Voile d'hiver, objets (14 917 textes en français).

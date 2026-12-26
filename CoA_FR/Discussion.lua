@@ -117,9 +117,12 @@ function ns.TraduireAnnonce(message)
   local reste = message:sub(b + 1):gsub("^([^:]*:%s*)(.-)(%s+%-%-%s+)", function(debut, nom, sep)
     local avant = ns.muet
     ns.muet = true
-    local fr = ns.Traduire(nom, "zone") or ns.Traduire(nom, "interface") or nom
+    -- Le nom peut etre precede d'une couleur (« |cffffff00Random Battleground »).
+    local couleur, texte = nom:match("^(|c%x%x%x%x%x%x%x%x)(.*)$")
+    if not couleur then couleur, texte = "", nom end
+    local fr = ns.Traduire(texte, "zone") or ns.Traduire(texte, "interface") or texte
     ns.muet = avant
-    return debut .. fr .. sep
+    return debut .. couleur .. fr .. sep
   end)
   return message:sub(1, a - 1) .. ns.T("Annonce JcJ") .. reste
 end

@@ -579,8 +579,26 @@ local function menuDiscussion(cadre)
   for _, m in ipairs(MENUS) do if nom:find(m) then return true end end
 end
 
+-- Menu ouvert depuis une fenetre du jeu (collection d'objets cosmetiques, filtres…) :
+-- le bouton du menu est rattache a l'interface sans passer par un cadre exclu.
+local function menuDuJeu(cadre)
+  local f, racine = cadre, nil
+  for _ = 1, 20 do
+    if f == UIParent then return racine ~= nil end
+    if type(f) ~= "table" or not f.GetParent then return false end
+    if f.GetObjectType and ns.SorteDeCadre(f) == "exclu" then return false end
+    racine, f = f, f:GetParent()
+  end
+  return false
+end
+
 local function menu(niveau, _, cadre)
-  if not (ns.reglages and ns.reglages.actif) or not menuDiscussion(cadre) then return end
+  if not (ns.reglages and ns.reglages.actif) then return end
+  local jeu = false
+  if not menuDiscussion(cadre) then
+    jeu = menuDuJeu(cadre)
+    if not jeu then return end
+  end
   niveau = niveau or 1
   local liste = _G["DropDownList" .. niveau]
   if not liste or not liste:IsShown() then return end
@@ -590,7 +608,10 @@ local function menu(niveau, _, cadre)
     if not bouton or not bouton:IsShown() then break end
     local texte = _G[bouton:GetName() .. "NormalText"]
     local t = texte and traduction(texte:GetText())
-    if t and t ~= texte:GetText() then texte:SetText(t); change = true end
+    if t and t ~= texte:GetText() then texte:SetText(t); change = true
+    elseif jeu and not t and texte and type(texte:GetText()) == "string" and not ns.poses[texte:GetText()] then
+      ns.Noter("interface", texte:GetText())   -- texte du menu a traduire au prochain releve
+    end
     if texte then
       local l = texte:GetWidth() + 40
       if bouton.hasArrow or bouton.hasColorSwatch then l = l + 10 end
