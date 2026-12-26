@@ -1,18 +1,18 @@
 {
- "version": "1.5.6",
- "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/8751c9d4a1b05fdaa11bbfee26641a808361a490/",
+ "version": "1.5.7",
+ "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/104ffbf1d89f387304bfa5061654465f211643ba/",
  "nouveautes": {
-  "frFR": "1.5.6 : menus de la collection d'objets cosmétiques traduits, textes affichés pendant le jeu traduits (« (2 absorbés) », Esquive, Parade, erreurs rouges, alertes au centre), annonce JcJ, Strangleronce et objets.",
-  "deDE": "1.5.6: Menüs der Kosmetiksammlung übersetzt, Texte während des Spiels übersetzt (« (2 absorbiert) », Ausweichen, Parieren, rote Fehlermeldungen, Warnungen in der Bildschirmmitte), Schlingendorntal und Gegenstände.",
-  "esES": "1.5.6: menús de la colección de objetos cosméticos traducidos, textos que aparecen al jugar traducidos (« (2 absorbido) », Esquivar, Parar, errores rojos, avisos en el centro), Vega de Tuercespina y objetos.",
-  "ruRU": "1.5.6: переведены меню коллекции косметики и тексты, появляющиеся во время игры (« (2 поглощено) », уклонение, парирование, красные ошибки, предупреждения в центре экрана), Тернистая долина и предметы.",
-  "itIT": "1.5.6: menu della collezione di oggetti cosmetici tradotti, testi che compaiono durante il gioco tradotti (« (2 assorbiti) », Schivata, Parata, errori rossi, avvisi al centro), Rovotorto e oggetti.",
-  "ptBR": "1.5.6: menus da coleção de itens cosméticos traduzidos, textos que aparecem durante o jogo traduzidos (« (2 absorvido) », Esquiva, Aparo, erros vermelhos, alertas no centro), Selva do Espinhaço e itens."
+  "frFR": "1.5.7 : boîte aux lettres (boutons de Postal Ouvrir, Retour, Tout ouvrir ; durées « 29 jours »), en-tête « Objectifs » du suivi des quêtes.",
+  "deDE": "1.5.7: Briefkasten (Postal-Schaltflächen, Restlaufzeit « 29 Tage »), Überschrift « Ziele » der Questverfolgung.",
+  "esES": "1.5.7: buzón (botones de Postal, duración « 29 días »), encabezado « Objetivos » del seguimiento de misiones.",
+  "ruRU": "1.5.7: почтовый ящик (кнопки Postal, срок « 29 дн. »), заголовок « Задачи » в списке отслеживания заданий.",
+  "itIT": "1.5.7: cassetta postale (pulsanti di Postal, durata « 29 giorni »), intestazione « Obiettivi » del tracciamento missioni.",
+  "ptBR": "1.5.7: caixa de correio (botões do Postal, duração « 29 dias »), cabeçalho « Objetivos » do rastreamento de missões."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "f1dd67295e26a08bed26a334928175f792efd9c6a42478dd317c4649e10209bf",
+    "sha256": "fc40e8d4948540271d0544ca0ca29c16d78fb193ba3c7222061f49d87b0098bc",
     "taille": 1006
    },
    "Commandes.lua": {
@@ -32,8 +32,8 @@
     "taille": 6926
    },
    "Donnees/Auto.lua": {
-    "sha256": "58448b2302a641f1fbfafbd1f55fb2ee1add641aaf46d275e26dd8380f5f2064",
-    "taille": 2483292
+    "sha256": "340353a62834814667a7de95feea0239137783ec5ee25bee4d4917f652dc29db",
+    "taille": 2483456
    },
    "Donnees/O_desc1.lua": {
     "sha256": "7904af0c4281856c054daa07bd80d416d78759c88749fc49fde358da69e442bd",
@@ -144,8 +144,8 @@
     "taille": 11159
    },
    "Interface.lua": {
-    "sha256": "5ea1009cdc27ca812c69c61e0ba937ee6f2ab3762f2e45dd78587f7b50bfcc78",
-    "taille": 14479
+    "sha256": "6077374c54003bd903f946f14b3cd1e333cdcc6d61db11159da1b4ec7dbdf4b7",
+    "taille": 14653
    },
    "Media/buffs.tga": {
     "sha256": "4f2d74318eaadbf64e040b61076b2f2cd696267f8875ac895dbd1db27a1e260c",
@@ -196,11 +196,11 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "253e477687d0ebe510614ddb894bf8eef02f37eb8a4bd8837e8f353d2a4287ec",
-    "taille": 25781
+    "sha256": "efa3e70b0765f0b3d62620cf2031f957982a1235fefbf509208899db2af6774e",
+    "taille": 26634
    },
    "Noyau.lua": {
-    "sha256": "972468055d0b31af7db167260125d3e9ad86e632b68aaf7596cfce9020cff8ed",
+    "sha256": "a81529c893171ff27b52c0ccfe5b7dfebc3901ffae57e164493b5a2126e81c6c",
     "taille": 23327
    },
    "Onglets.lua": {
@@ -212,8 +212,8 @@
     "taille": 13400
    },
    "Quetes.lua": {
-    "sha256": "321c5b562e913f2081775873f19cf89a2e70ed380fda4a6e3d4dee9f4624ec8a",
-    "taille": 6776
+    "sha256": "984bc50ce64d627def8230b4967e3f3543f32081a9c8588963675cef2eefb71e",
+    "taille": 6892
    },
    "Strez.lua": {
     "sha256": "d6391cca940a6f45396e2ac48e8212ca0d2dd5423d73fc8fef0a6d9f47a20797",
@@ -222,12 +222,12 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "0f6572119f3faf83ed0ea97aaf512c595585105aaadd2a1c17867170c4a3ff8f",
+    "sha256": "e2f4dc3e33ae17231166345a77b108e41e56d79b3307dc73414d65f2a92258d6",
     "taille": 730
    },
    "Donnees/Auto.lua": {
-    "sha256": "c62c92b448819926fa806e1940b044c8dea6138bbda522671b9433cad583783f",
-    "taille": 2404269
+    "sha256": "4eae9e90e50249ce8e59299a1099778a455e18a0aabe8e1bf24e94a5db27f360",
+    "taille": 2404425
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "c35aafbc892b7647aee1be8c091cf91be9767c51ad7e0140cb1c83099dfe929f",
@@ -312,12 +312,12 @@
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "1e6b556b7a75c6aeaa0f2cb28ae441980f4be2d740a050f65e9f1fca1f987a6e",
+    "sha256": "64c2b4276a385a5f96034d79f71c74af16992520a27d786ab596c53105f76dc5",
     "taille": 722
    },
    "Donnees/Auto.lua": {
-    "sha256": "991a4195e7fb804f2cfce4b615e2ec6732c5582ec9d549ea0e244c9f6b4981ab",
-    "taille": 2385028
+    "sha256": "71ca71c90844a63fd8acf7d353ec5c9e8c4ba5e927f0bceb7f1e7cb4b76360fb",
+    "taille": 2385190
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "4fa0f179861bbe802cbcdbc948b64c3718e0dea6e10e2a228e8e5d60968c7281",
@@ -402,12 +402,12 @@
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "27345dee05c774de94ebaefc089108dae4ddcdb98b2074814a8de36391a43472",
+    "sha256": "09567098e0c8e6d6a6af259631bf2653e95ac03d151cc9bd9882da7379c30721",
     "taille": 853
    },
    "Donnees/Auto.lua": {
-    "sha256": "bda45faf90cb3f4b1c70e2e8e805a27df57c3d66c5fc547fc485a7326bb8d1e7",
-    "taille": 3128676
+    "sha256": "7ddde61d62d4bfc9f16fe6c5e90ec2a5c0e8b1791a9a4b6a5583ad162a9cfda7",
+    "taille": 3128850
    },
    "Donnees/O_desc1.lua": {
     "sha256": "8e9257c0cf4ecd92024bc8f007fbe06e7d47f4138df2969da20fa6c559950652",
@@ -512,12 +512,12 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "61280c5a82e67a2a3eecec97630eecdf33d905dc3ba9c27e09cf28e8cf71ce2a",
+    "sha256": "bf2bdf6eba6e69fe57f54bd1d60154d059eb8964f07bb4f494da85f1f3386dc6",
     "taille": 342
    },
    "Donnees/Auto.lua": {
-    "sha256": "3c9bb5e2a40a77831f85e36a9f2e74d614c8aa3bc87dda6b76fbd1ae458f224e",
-    "taille": 2374290
+    "sha256": "6d880afd8111db25eabf905c31f2731d479963913d5bd438d3a8351a58942939",
+    "taille": 2374453
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e408453e7c6ca473e32c236afb0b9c2e680ba750695e2d9978eabc2f8f14d60e",
@@ -534,12 +534,12 @@
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "974e25a0adf16d25ed31931849afb61700b9f20a23b930a511d395e0d168dea8",
+    "sha256": "12f78f557144ca93d277818efb089bc6925ff46cd5bc126226af2ae9513d18c0",
     "taille": 477
    },
    "Donnees/Auto.lua": {
-    "sha256": "ca36bdbd40431c79724c9bd5f6053190e0e8d30e4b8b2df8e78e250bc80b7b34",
-    "taille": 2359218
+    "sha256": "5174fe2a698984ec8fdb14b30aec213f3aff2033608deed2928deb4efd52ae15",
+    "taille": 2359378
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e261894b61c198c7213cbbc1c1f8095b776faaa27e2c0298b9777da52bd0975c",
