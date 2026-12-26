@@ -1,19 +1,19 @@
 {
- "version": "1.5.9",
- "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/323a5a49ec4fe308dae03251506fdea59258dee6/",
+ "version": "1.5.10",
+ "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/fbe49ff94951cab2f07270eedb86c05f5c1f12e2/",
  "nouveautes": {
-  "frFR": "1.5.9 : correction : après avoir maintenu ALT ou fait Alt+Tab, certains textes (carte du monde…) restaient en anglais. Tout se retraduit maintenant dès qu'ALT est relâché.",
-  "deDE": "1.5.9: Fehlerbehebung: Nach dem Halten von ALT oder Alt+Tab blieben manche Texte (Weltkarte…) auf Englisch. Jetzt wird alles wieder übersetzt, sobald ALT losgelassen wird.",
-  "esES": "1.5.9: corrección: tras mantener ALT o usar Alt+Tab, algunos textos (mapa del mundo…) se quedaban en inglés. Ahora todo vuelve a traducirse al soltar ALT.",
-  "ruRU": "1.5.9: исправление: после удержания ALT или Alt+Tab некоторые тексты (карта мира…) оставались на английском. Теперь всё снова переводится, как только ALT отпущен.",
-  "itIT": "1.5.9: correzione: dopo aver tenuto premuto ALT o usato Alt+Tab, alcuni testi (mappa del mondo…) restavano in inglese. Ora tutto torna tradotto appena si rilascia ALT.",
-  "ptBR": "1.5.9: correção: depois de segurar ALT ou usar Alt+Tab, alguns textos (mapa-múndi…) ficavam em inglês. Agora tudo volta a ser traduzido assim que ALT é solto."
+  "frFR": "1.5.10 : la carte du monde en plein écran est de nouveau traduite (titre, continents, zones survolées). Annonces de champ de bataille : saisons (Hiver…) et « Commencé ! » traduits.",
+  "deDE": "1.5.10: Die Weltkarte im Vollbild wird wieder übersetzt (Titel, Kontinente, Zonen beim Überfahren). Schlachtfeld-Ansagen: Jahreszeiten (Winter…) und „Gestartet!“ übersetzt.",
+  "esES": "1.5.10: el mapa del mundo a pantalla completa vuelve a estar traducido (título, continentes, zonas al pasar el ratón). Avisos de campo de batalla: estaciones (Invierno…) y «¡Ha comenzado!» traducidos.",
+  "ruRU": "1.5.10: карта мира в полноэкранном режиме снова переведена (заголовок, континенты, зоны при наведении). Объявления полей боя: сезоны (Зима…) и «Началось!» переведены.",
+  "itIT": "1.5.10: la mappa del mondo a schermo intero è di nuovo tradotta (titolo, continenti, zone al passaggio del mouse). Annunci dei campi di battaglia: stagioni (Inverno…) e «Iniziato!» tradotti.",
+  "ptBR": "1.5.10: o mapa-múndi em tela cheia voltou a ser traduzido (título, continentes, zonas ao passar o mouse). Avisos de campo de batalha: estações (Inverno…) e «Começou!» traduzidos."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "7bd7083b340fb1ba021878055fc5984481b513cf3b2bb7e152574e1e67b68309",
-    "taille": 1006
+    "sha256": "3fe953f80b3da1aa209f65ab3ad6ba0bcc1eb8806ec367580de8d4b0c61acdd1",
+    "taille": 1007
    },
    "Commandes.lua": {
     "sha256": "6bcdb8b3a8917a7d6c88b33babad5a37f4e6286e7a97d9c52a1d5830253f286d",
@@ -28,8 +28,8 @@
     "taille": 2853
    },
    "Discussion.lua": {
-    "sha256": "d5e34af69c8d5e6b5600e4a9248c789f77b3b680fff2771dfe2330303e76d413",
-    "taille": 6926
+    "sha256": "8fc80d137a04803ad158778b0299d0942433b6103cf8f527b1ca9a20d900cb44",
+    "taille": 7573
    },
    "Donnees/Auto.lua": {
     "sha256": "82d312107eb430917a475f84c17569c59d7039a033b386128515688163e7fece",
@@ -144,8 +144,8 @@
     "taille": 11159
    },
    "Interface.lua": {
-    "sha256": "fc0186c87f8086c93121da230c9920ae6576e1e0e9cf03ee6f18b97258e99531",
-    "taille": 14854
+    "sha256": "47cecb8e9f844c67904ccb7c44002cf6487d0b9240b828b0b2d7debd5b4cda17",
+    "taille": 15317
    },
    "Media/buffs.tga": {
     "sha256": "4f2d74318eaadbf64e040b61076b2f2cd696267f8875ac895dbd1db27a1e260c",
@@ -196,12 +196,12 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "811f4ddd3d2ee81c4323e5dc0e0838b57ec92e8aeaa102a38f6d7b0056f775c1",
-    "taille": 28871
+    "sha256": "d2e18556e8bc501ac3925d8a286187713f0a69e7ddedd88d710ffb1fb44aeac7",
+    "taille": 30172
    },
    "Noyau.lua": {
-    "sha256": "69776470884042e553d35ad5400be5c32ef8060674ba2471e637b6462d0feca0",
-    "taille": 23822
+    "sha256": "cf4e1aab896b83a264a15a55e9a642747b7ab173e3810e738162f54554d6ab4c",
+    "taille": 23823
    },
    "Onglets.lua": {
     "sha256": "d7eefa399b41074ef9d79b861bf6d00ff2a9e42d081498b39fab7ab76010520f",
@@ -222,8 +222,8 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "3cadd7e7c814f427f0eb259794755543cd6b6d3a4fa78d5b862d2b24315f55ac",
-    "taille": 730
+    "sha256": "7f9087ec6d7e6746adb86ca82bcb861a47e79c5c904d15e336a6ef11d2c3cc42",
+    "taille": 731
    },
    "Donnees/Auto.lua": {
     "sha256": "f89df1b4c68bd5ceb86335f1c053c66f17edd9423a7f1cf215d50e00c6f00a70",
@@ -306,14 +306,14 @@
     "taille": 841062
    },
    "Langue.lua": {
-    "sha256": "6750c61475e2c3795231d20d6074088515a831bd510605bf0082465c10d82ee7",
-    "taille": 148874
+    "sha256": "188768c4c438b2eaca2d98e35adfcc0302e2d3ad726c497e7ecea3a41eb64e06",
+    "taille": 149003
    }
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "a5cd85f7c8cf9fd9f5f4cb37c2727a06333780bb523691def40eeff16fb707f3",
-    "taille": 722
+    "sha256": "a7791dad40a750f10984cdd78f3c0bc8a6ff46d633a5bbf23217164e7b4a6095",
+    "taille": 723
    },
    "Donnees/Auto.lua": {
     "sha256": "52fe6a707a1f676f9442c38c2478291c9674933523b4e4bc7593f2da6f0dd8af",
@@ -396,14 +396,14 @@
     "taille": 839515
    },
    "Langue.lua": {
-    "sha256": "435e0cc168491ff257ce6ac8ab2d764fcd4b5f43c368be5e4a36ada656e969da",
-    "taille": 140424
+    "sha256": "4fce73d938832d493e1249505417fec8bedaeeaef354927532e23e281c010c9d",
+    "taille": 140560
    }
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "24dc1d88f9ccd16e9825673884d4b4c21ffb4544abe4ffc6b65b9964856fb6ad",
-    "taille": 853
+    "sha256": "166ba5a80cc93f4ad5b129136597af8a5f69ff82ae5c678741d708df694cb494",
+    "taille": 854
    },
    "Donnees/Auto.lua": {
     "sha256": "0cfba40018c2bd5aeadfc0fdf18ce22d66b0deec56ae046cad2bb1d0cd09388e",
@@ -498,8 +498,8 @@
     "taille": 1155285
    },
    "Langue.lua": {
-    "sha256": "2b06bc1be4b66ab7f81abe93104ce33255f60e6936aaeae995580c59e870ecf2",
-    "taille": 195161
+    "sha256": "ba08d8055a3a1e688a9ddd3725f9956edf30b9b44eee98e30570c04c97c04efd",
+    "taille": 195306
    },
    "Polices/DejaVuSansCondensed.ttf": {
     "sha256": "8b4d7f13947aa922594024f078cc9e89e8aa1ae6172150cbfe83f234be4f8985",
@@ -512,8 +512,8 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "b9975212531a89e44675f138cce2d16239ee65ee055609c254f7fee6afa3ad5c",
-    "taille": 342
+    "sha256": "e79f8c5b29778fb04e5edc8bfe0a780d11e70030a981160c4ad30b1003244f2e",
+    "taille": 343
    },
    "Donnees/Auto.lua": {
     "sha256": "8cbc14b80a9bb404781163832ce0939be38285aff249319f91f54a4b2b5df78d",
@@ -528,14 +528,14 @@
     "taille": 833626
    },
    "Langue.lua": {
-    "sha256": "d09d9635bda15c9ff68c97cbcf37101fa8456b42b4902c60f7ddab5a10ad4263",
-    "taille": 141612
+    "sha256": "caaab9dd92d72d90ec30aa71ded4f940dbb2ffca7955be9f5ed0c6d081d79364",
+    "taille": 141742
    }
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "c20f9d4e09ea03c3c49a86d5c3c65a41a867a1838cf32d7cae595fc3a0d8c37a",
-    "taille": 477
+    "sha256": "281b74cf945c34e990830b273e0b7d0c6780c038567c09984d30e75f52d1419b",
+    "taille": 478
    },
    "Donnees/Auto.lua": {
     "sha256": "56f72277e5a8d5b36ad9cc9192375de2c6aa1955868167e7a5eb1b616df1a7ea",
@@ -574,8 +574,8 @@
     "taille": 815304
    },
    "Langue.lua": {
-    "sha256": "a9c6ae2f710ed9570671b0e966f61e777048c09ceba35374a55e28858f1ffad4",
-    "taille": 141578
+    "sha256": "08a98ed96524a526a892a6df1d63dea36b0882e77c0f7ffe3200b7ddba2da8d2",
+    "taille": 141707
    }
   }
  },
