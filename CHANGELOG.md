@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 1.5.4 — 26/12/2026
+
+- Carte du monde : les menus déroulants (continents, zones, niveaux) sont traduits, en petite fenêtre comme en plein écran.
+- Traductions : nouvelles quêtes du Loch Modan (Brasserie des Frères, passeur du loch, Vieux Carapatte, dynamite dans le loch, ogres voleurs de bière), PNJ et objets (14 708 textes en français).
+- Mise à jour dans les cinq autres langues (toutes complètes).
+
 ## 1.5.3 — 25/12/2026
 
 - Relevé : les textes affichés par CoA Codex (ses fenêtres et les infobulles ouvertes depuis lui) ne sont plus notés. Les relevés envoyés sont beaucoup plus courts.

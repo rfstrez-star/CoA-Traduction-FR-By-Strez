@@ -570,8 +570,9 @@ local function onglets()
   if FCFDock_UpdateTabs and GENERAL_CHAT_DOCK then FCFDock_UpdateTabs(GENERAL_CHAT_DOCK, true) end
 end
 
--- Menus deroulants de la discussion (clic droit sur un onglet, bulle, journal de combat).
-local MENUS = { "^ChatFrame%d+Tab", "ChatMenu", "ChatFrameMenu", "CombatLog", "ChatConfig", "FCF" }
+-- Menus deroulants de la discussion (clic droit sur un onglet, bulle, journal de combat)
+-- et de la carte du monde (continents, zones, niveaux), en petit comme en plein ecran.
+local MENUS = { "^ChatFrame%d+Tab", "ChatMenu", "ChatFrameMenu", "CombatLog", "ChatConfig", "FCF", "^WorldMap" }
 local function menuDiscussion(cadre)
   local nom = type(cadre) == "table" and cadre.GetName and cadre:GetName()
   if not nom then return end
