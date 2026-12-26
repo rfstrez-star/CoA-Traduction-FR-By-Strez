@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 1.5.8 — 26/12/2026
+
+- Traductions : collection d'objets cosmétiques (noms des objets, montures, familiers et ensembles, lieux d'obtention), objectifs de quête, bretzels des Fer-Noir (15 260 textes en français), dans les six langues.
+
 ## 1.5.7 — 26/12/2026
 
 - Boîte aux lettres : les boutons de Postal (Ouvrir, Retour, Tout ouvrir) et la durée restante des lettres (« 29 jours ») sont traduits.
