@@ -1,18 +1,18 @@
 {
- "version": "1.5.7",
- "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/104ffbf1d89f387304bfa5061654465f211643ba/",
+ "version": "1.5.8",
+ "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/5352a4f2a1d230d26cb53db7e154f5fa62c7a8ae/",
  "nouveautes": {
-  "frFR": "1.5.7 : boîte aux lettres (boutons de Postal Ouvrir, Retour, Tout ouvrir ; durées « 29 jours »), en-tête « Objectifs » du suivi des quêtes.",
-  "deDE": "1.5.7: Briefkasten (Postal-Schaltflächen, Restlaufzeit « 29 Tage »), Überschrift « Ziele » der Questverfolgung.",
-  "esES": "1.5.7: buzón (botones de Postal, duración « 29 días »), encabezado « Objetivos » del seguimiento de misiones.",
-  "ruRU": "1.5.7: почтовый ящик (кнопки Postal, срок « 29 дн. »), заголовок « Задачи » в списке отслеживания заданий.",
-  "itIT": "1.5.7: cassetta postale (pulsanti di Postal, durata « 29 giorni »), intestazione « Obiettivi » del tracciamento missioni.",
-  "ptBR": "1.5.7: caixa de correio (botões do Postal, duração « 29 dias »), cabeçalho « Objetivos » do rastreamento de missões."
+  "frFR": "1.5.8 : collection d'objets cosmétiques (noms des objets, montures, familiers et ensembles, lieux d'obtention), objectifs de quête et bretzels des Fer-Noir.",
+  "deDE": "1.5.8: Kosmetiksammlung (Namen von Gegenständen, Reittieren, Haustieren und Sets, Fundorte), Questziele und Brezeln der Dunkeleisenzwerge.",
+  "esES": "1.5.8: colección de objetos cosméticos (nombres de objetos, monturas, mascotas y conjuntos, dónde obtenerlos), objetivos de misión y pretzels de los Hierro Negro.",
+  "ruRU": "1.5.8: коллекция косметики (названия предметов, транспорта, питомцев и комплектов, где их получить), цели заданий и крендели Черного Железа.",
+  "itIT": "1.5.8: collezione di oggetti cosmetici (nomi di oggetti, cavalcature, mascotte e set, dove ottenerli), obiettivi delle missioni e pretzel dei Ferroscuro.",
+  "ptBR": "1.5.8: coleção de itens cosméticos (nomes de itens, montarias, mascotes e conjuntos, onde obtê-los), objetivos de missão e pretzels dos Ferro Negro."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "fc40e8d4948540271d0544ca0ca29c16d78fb193ba3c7222061f49d87b0098bc",
+    "sha256": "cf4f82a973688ead0bd731c3914aa55aa9418c4cb869627d43b090e42f1cc76e",
     "taille": 1006
    },
    "Commandes.lua": {
@@ -32,8 +32,8 @@
     "taille": 6926
    },
    "Donnees/Auto.lua": {
-    "sha256": "340353a62834814667a7de95feea0239137783ec5ee25bee4d4917f652dc29db",
-    "taille": 2483456
+    "sha256": "82d312107eb430917a475f84c17569c59d7039a033b386128515688163e7fece",
+    "taille": 2501068
    },
    "Donnees/O_desc1.lua": {
     "sha256": "7904af0c4281856c054daa07bd80d416d78759c88749fc49fde358da69e442bd",
@@ -196,11 +196,11 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "efa3e70b0765f0b3d62620cf2031f957982a1235fefbf509208899db2af6774e",
-    "taille": 26634
+    "sha256": "1c2c5f703762712c535ba736a4bd63f170119668a8149c40b46b4eae2f0164bf",
+    "taille": 27701
    },
    "Noyau.lua": {
-    "sha256": "a81529c893171ff27b52c0ccfe5b7dfebc3901ffae57e164493b5a2126e81c6c",
+    "sha256": "822f9bf85a31edd3300f3de85b2c03f28cbee3b67c4b2518c135a84ad636cd78",
     "taille": 23327
    },
    "Onglets.lua": {
@@ -222,12 +222,12 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "e2f4dc3e33ae17231166345a77b108e41e56d79b3307dc73414d65f2a92258d6",
+    "sha256": "13b999ac8a56f9da839c7dfa183772f8a8580c2b8dad830852030dc31c62e21b",
     "taille": 730
    },
    "Donnees/Auto.lua": {
-    "sha256": "4eae9e90e50249ce8e59299a1099778a455e18a0aabe8e1bf24e94a5db27f360",
-    "taille": 2404425
+    "sha256": "f89df1b4c68bd5ceb86335f1c053c66f17edd9423a7f1cf215d50e00c6f00a70",
+    "taille": 2421850
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "c35aafbc892b7647aee1be8c091cf91be9767c51ad7e0140cb1c83099dfe929f",
@@ -312,12 +312,12 @@
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "64c2b4276a385a5f96034d79f71c74af16992520a27d786ab596c53105f76dc5",
+    "sha256": "1171d432ed036c56fe340d8b215922ea9eea21855df5c17a5261d7dbe01391a1",
     "taille": 722
    },
    "Donnees/Auto.lua": {
-    "sha256": "71ca71c90844a63fd8acf7d353ec5c9e8c4ba5e927f0bceb7f1e7cb4b76360fb",
-    "taille": 2385190
+    "sha256": "52fe6a707a1f676f9442c38c2478291c9674933523b4e4bc7593f2da6f0dd8af",
+    "taille": 2402717
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "4fa0f179861bbe802cbcdbc948b64c3718e0dea6e10e2a228e8e5d60968c7281",
@@ -402,12 +402,12 @@
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "09567098e0c8e6d6a6af259631bf2653e95ac03d151cc9bd9882da7379c30721",
+    "sha256": "3e7b998a8aea837899671fe2ba4ed19e610ba19b20658e012c330664fc8171b6",
     "taille": 853
    },
    "Donnees/Auto.lua": {
-    "sha256": "7ddde61d62d4bfc9f16fe6c5e90ec2a5c0e8b1791a9a4b6a5583ad162a9cfda7",
-    "taille": 3128850
+    "sha256": "0cfba40018c2bd5aeadfc0fdf18ce22d66b0deec56ae046cad2bb1d0cd09388e",
+    "taille": 3152167
    },
    "Donnees/O_desc1.lua": {
     "sha256": "8e9257c0cf4ecd92024bc8f007fbe06e7d47f4138df2969da20fa6c559950652",
@@ -512,12 +512,12 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "bf2bdf6eba6e69fe57f54bd1d60154d059eb8964f07bb4f494da85f1f3386dc6",
+    "sha256": "16cc70d53a70ef518878c365ea681a5fa7f1a4d4a6c6dcf20a6f01ce0d339b43",
     "taille": 342
    },
    "Donnees/Auto.lua": {
-    "sha256": "6d880afd8111db25eabf905c31f2731d479963913d5bd438d3a8351a58942939",
-    "taille": 2374453
+    "sha256": "8cbc14b80a9bb404781163832ce0939be38285aff249319f91f54a4b2b5df78d",
+    "taille": 2391978
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e408453e7c6ca473e32c236afb0b9c2e680ba750695e2d9978eabc2f8f14d60e",
@@ -534,12 +534,12 @@
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "12f78f557144ca93d277818efb089bc6925ff46cd5bc126226af2ae9513d18c0",
+    "sha256": "062cebdfdeb7fe1b4ce7b34beb3af6276fad5baba759dabd8e4a6fd274f5483b",
     "taille": 477
    },
    "Donnees/Auto.lua": {
-    "sha256": "5174fe2a698984ec8fdb14b30aec213f3aff2033608deed2928deb4efd52ae15",
-    "taille": 2359378
+    "sha256": "56f72277e5a8d5b36ad9cc9192375de2c6aa1955868167e7a5eb1b616df1a7ea",
+    "taille": 2376781
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e261894b61c198c7213cbbc1c1f8095b776faaa27e2c0298b9777da52bd0975c",
