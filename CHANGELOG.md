@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 1.5.7 — 26/12/2026
+
+- Boîte aux lettres : les boutons de Postal (Ouvrir, Retour, Tout ouvrir) et la durée restante des lettres (« 29 jours ») sont traduits.
+- Suivi des quêtes : l'en-tête « Objectifs (20) » est traduit.
+
 ## 1.5.6 — 26/12/2026
 
 - Collection d'objets cosmétiques : le menu « Filtrer » et ses sous-menus sont traduits. Plus généralement, les menus déroulants ouverts depuis les fenêtres du jeu sont traduits, et leurs entrées inconnues sont notées dans le relevé.

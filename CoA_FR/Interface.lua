@@ -18,7 +18,9 @@ local EXCLUS = {
   "^HealBot", "^_detalhes", "^CoAFR", "^Lib", "^RaidCheck", "^Inventaire",
 }
 -- Fenetres d'autres addons qu'on traduit quand meme (collections de DragonUI…).
-local PERMIS = { "^DragonUICollections" }
+local PERMIS = { "^DragonUICollections",
+  -- boutons de Postal dans la boite aux lettres (« Open », « Return », « Open All »)
+  "^PostalSelectOpenButton", "^PostalSelectReturnButton", "^PostalOpenAllButton" }
 -- Traduit mais jamais note : des noms de joueurs peuvent s'y trouver.
 local PRIVES = {
   "friend", "guild", "mail", "inbox", "tradeframe", "inspect", "auction", "popup",

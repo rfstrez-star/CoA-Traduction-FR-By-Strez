@@ -54,6 +54,8 @@ end
 
 -- Une ligne de suivi qui contient « 3/10 » est un objectif, sinon un titre.
 local function suivi()
+  -- En-tete du suivi : « Objectives (20) ».
+  if WatchFrameTitle then ns.Poser(WatchFrameTitle, "interface") end
   for i = 1, 60 do
     local ligne = _G["WatchFrameLine" .. i]
     if not ligne then break end

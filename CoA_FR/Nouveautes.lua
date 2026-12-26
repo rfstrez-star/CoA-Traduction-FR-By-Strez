@@ -2,6 +2,7 @@
 local _, ns = ...
 ns.NOUVEAUTES = {
   frFR = {
+    "1.5.7 : boîte aux lettres (boutons de Postal Ouvrir, Retour, Tout ouvrir ; durées « 29 jours »), en-tête « Objectifs » du suivi des quêtes.",
     "1.5.6 : menus de la collection d'objets cosmétiques traduits, textes affichés pendant le jeu traduits (« (2 absorbés) », Esquive, Parade, erreurs rouges, alertes au centre), annonce JcJ, Strangleronce et objets.",
     "1.5.5 : débuts du Nécromancien (journal nécromantique, cercle rituel, Halbert la Canaille), règles Homme de fer et Haut risque, quêtes de Désolace, objets.",
     "1.5.4 : menus déroulants de la carte du monde traduits (continents, zones), nouvelles quêtes du Loch Modan (Brasserie des Frères, passeur du loch, Vieux Carapatte).",
@@ -42,6 +43,7 @@ ns.NOUVEAUTES = {
     "Statistiques par catégorie : /coafr stats.",
   },
   deDE = {
+    "1.5.7: Briefkasten (Postal-Schaltflächen, Restlaufzeit « 29 Tage »), Überschrift « Ziele » der Questverfolgung.",
     "1.5.6: Menüs der Kosmetiksammlung übersetzt, Texte während des Spiels übersetzt (« (2 absorbiert) », Ausweichen, Parieren, rote Fehlermeldungen, Warnungen in der Bildschirmmitte), Schlingendorntal und Gegenstände.",
     "1.5.5: Anfänge des Nekromanten (nekromantisches Tagebuch, Ritualkreis), Regeln für Eisenmann und hohes Risiko, Quests in Desolace, Gegenstände.",
     "1.5.4: Auswahlmenüs der Weltkarte übersetzt (Kontinente, Zonen), neue Quests in Loch Modan (Brauerei der Brüder, Fährmann, Der alte Krabbler).",
@@ -77,6 +79,7 @@ ns.NOUVEAUTES = {
     "Statistik nach Kategorien: /coafr stats.",
   },
   esES = {
+    "1.5.7: buzón (botones de Postal, duración « 29 días »), encabezado « Objetivos » del seguimiento de misiones.",
     "1.5.6: menús de la colección de objetos cosméticos traducidos, textos que aparecen al jugar traducidos (« (2 absorbido) », Esquivar, Parar, errores rojos, avisos en el centro), Vega de Tuercespina y objetos.",
     "1.5.5: inicios del Nigromante (diario nigromántico, círculo ritual), reglas de Hombre de Hierro y alto riesgo, misiones de Desolace, objetos.",
     "1.5.4: menús desplegables del mapa del mundo traducidos (continentes, zonas), nuevas misiones del Loch Modan (cervecería de los Hermanos, barquero del lago, Viejo Correteos).",
@@ -111,6 +114,7 @@ ns.NOUVEAUTES = {
     "Estadísticas por categoría: /coafr stats.",
   },
   ruRU = {
+    "1.5.7: почтовый ящик (кнопки Postal, срок « 29 дн. »), заголовок « Задачи » в списке отслеживания заданий.",
     "1.5.6: переведены меню коллекции косметики и тексты, появляющиеся во время игры (« (2 поглощено) », уклонение, парирование, красные ошибки, предупреждения в центре экрана), Тернистая долина и предметы.",
     "1.5.5: начало пути некроманта (некромантский дневник, ритуальный круг, Халберт Негодяй), правила «Железного человека» и высокого риска, задания Пустошей, предметы.",
     "1.5.4: выпадающие меню карты мира переведены (континенты, зоны), новые задания Лок Модана (пивоварня братьев, паромщик, Старый Шустрик).",
@@ -145,6 +149,7 @@ ns.NOUVEAUTES = {
     "Статистика по категориям: /coafr stats.",
   },
   itIT = {
+    "1.5.7: cassetta postale (pulsanti di Postal, durata « 29 giorni »), intestazione « Obiettivi » del tracciamento missioni.",
     "1.5.6: menu della collezione di oggetti cosmetici tradotti, testi che compaiono durante il gioco tradotti (« (2 assorbiti) », Schivata, Parata, errori rossi, avvisi al centro), Rovotorto e oggetti.",
     "1.5.5: inizi del Negromante (diario negromantico, cerchio rituale), regole di Uomo di Ferro e rischio elevato, missioni di Desolanda, oggetti.",
     "1.5.4: menu a tendina della mappa del mondo tradotti (continenti, zone), nuove missioni di Loch Modan (birrificio dei Fratelli, traghettatore, Vecchio Zampettone).",
@@ -180,6 +185,7 @@ ns.NOUVEAUTES = {
     "Statistiche per categoria: /coafr stats.",
   },
   ptBR = {
+    "1.5.7: caixa de correio (botões do Postal, duração « 29 dias »), cabeçalho « Objetivos » do rastreamento de missões.",
     "1.5.6: menus da coleção de itens cosméticos traduzidos, textos que aparecem durante o jogo traduzidos (« (2 absorvido) », Esquiva, Aparo, erros vermelhos, alertas no centro), Selva do Espinhaço e itens.",
     "1.5.5: início do Necromante (diário necromântico, círculo ritual, Halbert, o Canalha), regras de Homem de Ferro e Alto Risco, missões de Desolação, itens.",
     "1.5.4: menus suspensos do mapa-múndi traduzidos (continentes, zonas), novas missões de Loch Modan (cervejaria dos Irmãos, balseiro do lago, Velho Pernudo).",
