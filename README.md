@@ -41,7 +41,7 @@ Il affiche le jeu en français : quêtes, dialogues, infobulles, sorts, objets, 
 
 - trouve tout seul le dossier du jeu et vous fait choisir votre langue (programme et traduction) ;
 - installe l'addon, puis le met à jour en ne téléchargeant que les fichiers modifiés (bouton « Vérifier les mises à jour ») ;
-- règle la langue dans le jeu, envoie votre relevé de textes et installe nos autres addons (Jetons du Bazar, Pierres de retraite).
+- règle la langue dans le jeu, envoie votre relevé de textes et installe nos autres addons (Jetons du Bazar, Pierres de retraite, CoA Buff Tracker).
 
 Windows peut afficher « Windows a protégé votre ordinateur » : c'est normal pour un petit programme non signé. Cliquez sur *Informations complémentaires → Exécuter quand même*. ⚠️ Rangez l'installateur **en dehors du dossier du jeu** (Bureau, Documents…) : le launcher d'Ascension refuse un programme dans le dossier `Interface`. L'installateur retrouve le jeu tout seul.
 
@@ -145,6 +145,7 @@ Nos autres addons CoA :
 - [Stones of Retreat CoA](https://github.com/rfstrez-star/Stones-of-Retreat-CoA) : pierres de retraite / Stones of Retreat
 - [CoA Translate by Strez](https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez) : traduction du jeu (FR, DE, ES, RU, IT, PT) / game translation
 - [Bazaar Token / Jetons du Bazar](https://github.com/rfstrez-star/Jetons-du-Bazar-CoA) : suivi des jetons du Bazar / Bazaar token tracker
+- [CoA Buff Tracker](https://github.com/rfstrez-star/Buff-Tracker-CoA) : suivi et rafraîchissement de vos buffs / buff tracker
 - [Tous les dépôts / All repositories](https://github.com/rfstrez-star?tab=repositories)
 
 ## Crédits

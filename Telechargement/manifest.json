@@ -795,6 +795,74 @@
      "taille": 3277
     }
    }
+  },
+  {
+   "depot": "Buff-Tracker-CoA",
+   "dossier": "CoABuffTracker",
+   "noms": {
+    "frFR": "CoA Buff Tracker",
+    "deDE": "CoA Buff Tracker",
+    "esES": "CoA Buff Tracker",
+    "ruRU": "CoA Buff Tracker",
+    "itIT": "CoA Buff Tracker",
+    "ptBR": "CoA Buff Tracker"
+   },
+   "descriptions": {
+    "frFR": "Suit les buffs de votre personnage sur tout le groupe ou le raid et les relance en un clic, avec des profils Solo, Donjon, Raid et PvP.",
+    "deDE": "Verfolgt die Buffs Eures Charakters in der ganzen Gruppe oder im Schlachtzug und erneuert sie per Klick, mit Profilen für Solo, Dungeon, Schlachtzug und PvP (Französisch).",
+    "esES": "Sigue los beneficios de tu personaje en todo el grupo o la banda y los renueva con un clic, con perfiles Solo, Mazmorra, Banda y JcJ (en francés).",
+    "ruRU": "Отслеживает баффы вашего персонажа на всей группе или рейде и обновляет их в один клик; профили для соло, подземелий, рейдов и PvP (на французском).",
+    "itIT": "Tiene traccia dei buff del tuo personaggio su tutto il gruppo o l'incursione e li rinnova con un clic, con profili Solo, Spedizione, Incursione e PvP (in francese).",
+    "ptBR": "Acompanha os bônus do seu personagem em todo o grupo ou raide e os renova com um clique, com perfis Solo, Masmorra, Raide e JxJ (em francês)."
+   },
+   "version": "1.6.0",
+   "base": "https://raw.githubusercontent.com/rfstrez-star/Buff-Tracker-CoA/main/",
+   "fichiers": {
+    "Bindings.xml": {
+     "sha256": "93d61b97299e0e1aff1c80ccc971f0f5bbccfc7c776cd2bf3bfcc304a66e83fe",
+     "taille": 197
+    },
+    "CoABuffTracker.toc": {
+     "sha256": "6db32ca08963930690e12518d43a1003b4087d151a60ce60e2d18653404703b8",
+     "taille": 325
+    },
+    "Core.lua": {
+     "sha256": "f8ce588b4595e642c7a341afe17d311bd51ce92014e92c508cba8ac726c08aad",
+     "taille": 58835
+    },
+    "Media/buffs.tga": {
+     "sha256": "4f2d74318eaadbf64e040b61076b2f2cd696267f8875ac895dbd1db27a1e260c",
+     "taille": 16428
+    },
+    "Media/case.tga": {
+     "sha256": "9dd1d5fd27927c940ee26e1520dbc7a5253a1257b53a21db07e1edb3b37667b2",
+     "taille": 4140
+    },
+    "Media/coche.tga": {
+     "sha256": "1f2ce4793c2cb6121b459baf716aa9bc7985ce86b19198b16ecd08c3b9409731",
+     "taille": 4140
+    },
+    "Media/croix.tga": {
+     "sha256": "7c9b4706593ac18849321b272fb0ffc27e6e2d07c0dd2fae4e1cd30b319a269b",
+     "taille": 4140
+    },
+    "Media/fr.tga": {
+     "sha256": "e7d8ab048f0e235346e488b1ac980ff1188dbd8792a04f196308a44dd3de113f",
+     "taille": 16428
+    },
+    "Media/inventaire.tga": {
+     "sha256": "58e9b812e19fc30f72de23393b4462bac1bcfefedfc6ddb796ace577906bb457",
+     "taille": 16428
+    },
+    "Media/jetons.tga": {
+     "sha256": "58a7113457170a98c3992715802bbb8fec04728adbded03ddbc8002f7910f592",
+     "taille": 16428
+    },
+    "Strez.lua": {
+     "sha256": "d6391cca940a6f45396e2ac48e8212ca0d2dd5423d73fc8fef0a6d9f47a20797",
+     "taille": 3277
+    }
+   }
   }
  ]
 }
