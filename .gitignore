@@ -4,3 +4,4 @@ WTF/
 SavedVariables/
 .DS_Store
 Thumbs.db
+*.syso
