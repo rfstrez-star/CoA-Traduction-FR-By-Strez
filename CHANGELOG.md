@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 1.5.11 — 27/12/2026
+
+- Annonces de champ de bataille : le format réel du serveur (« [BG Queue Announcer]:|r Random Battleground… ») n'était pas reconnu. Nom, saison et « Started! » sont maintenant traduits.
+- 284 nouveaux textes en français (233 dans les autres langues) : donjons du tableau d'affichage, quêtes de Silithus, Gangrebois et des Maleterres, enchantements, objets, compagnons.
+
 ## 1.5.10 — 26/12/2026
 
 - Carte du monde en plein écran : le jeu la détache de l'interface, l'addon l'ignorait. Elle est de nouveau traduite (titre, menus continent/zone, zones survolées).

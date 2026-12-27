@@ -116,6 +116,9 @@ function ns.TraduireAnnonce(message)
   local a, b = message:find(ANNONCEUR, 1, true)
   if not a then return message end
   local reste = message:sub(b + 1):gsub("^([^:]*:%s*)(.-)(%s+%-%-%s+)", function(debut, nom, sep)
+    -- « [BG Queue Announcer]:|r Random Battleground » : la couleur se ferme apres les deux-points.
+    local ferme = nom:match("^|r%s*")
+    if ferme then debut, nom = debut .. ferme, nom:sub(#ferme + 1) end
     local avant = ns.muet
     ns.muet = true
     -- Le nom peut etre precede d'une couleur (« |cffffff00Random Battleground »).
