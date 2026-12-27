@@ -1,12 +1,6 @@
 {
  "version": "1.5.11",
  "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/d7a1507ea0752962fa9fd76733d429246503eac2/",
- "lanceur": {
-  "version": "2.0.0",
-  "url": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/bbd655b3f654a26a969bab949fef90649ba8aeb2/Telechargement/CoA_Translate_Installateur.exe",
-  "sha256": "6bd56fb59d5abc680264bc8c555151b86065f6dd8eab2ae21e55a552bc3857c6",
-  "taille": 12598272
- },
  "nouveautes": {
   "frFR": "1.5.11 : les annonces de champ de bataille dans la discussion sont maintenant traduites (« Champ de bataille aléatoire », saisons, « Commencé ! »). 284 nouveaux textes traduits (donjons du tableau d'affichage, Silithus, Gangrebois, Maleterres, enchantements, objets…).",
   "deDE": "1.5.11: Schlachtfeld-Ansagen im Chat werden jetzt übersetzt („Zufälliges Schlachtfeld“, Jahreszeiten, „Gestartet!“). 233 neue übersetzte Texte (Dungeons der Aushangtafel, Silithus, Teufelswald, Pestländer, Verzauberungen, Gegenstände…).",
@@ -606,7 +600,7 @@
     "ptBR": "Acompanha as fichas do bazar de todos os seus personagens e calcula seus ganhos por hora e por dia."
    },
    "version": "1.5.1",
-   "base": "https://raw.githubusercontent.com/rfstrez-star/Jetons-du-Bazar-CoA/77f398f634b595901920a869379f59177e968860/",
+   "base": "https://raw.githubusercontent.com/rfstrez-star/Jetons-du-Bazar-CoA/main/",
    "fichiers": {
     "Fonts/DejaVuSansCondensed.ttf": {
      "sha256": "8b4d7f13947aa922594024f078cc9e89e8aa1ae6172150cbfe83f234be4f8985",
@@ -635,46 +629,38 @@
    "dossier": "PierresRetraite",
    "noms": {
     "frFR": "Pierres de retraite",
-    "deDE": "Steine des Rückzugs",
-    "esES": "Piedras de retiro",
-    "ruRU": "Камни отступления",
-    "itIT": "Pietre del Ritiro",
-    "ptBR": "Pedras de Retiro"
+    "deDE": "Stones of Retreat",
+    "esES": "Stones of Retreat",
+    "ruRU": "Stones of Retreat",
+    "itIT": "Stones of Retreat",
+    "ptBR": "Stones of Retreat"
    },
    "descriptions": {
     "frFR": "Liste vos pierres de retraite : sur le personnage, sur le compte ou manquantes, utilisables en un clic.",
-    "deDE": "Listet Eure Steine des Rückzugs: am Charakter, im Konto oder fehlend, per Klick nutzbar.",
-    "esES": "Lista tus piedras de retiro: en el personaje, en la cuenta o faltantes, usables con un clic.",
-    "ruRU": "Список ваших камней отступления: у персонажа, на учётной записи или отсутствующих; использование в один клик.",
-    "itIT": "Elenca le tue pietre del ritiro: sul personaggio, sull'account o mancanti, usabili con un clic.",
-    "ptBR": "Lista suas pedras de retiro: no personagem, na conta ou faltando, usáveis com um clique."
+    "deDE": "Listet Eure Steine des Rückzugs: am Charakter, im Konto oder fehlend, per Klick nutzbar (Französisch/Englisch).",
+    "esES": "Lista tus piedras de retiro: en el personaje, en la cuenta o faltantes, usables con un clic (francés/inglés).",
+    "ruRU": "Список ваших камней отступления: у персонажа, на учётной записи или отсутствующих; использование в один клик (франц./англ.).",
+    "itIT": "Elenca le tue pietre del ritiro: sul personaggio, sull'account o mancanti, usabili con un clic (francese/inglese).",
+    "ptBR": "Lista suas pedras de retiro: no personagem, na conta ou faltando, usáveis com um clique (francês/inglês)."
    },
-   "version": "1.6",
-   "base": "https://raw.githubusercontent.com/rfstrez-star/Stones-of-Retreat-CoA/a0a32bd0966dc03cfcbbdc94ba47d9c8c46c27c3/",
+   "version": "1.5.2",
+   "base": "https://raw.githubusercontent.com/rfstrez-star/Stones-of-Retreat-CoA/main/",
    "fichiers": {
     "Core.lua": {
-     "sha256": "9c11cb56a9ed57b777777b55555d83e26414d54d73d1412d68408ae5f0839ecf",
-     "taille": 13986
+     "sha256": "02f1e0a560e93a7adca3b9cda1137c54fe1fe1a60bb3eeeeb5b61a9f5eb55f3a",
+     "taille": 13267
     },
     "Data.lua": {
-     "sha256": "15975aef9e388df509fdc44e341ff9e4947644e99297aff4f18bc59eff87e94f",
-     "taille": 22218
+     "sha256": "c7dfae21f62d3521dec5f9ae502644b05a08ef6844eca4eb52f9ce4f82fa5e16",
+     "taille": 17333
     },
     "LISEZMOI.txt": {
-     "sha256": "89206fcb12098e9e15f3512a09972d2608f7b5c642e09caf76bb4f910ec94033",
-     "taille": 3904
+     "sha256": "97fd9c2081292e539d4debe9d7fdca7ef91424c9a08b5e4f7c81fd3cece56bde",
+     "taille": 2993
     },
     "Locales.lua": {
-     "sha256": "b64fdae6d76aed7b355663602d13059979c61ac9ce76f32c34b6550f7786d771",
-     "taille": 23794
-    },
-    "Media/DejaVuSansCondensed.ttf": {
-     "sha256": "8b4d7f13947aa922594024f078cc9e89e8aa1ae6172150cbfe83f234be4f8985",
-     "taille": 682828
-    },
-    "Media/LICENCE_DejaVu.txt": {
-     "sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9",
-     "taille": 3859
+     "sha256": "5564663a14c1529bbba71aea9438ccebe27e97ed0b8d1eb10e5d0720cb48ec3e",
+     "taille": 6562
     },
     "Media/case.tga": {
      "sha256": "9dd1d5fd27927c940ee26e1520dbc7a5253a1257b53a21db07e1edb3b37667b2",
@@ -692,21 +678,17 @@
      "sha256": "d0352eb3f0eac41c2966b7154e38826e43d65a9b90a7a06b740a06b79c44761a",
      "taille": 16428
     },
-    "Noms.lua": {
-     "sha256": "40fc2bee5831482e1dfdb915343872f869f5aad73846098dc59031655c73e4fd",
-     "taille": 54267
-    },
     "PierresRetraite.toc": {
-     "sha256": "77bb742f87e37f124ecaf75a98049b4c5f733a873d72aa9d19ef1c2821b0d603",
-     "taille": 1161
+     "sha256": "630e1e8cec92041d35addf733781157dc44800026053bca51ccc114a4bb39566",
+     "taille": 540
     },
     "Strez.lua": {
      "sha256": "d6391cca940a6f45396e2ac48e8212ca0d2dd5423d73fc8fef0a6d9f47a20797",
      "taille": 3277
     },
     "UI.lua": {
-     "sha256": "d6cfa5d0078ab7e37a59b75652061bbf4cec4c44f4281ff4c32b2b99fb48d962",
-     "taille": 24741
+     "sha256": "7d80a1aa5c7c098a78d7de98cd18bb236b7db79a562f4c30e596cdea31a51378",
+     "taille": 19997
     }
    }
   },
@@ -834,7 +816,7 @@
     "ptBR": "Acompanha os bônus do seu personagem em todo o grupo ou raide e os renova com um clique, com perfis Solo, Masmorra, Raide e JxJ (em francês)."
    },
    "version": "1.6.0",
-   "base": "https://raw.githubusercontent.com/rfstrez-star/Buff-Tracker-CoA/4a45fd949b4f697199a664bdf8dedbe02e6e98d0/",
+   "base": "https://raw.githubusercontent.com/rfstrez-star/Buff-Tracker-CoA/main/",
    "fichiers": {
     "Bindings.xml": {
      "sha256": "93d61b97299e0e1aff1c80ccc971f0f5bbccfc7c776cd2bf3bfcc304a66e83fe",

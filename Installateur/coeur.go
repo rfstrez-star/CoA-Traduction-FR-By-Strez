@@ -34,9 +34,7 @@ func compter(nom string) {
 	}()
 }
 
-var urlManifeste = "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/main/Telechargement/manifest.json"
-
-const urlSite = "https://rfstrez-star.github.io/"
+const urlManifeste = "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/main/Telechargement/manifest.json"
 const urlDepot = "https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez"
 const adresseReleve = "addons.coa.strez@gmail.com"
 
@@ -51,7 +49,6 @@ type Manifeste struct {
 	Nouveautes map[string]string             `json:"nouveautes"`
 	Dossiers   map[string]map[string]Fichier `json:"dossiers"`
 	Autres     []Autre                       `json:"autres"`
-	Lanceur    Lanceur                       `json:"lanceur"`
 }
 
 // Autre : un autre addon de Strez publié sur GitHub.
@@ -151,18 +148,17 @@ func chercherJeu() string {
 	return ""
 }
 
-var reVersion = regexp.MustCompile(`## Version:\s*(\S+)`)
-
-// versionInstallee : lit « ## Version: » dans le .toc d'un addon (vide s'il n'est pas installé).
-func versionInstallee(addons, dossier string) string {
-	b, err := os.ReadFile(filepath.Join(addons, dossier, dossier+".toc"))
+// versionInstallee : lit « ## Version: » dans CoA_FR.toc.
+func versionInstallee(addons string) string {
+	b, err := os.ReadFile(filepath.Join(addons, "CoA_FR", "CoA_FR.toc"))
 	if err != nil {
 		return ""
 	}
-	if m := reVersion.FindSubmatch(b); m != nil {
-		return string(m[1])
+	m := regexp.MustCompile(`## Version:\s*(\S+)`).FindSubmatch(b)
+	if m == nil {
+		return ""
 	}
-	return ""
+	return string(m[1])
 }
 
 // fichiersReleve : fichiers CoA_FR.lua des SavedVariables (un par compte).
@@ -377,46 +373,4 @@ func aFaireAutre(addons string, a Autre) (taches []Tache, total int64) {
 func estInstalle(addons, dossier string) bool {
 	st, err := os.Stat(filepath.Join(addons, dossier))
 	return err == nil && st.IsDir()
-}
-
-// Ligne : un addon de la liste et son état dans le dossier du jeu.
-type Ligne struct {
-	Dossier, Depot, Nom, Desc string
-	Version, Installee        string
-	Present                   bool
-	Taches                    []Tache
-	Total                     int64
-}
-
-func (l Ligne) aMettreAJour() bool { return l.Present && len(l.Taches) > 0 }
-
-// parLangue : texte dans la langue demandée, sinon en français.
-func parLangue(m map[string]string, code string) string {
-	if s := m[code]; s != "" {
-		return s
-	}
-	return m["frFR"]
-}
-
-// etatAddons : compare le dossier du jeu avec le manifeste, CoA Translate en premier.
-func etatAddons(m *Manifeste, addons string, l Langue) []Ligne {
-	i := 0
-	for j := range Langues {
-		if Langues[j].Code == l.Code {
-			i = j
-		}
-	}
-	x := Ligne{Dossier: "CoA_FR", Depot: "CoA-Traduction-FR-By-Strez", Nom: "CoA Translate", Desc: textes["desctrad"][i], Version: m.Version}
-	x.Taches, x.Total = aFaire(m, addons, l)
-	r := []Ligne{x}
-	for _, a := range m.Autres {
-		x := Ligne{Dossier: a.Dossier, Depot: a.Depot, Nom: parLangue(a.Noms, l.Code), Desc: parLangue(a.Descriptions, l.Code), Version: a.Version}
-		x.Taches, x.Total = aFaireAutre(addons, a)
-		r = append(r, x)
-	}
-	for i := range r {
-		r[i].Present = estInstalle(addons, r[i].Dossier)
-		r[i].Installee = versionInstallee(addons, r[i].Dossier)
-	}
-	return r
 }
