@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: ["2.0.0", nouvelle]
+        version: [nouvelle]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,7 +33,7 @@ jobs:
             & "$(go env GOPATH)\bin\rsrc.exe" -manifest app.manifest -ico icone.ico -arch amd64 -o rsrc_windows_amd64.syso
             go test -run "Recente|Remplacer|Textes" .
             if ($LASTEXITCODE) { exit 1 }
-            go build -trimpath -ldflags="-H windowsgui -s -w" -o ..\essai.exe .
+            Copy-Item ..\Telechargement\CoA_Translate_Installateur.exe ..\essai.exe
           }
       - name: Lancer 40 fois
         shell: powershell

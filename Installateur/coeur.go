@@ -185,8 +185,20 @@ func langueDuJeu(addons string) string {
 	return ""
 }
 
-func telechargerManifeste() (*Manifeste, error) {
-	rep, err := client.Get(urlManifeste + "?t=" + fmt.Sprint(time.Now().Unix()))
+// telechargerManifeste : trois essais courts, pour ne pas rester bloqué sur une connexion muette.
+func telechargerManifeste() (m *Manifeste, err error) {
+	for i := 0; i < 3; i++ {
+		if m, err = lireManifeste(); err == nil {
+			return m, nil
+		}
+		time.Sleep(time.Second)
+	}
+	return nil, err
+}
+
+func lireManifeste() (*Manifeste, error) {
+	c := &http.Client{Timeout: 12 * time.Second}
+	rep, err := c.Get(urlManifeste + "?t=" + fmt.Sprint(time.Now().Unix()))
 	if err != nil {
 		return nil, err
 	}
