@@ -1,8 +1,6 @@
 package main
 
 // Fenêtre Windows : une seule surface, dessinée en entier par vue.go.
-// Pas de bibliothèque d'interface : la 2.0.0 en utilisait une qui plaçait la zone de dessin en
-// arrière-plan, et la fenêtre pouvait rester vide.
 
 import (
 	"fmt"
@@ -25,10 +23,9 @@ const (
 )
 
 var (
-	setDIBitsToDevice = syscall.NewLazyDLL("gdi32.dll").NewProc("SetDIBitsToDevice")
-	trackMouseEvent   = syscall.NewLazyDLL("user32.dll").NewProc("TrackMouseEvent")
-	setWindowText     = syscall.NewLazyDLL("user32.dll").NewProc("SetWindowTextW")
-	dwmAttribut       = syscall.NewLazyDLL("dwmapi.dll").NewProc("DwmSetWindowAttribute")
+	trackMouseEvent = syscall.NewLazyDLL("user32.dll").NewProc("TrackMouseEvent")
+	setWindowText   = syscall.NewLazyDLL("user32.dll").NewProc("SetWindowTextW")
+	dwmAttribut     = syscall.NewLazyDLL("dwmapi.dll").NewProc("DwmSetWindowAttribute")
 )
 
 type suiviSouris struct {
@@ -42,7 +39,8 @@ type fenetre struct {
 	h      win.HWND
 	verrou sync.Mutex
 	file   []func()
-	pixels []byte
+	pixels []byte  // mémoire de l'image, donnée par Windows
+	image  win.HDC // contexte où cette image est sélectionnée
 	msg    win.MSG
 	ps     win.PAINTSTRUCT
 	bi     win.BITMAPINFOHEADER
@@ -134,6 +132,9 @@ func (a *appli) ouvrirFenetre() error {
 	win.SystemParametersInfo(spiZone, 0, unsafe.Pointer(zone), 0)
 	a.toile = nouvelleToile(largeurVue, hauteurVue, echelle(*zone))
 	b := a.toile.img.Bounds()
+	if err := a.preparerImage(b.Dx(), b.Dy()); err != nil {
+		return err
+	}
 	r := &win.RECT{Right: int32(b.Dx()), Bottom: int32(b.Dy())}
 	win.AdjustWindowRect(r, styleFenetre, false)
 	l, h := r.Right-r.Left, r.Bottom-r.Top
@@ -161,6 +162,23 @@ func (a *appli) boucle() {
 	}
 }
 
+// preparerImage : crée une image dont la mémoire appartient à Windows (section DIB).
+// SetDIBitsToDevice, qui lit la mémoire de Go, échoue sans erreur à certains lancements sous Windows 10 :
+// la fenêtre restait alors blanche (2.0.0 et 2.0.1).
+func (f *fenetre) preparerImage(l, h int) error {
+	f.bi = win.BITMAPINFOHEADER{BiWidth: int32(l), BiHeight: -int32(h), BiPlanes: 1, BiBitCount: 32, BiCompression: win.BI_RGB}
+	f.bi.BiSize = uint32(unsafe.Sizeof(f.bi))
+	f.image = win.CreateCompatibleDC(0)
+	var bits unsafe.Pointer
+	bmp := win.CreateDIBSection(f.image, &f.bi, win.DIB_RGB_COLORS, &bits, 0, 0)
+	if f.image == 0 || bmp == 0 || bits == nil {
+		return fmt.Errorf("CreateDIBSection %d", win.GetLastError())
+	}
+	win.SelectObject(f.image, win.HGDIOBJ(bmp))
+	f.pixels = unsafe.Slice((*byte)(bits), l*h*4)
+	return nil
+}
+
 // peindre : dessine la vue puis copie l'image dans la fenêtre.
 func (a *appli) peindre() {
 	hdc := win.BeginPaint(a.h, &a.ps)
@@ -168,16 +186,10 @@ func (a *appli) peindre() {
 	a.vue.dessiner(a.toile, &a.actions)
 	b := a.toile.img.Bounds()
 	src := a.toile.img.Pix
-	if len(a.pixels) != len(src) {
-		a.pixels = make([]byte, len(src))
-	}
 	for i := 0; i < len(src); i += 4 {
-		a.pixels[i], a.pixels[i+1], a.pixels[i+2] = src[i+2], src[i+1], src[i]
+		a.pixels[i], a.pixels[i+1], a.pixels[i+2], a.pixels[i+3] = src[i+2], src[i+1], src[i], 255
 	}
-	a.bi = win.BITMAPINFOHEADER{BiWidth: int32(b.Dx()), BiHeight: -int32(b.Dy()), BiPlanes: 1, BiBitCount: 32, BiCompression: win.BI_RGB}
-	a.bi.BiSize = uint32(unsafe.Sizeof(a.bi))
-	setDIBitsToDevice.Call(uintptr(hdc), 0, 0, uintptr(b.Dx()), uintptr(b.Dy()), 0, 0, 0, uintptr(b.Dy()),
-		uintptr(unsafe.Pointer(&a.pixels[0])), uintptr(unsafe.Pointer(&a.bi)), 0)
+	win.BitBlt(hdc, 0, 0, int32(b.Dx()), int32(b.Dy()), a.image, 0, 0, win.SRCCOPY)
 }
 
 func (a *appli) survoler(id string) {
