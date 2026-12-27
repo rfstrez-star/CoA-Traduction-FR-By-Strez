@@ -1,6 +1,12 @@
 {
  "version": "1.5.11",
  "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/d7a1507ea0752962fa9fd76733d429246503eac2/",
+ "lanceur": {
+  "version": "2.0.0",
+  "url": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/bbd655b3f654a26a969bab949fef90649ba8aeb2/Telechargement/CoA_Translate_Installateur.exe",
+  "sha256": "6bd56fb59d5abc680264bc8c555151b86065f6dd8eab2ae21e55a552bc3857c6",
+  "taille": 12598272
+ },
  "nouveautes": {
   "frFR": "1.5.11 : les annonces de champ de bataille dans la discussion sont maintenant traduites (« Champ de bataille aléatoire », saisons, « Commencé ! »). 284 nouveaux textes traduits (donjons du tableau d'affichage, Silithus, Gangrebois, Maleterres, enchantements, objets…).",
   "deDE": "1.5.11: Schlachtfeld-Ansagen im Chat werden jetzt übersetzt („Zufälliges Schlachtfeld“, Jahreszeiten, „Gestartet!“). 233 neue übersetzte Texte (Dungeons der Aushangtafel, Silithus, Teufelswald, Pestländer, Verzauberungen, Gegenstände…).",
@@ -600,7 +606,7 @@
     "ptBR": "Acompanha as fichas do bazar de todos os seus personagens e calcula seus ganhos por hora e por dia."
    },
    "version": "1.5.1",
-   "base": "https://raw.githubusercontent.com/rfstrez-star/Jetons-du-Bazar-CoA/main/",
+   "base": "https://raw.githubusercontent.com/rfstrez-star/Jetons-du-Bazar-CoA/77f398f634b595901920a869379f59177e968860/",
    "fichiers": {
     "Fonts/DejaVuSansCondensed.ttf": {
      "sha256": "8b4d7f13947aa922594024f078cc9e89e8aa1ae6172150cbfe83f234be4f8985",
@@ -828,7 +834,7 @@
     "ptBR": "Acompanha os bônus do seu personagem em todo o grupo ou raide e os renova com um clique, com perfis Solo, Masmorra, Raide e JxJ (em francês)."
    },
    "version": "1.6.0",
-   "base": "https://raw.githubusercontent.com/rfstrez-star/Buff-Tracker-CoA/main/",
+   "base": "https://raw.githubusercontent.com/rfstrez-star/Buff-Tracker-CoA/4a45fd949b4f697199a664bdf8dedbe02e6e98d0/",
    "fichiers": {
     "Bindings.xml": {
      "sha256": "93d61b97299e0e1aff1c80ccc971f0f5bbccfc7c776cd2bf3bfcc304a66e83fe",
