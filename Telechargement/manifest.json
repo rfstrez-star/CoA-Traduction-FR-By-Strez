@@ -2,10 +2,10 @@
  "version": "1.5.11",
  "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/d7a1507ea0752962fa9fd76733d429246503eac2/",
  "lanceur": {
-  "version": "2.0.0",
-  "url": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/bbd655b3f654a26a969bab949fef90649ba8aeb2/Telechargement/CoA_Translate_Installateur.exe",
-  "sha256": "6bd56fb59d5abc680264bc8c555151b86065f6dd8eab2ae21e55a552bc3857c6",
-  "taille": 12598272
+  "version": "2.0.1",
+  "url": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/d61f56fe1c13f1afd4d73946ee0322441d8bb24d/Telechargement/CoA_Translate_Installateur.exe",
+  "sha256": "13d1ad96bf5b82c34f0cadfa344b19bd64799d4334626fc62400450a618fef50",
+  "taille": 9559040
  },
  "nouveautes": {
   "frFR": "1.5.11 : les annonces de champ de bataille dans la discussion sont maintenant traduites (« Champ de bataille aléatoire », saisons, « Commencé ! »). 284 nouveaux textes traduits (donjons du tableau d'affichage, Silithus, Gangrebois, Maleterres, enchantements, objets…).",
