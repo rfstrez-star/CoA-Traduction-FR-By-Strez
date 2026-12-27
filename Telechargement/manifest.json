@@ -1,6 +1,6 @@
 {
- "version": "1.5.12",
- "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/d2e6cf1951397a7b849ee570bfd3811c6fbf4d10/",
+ "version": "1.5.13",
+ "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/05bb909e06ffca1540a46198d50f4854c14ad130/",
  "lanceur": {
   "version": "2.0.2",
   "url": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/6e686ba74be3bff2aab30078760f6b0336f909ee/Telechargement/CoA_Translate_Installateur.exe",
@@ -8,17 +8,17 @@
   "taille": 9561088
  },
  "nouveautes": {
-  "frFR": "1.5.12 : 231 nouveaux textes traduits (quêtes de Gangrebois, de la Croisade écarlate et de Chanteguerre, Pierres de retraite, caches du tableau d'affichage, objets…).",
-  "deDE": "1.5.12: 203 neue übersetzte Texte (Quests in Teufelswald, Scharlachroter Kreuzzug und Kriegshymnenklan, Steine des Rückzugs, Aushangtafel-Truhen, Gegenstände…).",
-  "esES": "1.5.12: 203 textos nuevos traducidos (misiones de Frondavil, la Cruzada Escarlata y Grito de Guerra, Piedras de retiro, alijos del tablón, objetos…).",
-  "ruRU": "1.5.12: 203 новых переведённых текста (задания Оскверненного леса, Алого ордена и Песни Войны, Камни отступления, тайники доски объявлений, предметы…).",
-  "itIT": "1.5.12: 203 nuovi testi tradotti (missioni di Vilbosco, della Crociata Scarlatta e dei Cantaguerra, Pietre del Ritiro, forzieri della bacheca, oggetti…).",
-  "ptBR": "1.5.12: 203 novos textos traduzidos (missões de Selvaruína, da Cruzada Escarlate e do Brado Guerreiro, Pedras de Retiro, baús do quadro de avisos, itens…)."
+  "frFR": "1.5.13 : la fenêtre qui s'ouvre en cliquant sur un haut fait dans la discussion est maintenant traduite (nom, description, « Haut fait obtenu par … le … »).",
+  "deDE": "1.5.13: Das Fenster, das sich beim Klick auf einen Erfolg im Chat öffnet, wird jetzt übersetzt (Name, Beschreibung, „Erfolg errungen von … am …“).",
+  "esES": "1.5.13: la ventana que se abre al hacer clic en un logro del chat ya se traduce (nombre, descripción, «Logro conseguido por … el …»).",
+  "ruRU": "1.5.13: окно, открывающееся при щелчке по достижению в чате, теперь переводится (название, описание, «Достижение получено: …»).",
+  "itIT": "1.5.13: la finestra che si apre cliccando su un'impresa nella chat ora è tradotta (nome, descrizione, «Impresa ottenuta da … il …»).",
+  "ptBR": "1.5.13: a janela que abre ao clicar numa conquista no chat agora é traduzida (nome, descrição, «Conquista obtida por … em …»)."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "eb5144e8dd1d052cf8a3342427f4910d79e2aeb96f90c429e60e26ef69c803a7",
+    "sha256": "bfa818c94c059c932d837d39f0c672cd24fb98fc78429ba0fa85808cf78c4e43",
     "taille": 1007
    },
    "Commandes.lua": {
@@ -38,8 +38,8 @@
     "taille": 7784
    },
    "Donnees/Auto.lua": {
-    "sha256": "ec83e4ae62cdbb9d9e8b6bb6b1f210e70e00aae9e636e43a041b843e0b23a929",
-    "taille": 2579033
+    "sha256": "61f0efa18e36286fdcf4c8eabfb569a83dbc14d56ec1acc13b85bac46607bd9a",
+    "taille": 2579290
    },
    "Donnees/O_desc1.lua": {
     "sha256": "7904af0c4281856c054daa07bd80d416d78759c88749fc49fde358da69e442bd",
@@ -146,8 +146,8 @@
     "taille": 1956
    },
    "Infobulles.lua": {
-    "sha256": "267db812fcc7edcebf226f219661754df1e4567b111d115fd597589105e2579e",
-    "taille": 11159
+    "sha256": "9c646807233da6cc54f4508869244b1efb71afb64466df06d82f227d6375a626",
+    "taille": 12374
    },
    "Interface.lua": {
     "sha256": "47cecb8e9f844c67904ccb7c44002cf6487d0b9240b828b0b2d7debd5b4cda17",
@@ -202,11 +202,11 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "2cf946986f67364d00701b1d978a77e2b644e895dcb11b8fd7d91a959071f95f",
-    "taille": 33009
+    "sha256": "8e9b60b3b96c24d3013a468cbad86493a00644abc200ee6dc0fd592a7948e250",
+    "taille": 34015
    },
    "Noyau.lua": {
-    "sha256": "d6a53fe1a640a9cfebf7d7d93fc4661f2aadfdb8d08103e46653cca61ec29dc8",
+    "sha256": "dfe3ee262150a7036274c80a7617ba6f3915c5668612729882122e5d904a2214",
     "taille": 23823
    },
    "Onglets.lua": {
@@ -228,12 +228,12 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "138f2d64b8ef830c6d1c1d4ce270bd0ac5169aca001d1f52e05092dd53349230",
+    "sha256": "728449402d36f1e50281198b2d634d0a057dc28546355e6c6deb88f5b74d00f1",
     "taille": 731
    },
    "Donnees/Auto.lua": {
-    "sha256": "86e165ed35c5e9a5ea2bab4ea37886ab1e65b20f51364b46a114c7546ca63bc4",
-    "taille": 2499723
+    "sha256": "c7b151f12b498a177d49460e6d517ce89ab9400b2adf8a82ce1856d433cee6da",
+    "taille": 2499963
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "c35aafbc892b7647aee1be8c091cf91be9767c51ad7e0140cb1c83099dfe929f",
@@ -312,18 +312,18 @@
     "taille": 841062
    },
    "Langue.lua": {
-    "sha256": "188768c4c438b2eaca2d98e35adfcc0302e2d3ad726c497e7ecea3a41eb64e06",
-    "taille": 149003
+    "sha256": "66cdeaa591e128c32b424073d704c1a5cdf34d04dff6ea6c79c1507c6dc6a111",
+    "taille": 149132
    }
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "b13944fc1b5ec06c6fa751a73bb12203c73255f3e207d2b075681cbcc5538c8e",
+    "sha256": "2711c86e3cdc3af545edb47b251e16c9caacaf8cabc8f3fc4b180dc79a6f797f",
     "taille": 723
    },
    "Donnees/Auto.lua": {
-    "sha256": "6a684040e90059f6f3c61a93bb584b84b0eb46272ee7fbb79facb61a2dc10867",
-    "taille": 2479558
+    "sha256": "3abfaf8470052d8d66738dc318f104153aa9de74e68507d1fdf82a60c18cc1cd",
+    "taille": 2479812
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "4fa0f179861bbe802cbcdbc948b64c3718e0dea6e10e2a228e8e5d60968c7281",
@@ -402,18 +402,18 @@
     "taille": 839515
    },
    "Langue.lua": {
-    "sha256": "4fce73d938832d493e1249505417fec8bedaeeaef354927532e23e281c010c9d",
-    "taille": 140560
+    "sha256": "9f1710aa2e6623f721c8199a12eb35cab4f4288d838f09fbf8abf34205757442",
+    "taille": 140688
    }
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "d577b54a3259e8ae1ac890dad135f4ec864c0361a8a56a685dc884a1a96e1fc9",
+    "sha256": "c60f0d0e1373df9ed9eaa10c1ece53f5e8a31cd55779486e26fd89b6e0da2896",
     "taille": 854
    },
    "Donnees/Auto.lua": {
-    "sha256": "b262756d9a1e79385c24a11b920010068da8a7477c7f324f20193ce1b5a8af77",
-    "taille": 3255062
+    "sha256": "92ed22e0281f08814260075d1b8399721a303e3ec5e569af4b9167fa70024b9d",
+    "taille": 3255396
    },
    "Donnees/O_desc1.lua": {
     "sha256": "8e9257c0cf4ecd92024bc8f007fbe06e7d47f4138df2969da20fa6c559950652",
@@ -504,8 +504,8 @@
     "taille": 1155285
    },
    "Langue.lua": {
-    "sha256": "ba08d8055a3a1e688a9ddd3725f9956edf30b9b44eee98e30570c04c97c04efd",
-    "taille": 195306
+    "sha256": "8d207c2618008aeb664d15267b0e69d155ac77742cde0f8ed32b14bfe9add6f5",
+    "taille": 195472
    },
    "Polices/DejaVuSansCondensed.ttf": {
     "sha256": "8b4d7f13947aa922594024f078cc9e89e8aa1ae6172150cbfe83f234be4f8985",
@@ -518,12 +518,12 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "e0496110f0340f0c2158f8b75783b881226eb4469ce4cb5f26a189152167e06f",
+    "sha256": "de572f1826be8dc499b9948a7ad6f3f3930b1efa89dad1dbe6740f85bcec606a",
     "taille": 343
    },
    "Donnees/Auto.lua": {
-    "sha256": "0320eb29ebd55e7a88b1cb2463d9746d0c5bb1b6026fa435ee525ff51c63345b",
-    "taille": 2468310
+    "sha256": "db2950ea695e7b9d7d55a737e0240ecba0eb9ae8c106610c5af08c2467190372",
+    "taille": 2468572
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e408453e7c6ca473e32c236afb0b9c2e680ba750695e2d9978eabc2f8f14d60e",
@@ -534,18 +534,18 @@
     "taille": 833626
    },
    "Langue.lua": {
-    "sha256": "caaab9dd92d72d90ec30aa71ded4f940dbb2ffca7955be9f5ed0c6d081d79364",
-    "taille": 141742
+    "sha256": "c266286015d0d5999de7e6df4c77601132f8e807babf9e298a72a8e6539751bf",
+    "taille": 141870
    }
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "e183c708e38a8a634686e288b68c342fc9c19444f1f6204457caf2a6e791aab4",
+    "sha256": "55307babe24b0736ed318ae95c76225f38eaee3aac10606272066d9c910a7508",
     "taille": 478
    },
    "Donnees/Auto.lua": {
-    "sha256": "f721d62ae7ee63aab3c0e1281ec2861ad5a8448bd822bd6d58849f582b8abcda",
-    "taille": 2452741
+    "sha256": "2a463884dbc59d1b408a5c07c0a8876b9c5ff015687e0b86e202d2f5227a62bc",
+    "taille": 2452997
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e261894b61c198c7213cbbc1c1f8095b776faaa27e2c0298b9777da52bd0975c",
@@ -580,8 +580,8 @@
     "taille": 815304
    },
    "Langue.lua": {
-    "sha256": "08a98ed96524a526a892a6df1d63dea36b0882e77c0f7ffe3200b7ddba2da8d2",
-    "taille": 141707
+    "sha256": "80566148ebc8963b4c9eb3d255d10e40ba1529c950aa6add5755e6c0d6384d80",
+    "taille": 141843
    }
   }
  },
