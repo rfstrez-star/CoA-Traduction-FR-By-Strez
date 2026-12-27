@@ -37,7 +37,7 @@ Il affiche le jeu en français : quêtes, dialogues, infobulles, sorts, objets, 
 
 ## 🆕 Installateur Windows (le plus simple)
 
-**[⬇ CoA_Translate_Installateur.exe](https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez/raw/main/Telechargement/CoA_Translate_Installateur.exe)** (12 Mo, aucune installation nécessaire) :
+**[⬇ CoA_Translate_Installateur.exe](https://github.com/rfstrez-star/CoA-Traduction-FR-By-Strez/raw/main/Telechargement/CoA_Translate_Installateur.exe)** (10 Mo, aucune installation nécessaire) :
 
 ![Le launcher](Images/launcher_fr.png)
 

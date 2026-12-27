@@ -10,35 +10,23 @@ import (
 	"path/filepath"
 	"strings"
 	"syscall"
-	"unsafe"
 
-	"github.com/lxn/walk"
-	. "github.com/lxn/walk/declarative"
 	"github.com/lxn/win"
 )
 
 type appli struct {
 	vue
 	actions
-	mw            *walk.MainWindow
-	cw            *walk.CustomWidget
+	fenetre
 	toile         *toile
 	reglages      Reglages
 	manif         *Manifeste
 	numero        int  // vérification en cours ; les réponses des précédentes sont ignorées
 	langueChangee bool // la langue du jeu reste à régler
 	relance       bool // le launcher vient de se mettre à jour
-	ancienProc    uintptr
-	pixels        []byte
 }
 
-func (a *appli) sync(f func()) { a.mw.Synchronize(f) }
-
-func (a *appli) rafraichirVue() {
-	if a.cw != nil {
-		a.cw.Invalidate()
-	}
-}
+func (a *appli) rafraichirVue() { a.fenetre.redessiner() }
 
 func (a *appli) dire(s string, erreur bool) {
 	a.etat, a.etatErreur = s, erreur
@@ -251,7 +239,7 @@ func (a *appli) mettreAJourLanceur() {
 		a.sync(func() {
 			a.occupe, a.progres = "", 0
 			if err == nil {
-				a.mw.Close()
+				a.fermerFenetre()
 				return
 			}
 			a.ouvrirBoite(&boite{titre: a.t("titre"), texte: fmt.Sprintf(a.t("lanceurerr"), err.Error()), erreur: true,
@@ -275,7 +263,7 @@ func (a *appli) choisirLangue(i int) {
 	} else {
 		a.langueChangee = true
 	}
-	a.mw.SetTitle(a.t("titre"))
+	a.fenetre.titre(a.t("titre"))
 	a.verifierTout(false)
 }
 
@@ -293,11 +281,10 @@ func (a *appli) credits() {
 }
 
 func (a *appli) changerDossier() {
-	dlg := walk.FileDialog{Title: a.t("choisir")}
-	if ok, err := dlg.ShowBrowseFolder(a.mw); err != nil || !ok {
+	d := a.choisirDossier(a.t("choisir"))
+	if d == "" {
 		return
 	}
-	d := dlg.FilePath
 	if !strings.EqualFold(filepath.Base(d), "AddOns") {
 		if c := filepath.Join(d, "Interface", "AddOns"); estAddOns(c) {
 			d = c
@@ -334,133 +321,6 @@ func (a *appli) brancher() {
 	}
 }
 
-const spiZone = 0x0030 // SPI_GETWORKAREA
-
-var (
-	setDIBitsToDevice = syscall.NewLazyDLL("gdi32.dll").NewProc("SetDIBitsToDevice")
-	trackMouseEvent   = syscall.NewLazyDLL("user32.dll").NewProc("TrackMouseEvent")
-	dwmAttribut       = syscall.NewLazyDLL("dwmapi.dll").NewProc("DwmSetWindowAttribute")
-)
-
-// peindre : dessine la vue puis copie l'image dans la fenêtre.
-func (a *appli) peindre(canvas *walk.Canvas, _ walk.Rectangle) error {
-	a.vue.dessiner(a.toile, &a.actions)
-	b := a.toile.img.Bounds()
-	src := a.toile.img.Pix
-	if len(a.pixels) != len(src) {
-		a.pixels = make([]byte, len(src))
-	}
-	for i := 0; i < len(src); i += 4 {
-		a.pixels[i], a.pixels[i+1], a.pixels[i+2] = src[i+2], src[i+1], src[i]
-	}
-	bi := win.BITMAPINFOHEADER{BiWidth: int32(b.Dx()), BiHeight: -int32(b.Dy()), BiPlanes: 1, BiBitCount: 32, BiCompression: win.BI_RGB}
-	bi.BiSize = uint32(unsafe.Sizeof(bi))
-	setDIBitsToDevice.Call(uintptr(canvas.HDC()), 0, 0, uintptr(b.Dx()), uintptr(b.Dy()), 0, 0, 0, uintptr(b.Dy()),
-		uintptr(unsafe.Pointer(&a.pixels[0])), uintptr(unsafe.Pointer(&bi)), 0)
-	return nil
-}
-
-func (a *appli) survoler(id string) {
-	if id != a.survol {
-		a.survol = id
-		a.rafraichirVue()
-	}
-}
-
-// touche : clavier (Tab pour se déplacer, Entrée ou Espace pour valider, Échap pour fermer).
-func (a *appli) touche(k uintptr) {
-	switch k {
-	case win.VK_TAB:
-		sens := 1
-		if win.GetKeyState(win.VK_SHIFT) < 0 {
-			sens = -1
-		}
-		a.tabulation(sens)
-	case win.VK_RETURN, win.VK_SPACE:
-		for _, z := range a.zones {
-			if z.id == a.focus && z.action != nil {
-				z.action()
-				break
-			}
-		}
-	case win.VK_ESCAPE:
-		a.fermer()
-	case win.VK_DOWN:
-		a.defilement++
-	case win.VK_UP:
-		a.defilement--
-	}
-	a.rafraichirVue()
-}
-
-// messages : souris et clavier de la zone dessinée.
-func (a *appli) messages(h win.HWND, msg uint32, w, l uintptr) uintptr {
-	x, y := float64(int16(l))/a.toile.k, float64(int16(l>>16))/a.toile.k
-	switch msg {
-	case win.WM_GETDLGCODE:
-		return win.DLGC_WANTALLKEYS
-	case win.WM_MOUSEMOVE:
-		id := ""
-		if z := a.zoneSous(x, y); z != nil {
-			id = z.id
-		}
-		a.survoler(id)
-		t := struct {
-			taille, drapeaux uint32
-			h                win.HWND
-			delai            uint32
-		}{drapeaux: 2, h: h} // TME_LEAVE
-		t.taille = uint32(unsafe.Sizeof(t))
-		trackMouseEvent.Call(uintptr(unsafe.Pointer(&t)))
-	case 0x02A3: // WM_MOUSELEAVE
-		a.survoler("")
-	case win.WM_SETCURSOR:
-		for _, z := range a.zones {
-			if z.id == a.survol && z.action != nil {
-				win.SetCursor(win.LoadCursor(0, win.MAKEINTRESOURCE(win.IDC_HAND)))
-				return 1
-			}
-		}
-		win.SetCursor(win.LoadCursor(0, win.MAKEINTRESOURCE(win.IDC_ARROW)))
-		return 1
-	case win.WM_LBUTTONDOWN:
-		win.SetFocus(h)
-		a.focus = ""
-	case win.WM_LBUTTONUP:
-		z := a.zoneSous(x, y)
-		if z != nil && z.action != nil {
-			z.action()
-		} else if a.menu && (z == nil || z.id == "fond") {
-			a.fermer()
-		}
-		a.rafraichirVue()
-		return 0
-	case win.WM_MOUSEWHEEL:
-		if int16(w>>16) < 0 {
-			a.defilement++
-		} else {
-			a.defilement--
-		}
-		a.rafraichirVue()
-		return 0
-	case win.WM_KEYDOWN:
-		a.touche(w)
-		return 0
-	}
-	return win.CallWindowProc(a.ancienProc, h, msg, w, l)
-}
-
-// echelle : agrandissement de Windows, réduit si la fenêtre ne tient pas à l'écran.
-func echelle(dpi int) float64 {
-	k := float64(dpi) / 96
-	var r win.RECT
-	if win.SystemParametersInfo(spiZone, 0, unsafe.Pointer(&r), 0) {
-		l, h := float64(r.Right-r.Left)-20*k, float64(r.Bottom-r.Top)-45*k
-		k = min(k, l/largeurVue, h/hauteurVue)
-	}
-	return max(k, .6)
-}
-
 func main() {
 	a := &appli{reglages: lireReglages()}
 	if exe, err := os.Executable(); err == nil {
@@ -481,46 +341,13 @@ func main() {
 	}
 	a.brancher()
 
-	icone, _ := walk.NewIconFromResourceId(2)
-	err := MainWindow{
-		AssignTo: &a.mw,
-		Title:    a.t("titre"),
-		Visible:  false,
-		Layout:   VBox{MarginsZero: true},
-		Children: []Widget{
-			CustomWidget{AssignTo: &a.cw, PaintPixels: a.peindre, PaintMode: PaintNoErase, Style: win.WS_TABSTOP},
-		},
-	}.Create()
-	if err != nil {
-		walk.MsgBox(nil, "Addons CoA by Strez", "Erreur au démarrage : "+err.Error(), walk.MsgBoxIconError)
+	a.dossier = a.reglages.AddOns
+	if err := a.ouvrirFenetre(); err != nil {
+		win.MessageBox(0, syscall.StringToUTF16Ptr("Erreur au démarrage : "+err.Error()), syscall.StringToUTF16Ptr("Addons CoA by Strez"), win.MB_ICONERROR)
 		return
 	}
-	if icone != nil {
-		a.mw.SetIcon(icone)
-	}
-	h := a.mw.Handle()
-	a.toile = nouvelleToile(largeurVue, hauteurVue, echelle(a.mw.DPI()))
-
-	// Fenêtre de taille fixe, au milieu de l'écran, barre de titre sombre (Windows 10 et 11).
-	win.SetWindowLong(h, win.GWL_STYLE, win.GetWindowLong(h, win.GWL_STYLE)&^(win.WS_THICKFRAME|win.WS_MAXIMIZEBOX))
-	oui := int32(1)
-	if dwmAttribut.Find() == nil {
-		dwmAttribut.Call(uintptr(h), 20, uintptr(unsafe.Pointer(&oui)), 4)
-	}
-	b := a.toile.img.Bounds()
-	r := win.RECT{Right: int32(b.Dx()), Bottom: int32(b.Dy())}
-	win.AdjustWindowRect(&r, uint32(win.GetWindowLong(h, win.GWL_STYLE)), false)
-	l, ht := r.Right-r.Left, r.Bottom-r.Top
-	var z win.RECT
-	win.SystemParametersInfo(spiZone, 0, unsafe.Pointer(&z), 0)
-	win.SetWindowPos(h, 0, z.Left+(z.Right-z.Left-l)/2, z.Top+max(0, (z.Bottom-z.Top-ht)/2), l, ht, win.SWP_NOZORDER|win.SWP_FRAMECHANGED)
-
-	a.ancienProc = win.SetWindowLongPtr(a.cw.Handle(), win.GWLP_WNDPROC, syscall.NewCallback(a.messages))
-	a.mw.SetVisible(true)
-	win.SetFocus(a.cw.Handle())
-	a.dossier = a.reglages.AddOns
 	if !a.choixLangue {
 		a.verifierTout(true)
 	}
-	a.mw.Run()
+	a.boucle()
 }

@@ -277,6 +277,16 @@ func (v *vue) actualites(t *toile, a *actions) {
 
 func (v *vue) liste(t *toile, a *actions) {
 	const x0, larg = 388., 624.
+	if len(v.lignes) == 0 { // rien à montrer tant que la liste n'est pas arrivée
+		c := cDoux
+		if v.etatErreur {
+			c = cRouge
+		}
+		l, _ := t.lignes(v.etat, larg-120, titre, 20, 5)
+		for i, s := range l {
+			t.texte(s, x0+(larg-t.largeur(s, titre, 20))/2, 290-float64(len(l))*13+float64(i)*26, titre, 20, c)
+		}
+	}
 	max := len(v.lignes) - nbLignes
 	if v.defilement > max {
 		v.defilement = max
