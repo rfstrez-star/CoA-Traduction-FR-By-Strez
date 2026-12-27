@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 1.5.12 — 27/12/2026
+
+- 231 nouveaux textes en français (203 dans les autres langues) : quêtes de Gangrebois, de la Croisade écarlate et de Chanteguerre (Orneval), Pierres de retraite, caches du tableau d'affichage, objets, PNJ.
+
 ## 1.5.11 — 27/12/2026
 
 - Annonces de champ de bataille : le format réel du serveur (« [BG Queue Announcer]:|r Random Battleground… ») n'était pas reconnu. Nom, saison et « Started! » sont maintenant traduits.
