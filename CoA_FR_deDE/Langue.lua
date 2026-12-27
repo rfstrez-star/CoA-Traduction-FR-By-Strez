@@ -148,6 +148,8 @@ L["Hiver"] = "Winter"
 L["Printemps"] = "Frühling"
 L["Été"] = "Sommer"
 L["Automne"] = "Herbst"
+L["Haut fait obtenu par %s le %s"] = "Erfolg errungen von %s am %s"
+L["Haut fait en cours pour %s"] = "Erfolg in Arbeit für %s"
 ns.mots.a = " bis "
 ns.mots.recharge = " (%s %s Abklingzeit)"
 ns.mots.unites = { ["sec"] = "Sek.", ["secs"] = "Sek.", ["second"] = "Sek.", ["seconds"] = "Sek.", ["min"] = "Min.", ["mins"] = "Min.", ["minute"] = "Min.", ["minutes"] = "Min.", ["hour"] = "Std.", ["hours"] = "Std.", ["hr"] = "Std.", ["hrs"] = "Std.", ["day"] = "Tag(e)", ["days"] = "Tag(e)" }

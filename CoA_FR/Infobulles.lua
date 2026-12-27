@@ -186,7 +186,40 @@ ns.AuDemarrage(function()
     ns.AuScript(nom, "OnTooltipCleared", function(bulle) bulle.coafrAnglais = nil end)
   end
   ns.AuScript("GameTooltip", "OnTooltipSetUnit", unite)
+  for _, nom in ipairs({ "GameTooltip", "ItemRefTooltip" }) do
+    local bulle = _G[nom]
+    if bulle and bulle.SetHyperlink then hooksecurefunc(bulle, "SetHyperlink", ns.Proteger(ns.BulleLien)) end
+  end
 end)
+
+-- Infobulle d'un lien de haut fait (clic sur un haut fait dans la discussion).
+local OBTENU = {
+  { "^Achievement earned by (.+) on (%d+)/(%d+)/(%d+)$", "Haut fait obtenu par %s le %s" },
+  { "^Achievement in progress by (.+)$", "Haut fait en cours pour %s" },
+}
+function ns.BulleLien(bulle, lien)
+  if not ns.reglages.actif or type(lien) ~= "string" or not lien:find("achievement:", 1, true) then return end
+  if ns.reglages.anglaisAlt and IsAltKeyDown() then return end
+  local nom = bulle:GetName()
+  if not nom then return end
+  for i = 1, bulle:NumLines() do
+    local fs = _G[nom .. "TextLeft" .. i]
+    local t = fs and fs:GetText()
+    if t then
+      for _, o in ipairs(OBTENU) do
+        local qui, m, j, a = t:match(o[1])
+        if qui then
+          local fr = m and ns.T(o[2], qui, j .. "/" .. m .. "/" .. a) or ns.T(o[2], qui)
+          ns.poses[fr] = true
+          fs:SetText(fr)
+          break
+        end
+      end
+    end
+  end
+  lignes(bulle, "hautfait", "hautfait")
+  bulle:Show()
+end
 
 -- « Sell Price: » devant le prix de vente des objets (cadre d'argent ajoute a
 -- l'infobulle par le jeu).

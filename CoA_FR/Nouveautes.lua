@@ -2,6 +2,7 @@
 local _, ns = ...
 ns.NOUVEAUTES = {
   frFR = {
+    "1.5.13 : la fenêtre qui s'ouvre en cliquant sur un haut fait dans la discussion est maintenant traduite (nom, description, « Haut fait obtenu par … le … »).",
     "1.5.12 : 231 nouveaux textes traduits (quêtes de Gangrebois, de la Croisade écarlate et de Chanteguerre, Pierres de retraite, caches du tableau d'affichage, objets…).",
     "1.5.11 : les annonces de champ de bataille dans la discussion sont maintenant traduites (« Champ de bataille aléatoire », saisons, « Commencé ! »). 284 nouveaux textes traduits (donjons du tableau d'affichage, Silithus, Gangrebois, Maleterres, enchantements, objets…).",
     "1.5.10 : la carte du monde en plein écran est de nouveau traduite (titre, continents, zones survolées). Annonces de champ de bataille : saisons (Hiver…) et « Commencé ! » traduits.",
@@ -48,6 +49,7 @@ ns.NOUVEAUTES = {
     "Statistiques par catégorie : /coafr stats.",
   },
   deDE = {
+    "1.5.13: Das Fenster, das sich beim Klick auf einen Erfolg im Chat öffnet, wird jetzt übersetzt (Name, Beschreibung, „Erfolg errungen von … am …“).",
     "1.5.12: 203 neue übersetzte Texte (Quests in Teufelswald, Scharlachroter Kreuzzug und Kriegshymnenklan, Steine des Rückzugs, Aushangtafel-Truhen, Gegenstände…).",
     "1.5.11: Schlachtfeld-Ansagen im Chat werden jetzt übersetzt („Zufälliges Schlachtfeld“, Jahreszeiten, „Gestartet!“). 233 neue übersetzte Texte (Dungeons der Aushangtafel, Silithus, Teufelswald, Pestländer, Verzauberungen, Gegenstände…).",
     "1.5.10: Die Weltkarte im Vollbild wird wieder übersetzt (Titel, Kontinente, Zonen beim Überfahren). Schlachtfeld-Ansagen: Jahreszeiten (Winter…) und „Gestartet!“ übersetzt.",
@@ -89,6 +91,7 @@ ns.NOUVEAUTES = {
     "Statistik nach Kategorien: /coafr stats.",
   },
   esES = {
+    "1.5.13: la ventana que se abre al hacer clic en un logro del chat ya se traduce (nombre, descripción, «Logro conseguido por … el …»).",
     "1.5.12: 203 textos nuevos traducidos (misiones de Frondavil, la Cruzada Escarlata y Grito de Guerra, Piedras de retiro, alijos del tablón, objetos…).",
     "1.5.11: los avisos de campo de batalla en el chat ya se traducen («Campo de batalla aleatorio», estaciones, «¡Ha comenzado!»). 233 textos nuevos traducidos (mazmorras del tablón, Silithus, Frondavil, Tierras de la Peste, encantamientos, objetos…).",
     "1.5.10: el mapa del mundo a pantalla completa vuelve a estar traducido (título, continentes, zonas al pasar el ratón). Avisos de campo de batalla: estaciones (Invierno…) y «¡Ha comenzado!» traducidos.",
@@ -129,6 +132,7 @@ ns.NOUVEAUTES = {
     "Estadísticas por categoría: /coafr stats.",
   },
   ruRU = {
+    "1.5.13: окно, открывающееся при щелчке по достижению в чате, теперь переводится (название, описание, «Достижение получено: …»).",
     "1.5.12: 203 новых переведённых текста (задания Оскверненного леса, Алого ордена и Песни Войны, Камни отступления, тайники доски объявлений, предметы…).",
     "1.5.11: объявления полей боя в чате теперь переводятся («Случайное поле боя», сезоны, «Началось!»). 233 новых переведённых текста (подземелья доски объявлений, Силитус, Оскверненный лес, Чумные земли, чары, предметы…).",
     "1.5.10: карта мира в полноэкранном режиме снова переведена (заголовок, континенты, зоны при наведении). Объявления полей боя: сезоны (Зима…) и «Началось!» переведены.",
@@ -169,6 +173,7 @@ ns.NOUVEAUTES = {
     "Статистика по категориям: /coafr stats.",
   },
   itIT = {
+    "1.5.13: la finestra che si apre cliccando su un'impresa nella chat ora è tradotta (nome, descrizione, «Impresa ottenuta da … il …»).",
     "1.5.12: 203 nuovi testi tradotti (missioni di Vilbosco, della Crociata Scarlatta e dei Cantaguerra, Pietre del Ritiro, forzieri della bacheca, oggetti…).",
     "1.5.11: gli annunci dei campi di battaglia nella chat ora sono tradotti («Campo di battaglia casuale», stagioni, «Iniziato!»). 233 nuovi testi tradotti (spedizioni della bacheca, Silithus, Vilbosco, Terre Infette, incantamenti, oggetti…).",
     "1.5.10: la mappa del mondo a schermo intero è di nuovo tradotta (titolo, continenti, zone al passaggio del mouse). Annunci dei campi di battaglia: stagioni (Inverno…) e «Iniziato!» tradotti.",
@@ -210,6 +215,7 @@ ns.NOUVEAUTES = {
     "Statistiche per categoria: /coafr stats.",
   },
   ptBR = {
+    "1.5.13: a janela que abre ao clicar numa conquista no chat agora é traduzida (nome, descrição, «Conquista obtida por … em …»).",
     "1.5.12: 203 novos textos traduzidos (missões de Selvaruína, da Cruzada Escarlate e do Brado Guerreiro, Pedras de Retiro, baús do quadro de avisos, itens…).",
     "1.5.11: os avisos de campo de batalha no chat agora são traduzidos («Campo de Batalha Aleatório», estações, «Começou!»). 233 novos textos traduzidos (masmorras do quadro de avisos, Silithus, Selvaruína, Terras Pestilentas, encantamentos, itens…).",
     "1.5.10: o mapa-múndi em tela cheia voltou a ser traduzido (título, continentes, zonas ao passar o mouse). Avisos de campo de batalha: estações (Inverno…) e «Começou!» traduzidos.",

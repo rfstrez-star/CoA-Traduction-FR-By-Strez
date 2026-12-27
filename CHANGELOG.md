@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 1.5.13 — 27/12/2026
+
+- Infobulle d'un lien de haut fait (clic dans la discussion) : nom, description et objectifs traduits ; « Achievement earned by X on MM/JJ/AAAA » devient « Haut fait obtenu par X le JJ/MM/AAAA » (6 langues).
+- « Path to Descension: Reach Level N! » traduit.
+
 ## 1.5.12 — 27/12/2026
 
 - 231 nouveaux textes en français (203 dans les autres langues) : quêtes de Gangrebois, de la Croisade écarlate et de Chanteguerre (Orneval), Pierres de retraite, caches du tableau d'affichage, objets, PNJ.

@@ -148,6 +148,8 @@ L["Hiver"] = "Invierno"
 L["Printemps"] = "Primavera"
 L["Été"] = "Verano"
 L["Automne"] = "Otoño"
+L["Haut fait obtenu par %s le %s"] = "Logro conseguido por %s el %s"
+L["Haut fait en cours pour %s"] = "Logro en curso para %s"
 ns.mots.a = " a "
 ns.mots.recharge = " (%s %s de reutilización)"
 ns.mots.unites = { ["sec"] = "s", ["secs"] = "s", ["second"] = "s", ["seconds"] = "s", ["min"] = "min", ["mins"] = "min", ["minute"] = "min", ["minutes"] = "min", ["hour"] = "h", ["hours"] = "h", ["hr"] = "h", ["hrs"] = "h", ["day"] = "día(s)", ["days"] = "día(s)" }

@@ -148,6 +148,8 @@ L["Hiver"] = "Зима"
 L["Printemps"] = "Весна"
 L["Été"] = "Лето"
 L["Automne"] = "Осень"
+L["Haut fait obtenu par %s le %s"] = "Достижение получено: %s, %s"
+L["Haut fait en cours pour %s"] = "Достижение в процессе: %s"
 ns.mots.a = " – "
 ns.mots.recharge = " (восстановление: %s %s)"
 ns.mots.unites = { ["sec"] = "сек.", ["secs"] = "сек.", ["second"] = "сек.", ["seconds"] = "сек.", ["min"] = "мин.", ["mins"] = "мин.", ["minute"] = "мин.", ["minutes"] = "мин.", ["hour"] = "ч.", ["hours"] = "ч.", ["hr"] = "ч.", ["hrs"] = "ч.", ["day"] = "дн.", ["days"] = "дн." }

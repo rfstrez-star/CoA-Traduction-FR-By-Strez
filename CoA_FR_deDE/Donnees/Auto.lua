@@ -312,7 +312,9 @@ t["|TInterface/ICONS/nhi_corruptionpower:40:40:-22:0|t|rOpen world scaling! |cff
 t = ns.textes.hautfait or {}
 ns.textes.hautfait = t
 t["Adventurer Mode Level: {1}"]="Stufe des Abenteurermodus: {1}"
+t["Continue your journey and acquire enough experience to reach level {1}."]="Setzt Eure Reise fort und sammelt genug Erfahrung, um Stufe {1} zu erreichen."
 t["Interested in a World Tour?"]="Interesse an einer Weltreise?"
+t["Path to Descension: Reach Level {1}!"]="Pfad des Abstiegs: Erreicht Stufe {1}!"
 t["Reach level {1} as a Necromancer"]="Erreicht Stufe {1} als Nekromant"
 t["Reach level {1} as a Venomancer"]="Erreicht Stufe {1} als Giftbeschwörer"
 t["Realm First! Explore Alexston Farmstead in Westfall"]="Erster des Realms! Erkundet Alexstons Bauernhof in Westfall"
