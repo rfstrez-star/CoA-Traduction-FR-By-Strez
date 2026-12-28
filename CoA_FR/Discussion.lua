@@ -81,7 +81,14 @@ local function remplir(m, ...)
     if m.traduire and not v:find("|", 1, true) then
       local avant = ns.muet
       ns.muet = true
-      v = ns.Traduire(v, "interface") or v
+      local fr = ns.Traduire(v, "interface")
+      if not fr then
+        -- « Create Bone Reliquary (Rank 2) » : le sort est connu sans son rang.
+        local sortNom, rang = v:match("^(.-) %(Rank (%d+)%)$")
+        local frNom = sortNom and ns.Traduire(sortNom, "sort")
+        if frNom then fr = frNom .. " (" .. ns.T("Rang %s", rang) .. ")" end
+      end
+      v = fr or v
       ns.muet = avant
     end
     valeurs[m.ordre[i] or i] = v
@@ -154,6 +161,11 @@ local function filtre(systeme)
     local ok, fr = pcall(function()
       local m = ns.TraduireAnnonce(message)
       if m == message and systeme then m = ns.TraduireMessage(message) or message end
+      -- Messages du serveur sans modele du jeu (« The Horde wins! », annonces de Descension…) :
+      -- traduits s'ils sont connus, sinon notes pour le prochain releve.
+      if m == message and systeme and not message:find("|H", 1, true) then
+        m = ns.Traduire(message, "interface") or message
+      end
       return ns.TraduireLiens(m)
     end)
     if ok and fr ~= message then return false, fr, ... end
@@ -165,12 +177,47 @@ local JOUEURS = { "SAY", "YELL", "GUILD", "OFFICER", "PARTY", "PARTY_LEADER", "R
   "RAID_WARNING", "BATTLEGROUND", "BATTLEGROUND_LEADER", "WHISPER", "WHISPER_INFORM", "CHANNEL",
   "EMOTE", "AFK", "DND", "BN_WHISPER", "BN_WHISPER_INFORM" }
 local JEU = { "SYSTEM", "LOOT", "MONEY", "CURRENCY", "SKILL", "TRADESKILLS", "OPENING", "COMBAT_XP_GAIN",
-  "COMBAT_HONOR_GAIN", "COMBAT_FACTION_CHANGE", "ACHIEVEMENT", "GUILD_ACHIEVEMENT" }
+  "COMBAT_HONOR_GAIN", "COMBAT_FACTION_CHANGE", "ACHIEVEMENT", "GUILD_ACHIEVEMENT",
+  "BG_SYSTEM_NEUTRAL", "BG_SYSTEM_ALLIANCE", "BG_SYSTEM_HORDE" }
+
+-- Messages de montee de niveau : le jeu les ecrit directement dans la discussion
+-- (sans evenement de discussion), on les traduit au passage.
+local STATS = { Strength = "Force", Agility = "Agilité", Stamina = "Endurance", Intellect = "Intelligence", Spirit = "Esprit" }
+local NIVEAU = {
+  { "^Congratulations, you have reached level (%d+)!$", "Félicitations, vous avez atteint le niveau %s !" },
+  { "^You have gained (%d+) hit points and (%d+) mana%.$", "Vous avez gagné %s points de vie et %s points de mana." },
+  { "^You have gained (%d+) hit points%.$", "Vous avez gagné %s points de vie." },
+  { "^You have gained (%d+) talent points?%.$", "Vous avez gagné %s point(s) de talent." },
+  { "^Your (%a+) increases by (%d+)%.$", "Votre %s augmente de %s." },
+}
+function ns.TraduireNiveau(texte)
+  if type(texte) ~= "string" or not actif() then return end
+  for _, n in ipairs(NIVEAU) do
+    local a, b = texte:match(n[1])
+    if a then
+      if STATS[a] then a = ns.T(STATS[a]) elseif n[1]:find("Your", 1, true) then return end
+      local fr = ns.T(n[2], a, b)
+      ns.poses[fr] = true
+      return fr
+    end
+  end
+end
 
 ns.AuDemarrage(function()
   local joueurs, jeu = filtre(false), filtre(true)
   for _, e in ipairs(JOUEURS) do ChatFrame_AddMessageEventFilter("CHAT_MSG_" .. e, joueurs) end
   for _, e in ipairs(JEU) do ChatFrame_AddMessageEventFilter("CHAT_MSG_" .. e, jeu) end
+  for i = 1, NUM_CHAT_WINDOWS or 10 do
+    local cadre = _G["ChatFrame" .. i]
+    if cadre and type(cadre.AddMessage) == "function" and not cadre.coafrNiveau then
+      local origine = cadre.AddMessage
+      cadre.coafrNiveau = true
+      cadre.AddMessage = function(self, texte, ...)
+        local ok, fr = pcall(ns.TraduireNiveau, texte)
+        return origine(self, ok and fr or texte, ...)
+      end
+    end
+  end
 
   local function saisie(zone)
     local t = zone:GetText()

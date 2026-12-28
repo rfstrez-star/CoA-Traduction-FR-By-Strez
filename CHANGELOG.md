@@ -1,5 +1,13 @@
 # Historique des versions
 
+## 1.5.14 — 28/12/2026
+
+- Menus du clic droit sur les portraits (soi, cible, groupe…) traduits, et leurs entrées inconnues notées au relevé.
+- Discussion : messages de champ de bataille (canaux BG_SYSTEM) traduits ; messages serveur connus traduits, les autres notés au relevé.
+- Montée de niveau : niveau, vie/mana, points de talent et caractéristiques traduits (6 langues).
+- « Vous avez appris un nouveau sort : X (Rang N) » : le nom du sort est traduit malgré le rang.
+- 60 nouveaux textes en français (57 dans les autres langues).
+
 ## 1.5.13 — 27/12/2026
 
 - Infobulle d'un lien de haut fait (clic dans la discussion) : nom, description et objectifs traduits ; « Achievement earned by X on MM/JJ/AAAA » devient « Haut fait obtenu par X le JJ/MM/AAAA » (6 langues).

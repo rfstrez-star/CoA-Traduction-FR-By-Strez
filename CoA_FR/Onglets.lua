@@ -596,7 +596,8 @@ local function menu(niveau, _, cadre)
   if not (ns.reglages and ns.reglages.actif) then return end
   local jeu = false
   if not menuDiscussion(cadre) then
-    jeu = menuDuJeu(cadre)
+    -- Menu d'un portrait (clic droit sur soi, la cible, le groupe…).
+    jeu = type(cadre) == "table" and (cadre.which ~= nil or cadre.unit ~= nil) or menuDuJeu(cadre)
     if not jeu then return end
   end
   niveau = niveau or 1
