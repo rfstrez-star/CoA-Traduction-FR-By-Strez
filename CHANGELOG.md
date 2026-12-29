@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 1.5.17 — 29/12/2026
+
+- 266 nouveaux textes en français (237 dans les autres langues) : Barbare (sorts, prérequis de rang, quête de la Bande de guerre), forêt d'Elwynn, Berceau-de-l'Hiver, Silithus (Hazzali), Cache du Corbeau, médaillons de raid, objets.
+
 ## 1.5.16 — 29/12/2026
 
 - Nom du PNJ traduit en titre des fenêtres de dialogue et de quête, et comme auteur de ses répliques dans la discussion.
