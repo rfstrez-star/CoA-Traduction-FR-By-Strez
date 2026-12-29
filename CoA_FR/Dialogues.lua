@@ -1,7 +1,17 @@
 -- Dialogues des PNJ et repliques dans la discussion.
 local _, ns = ...
 
+-- Nom du PNJ en titre des fenetres de dialogue et de quete.
+local function nomPnj()
+  if not ns.reglages.actif or not UnitExists("npc") or UnitIsPlayer("npc") then return end
+  for _, nom in ipairs({ "GossipFrameNpcNameText", "QuestFrameNpcNameText" }) do
+    ns.Poser(nom, "pnj")
+  end
+end
+ns.NomPnj = nomPnj
+
 local function dialogue()
+  nomPnj()
   ns.Poser("GossipGreetingText", "dialogue")
   ns.Poser("GossipFrameGreetingGoodbyeButton", "interface")
   for i = 1, 32 do
@@ -19,14 +29,23 @@ end
 local function replique(_, _, message, auteur, langue, canal, cible, ...)
   local vise = type(cible) == "string" and cible ~= "" and cible ~= auteur and cible or nil
   local ok, fr = pcall(ns.Traduire, message, "replique", vise)
-  if ok and fr then
-    return false, fr, auteur, langue, canal, cible, ...
+  -- Le nom du PNJ qui parle (« Evonice Fumesuie dit : … »).
+  local avant = ns.muet
+  ns.muet = true
+  local okNom, nom = pcall(ns.Traduire, auteur, "pnj")
+  ns.muet = avant
+  nom = okNom and nom or nil
+  if (ok and fr) or nom then
+    return false, (ok and fr) or message, nom or auteur, langue, canal, cible, ...
   end
   return false
 end
 
 ns.AuDemarrage(function()
   ns.Apres("GossipFrameUpdate", dialogue)
+  local e = CreateFrame("Frame")
+  for _, ev in ipairs({ "GOSSIP_SHOW", "QUEST_GREETING", "QUEST_DETAIL", "QUEST_PROGRESS", "QUEST_COMPLETE" }) do e:RegisterEvent(ev) end
+  e:SetScript("OnEvent", ns.Proteger(nomPnj))
   for _, e in ipairs({ "SAY", "YELL", "WHISPER", "EMOTE", "PARTY" }) do
     ChatFrame_AddMessageEventFilter("CHAT_MSG_MONSTER_" .. e, replique)
   end

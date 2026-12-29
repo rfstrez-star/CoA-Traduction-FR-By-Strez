@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 1.5.16 — 29/12/2026
+
+- Nom du PNJ traduit en titre des fenêtres de dialogue et de quête, et comme auteur de ses répliques dans la discussion.
+- 79 dialogues (relevé d'un joueur) : Scadeald, Graysky, Namarien, Dun Kazad, abbaye, Val Doré.
+- Arbres de talents du Barbare : Brutality → Brutalité, Ancestry → Ascendance.
+
 ## 1.5.15 — 29/12/2026
 
 - 112 nouveaux textes en français (93 dans les autres langues) : quêtes de Strangleronce, de Tanaris et de Lyonel, annonces de la Cache du Corbeau et du Grinch, butin en pièces, objets.
