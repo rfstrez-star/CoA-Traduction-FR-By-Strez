@@ -1,6 +1,6 @@
 {
- "version": "1.5.16",
- "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/a529bf5ceca723c8eaa389b537b8eacf3e7ebcd8/",
+ "version": "1.5.17",
+ "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/f04219a25124a67697257edf66470373f3485151/",
  "lanceur": {
   "version": "2.0.2",
   "url": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/6e686ba74be3bff2aab30078760f6b0336f909ee/Telechargement/CoA_Translate_Installateur.exe",
@@ -8,17 +8,17 @@
   "taille": 9561088
  },
  "nouveautes": {
-  "frFR": "1.5.16 : nom des PNJ traduit en titre des fenêtres de dialogue et de quête, et dans la discussion quand ils parlent. 79 dialogues de Scadeald, Graysky, Namarien et Dun Kazad traduits. Arbres de talents du Barbare : « Brutalité » et « Ascendance ».",
-  "deDE": "1.5.16: NSC-Namen im Titel der Dialog- und Questfenster sowie im Chat übersetzt. 79 Dialoge aus Scadeald, Graysky, Namarien und Dun Kazad übersetzt. Talentbäume des Barbaren übersetzt.",
-  "esES": "1.5.16: nombre de los PNJ traducido en el título de las ventanas de diálogo y de misión, y en el chat cuando hablan. 79 diálogos de Scadeald, Graysky, Namarien y Dun Kazad traducidos. Árboles de talentos del Bárbaro traducidos.",
-  "ruRU": "1.5.16: имена НИП переводятся в заголовке окон диалога и заданий, а также в чате. Переведено 79 диалогов Скадеальда, Грейская, Намариэна и Дун-Казада. Переведены деревья талантов Варвара.",
-  "itIT": "1.5.16: nome dei PNG tradotto nel titolo delle finestre di dialogo e di missione, e nella chat quando parlano. 79 dialoghi di Scadeald, Graysky, Namarien e Dun Kazad tradotti. Alberi dei talenti del Barbaro tradotti.",
-  "ptBR": "1.5.16: nome dos PNJs traduzido no título das janelas de diálogo e de missão, e no chat quando falam. 79 diálogos de Scadeald, Graysky, Namarien e Dun Kazad traduzidos. Árvores de talentos do Bárbaro traduzidas."
+  "frFR": "1.5.17 : 266 nouveaux textes traduits (Barbare : sorts et quête de la Bande de guerre, forêt d'Elwynn, Berceau-de-l'Hiver, Silithus, médaillons de raid, objets…).",
+  "deDE": "1.5.17: 237 neue übersetzte Texte (Barbar: Zauber und Quest der Kriegsschar, Wald von Elwynn, Winterquell, Silithus, Schlachtzugsmedaillons, Gegenstände…).",
+  "esES": "1.5.17: 237 textos nuevos traducidos (Bárbaro: hechizos y misión de la Banda de guerra, Bosque de Elwynn, Cuna del Invierno, Silithus, medallones de banda, objetos…).",
+  "ruRU": "1.5.17: 237 новых переведённых текстов (Варвар: заклинания и задание Боевого отряда, Элвиннский лес, Зимние Ключи, Силитус, медальоны рейдов, предметы…).",
+  "itIT": "1.5.17: 237 nuovi testi tradotti (Barbaro: incantesimi e missione della Banda da guerra, Foresta di Elwynn, Fontefredda, Silithus, medaglioni delle incursioni, oggetti…).",
+  "ptBR": "1.5.17: 237 novos textos traduzidos (Bárbaro: feitiços e missão do Bando de Guerra, Floresta de Elwynn, Hibérnia, Silithus, medalhões de raide, itens…)."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "12a2f0840364b3decc0edf16595dc7a81042ee1794fa431b9285b40eadbf7ed4",
+    "sha256": "0bbf38a0c2748bb85aa4ea3db33749d7c7be4c3b53d4bb12bde49642021cf8a6",
     "taille": 1007
    },
    "Commandes.lua": {
@@ -38,8 +38,8 @@
     "taille": 10052
    },
    "Donnees/Auto.lua": {
-    "sha256": "ef915800ae287982603bf7d889779e2f7fd85ca3e07680fa5af728980d366060",
-    "taille": 2644455
+    "sha256": "7c87c8739b914e373392c98950ed95e471573d8d664aa1ae3cb832beb2a705de",
+    "taille": 2684141
    },
    "Donnees/O_desc1.lua": {
     "sha256": "7904af0c4281856c054daa07bd80d416d78759c88749fc49fde358da69e442bd",
@@ -202,11 +202,11 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "6f17663e092815d68d0a9eb61537586b877b5ea6a8c90a0366803adb6ece3e0d",
-    "taille": 37940
+    "sha256": "a2bb0546db4770dbc207cbb21c500e236b7bf366b06c36f51cfc98b6ab6ee935",
+    "taille": 39085
    },
    "Noyau.lua": {
-    "sha256": "9141d7c0742b88f5643fa9bae19ea03b103e22d45374b3c0289ca15c7473565b",
+    "sha256": "d08e7e086c6c2480ee1302a6e342191cc7035ded018864838decc8eb02f2f898",
     "taille": 23823
    },
    "Onglets.lua": {
@@ -228,12 +228,12 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "32dc6b970749bc91d940510683bef1b0c444e65cc744645965853f6de08e20b5",
+    "sha256": "84de97413478051a461e162a5e06c1aa01f810f890c8909f322f513bfe071d15",
     "taille": 731
    },
    "Donnees/Auto.lua": {
-    "sha256": "73f0d4966274c0a4648f954e82da05dd4696412ffc472ffb3d6c709fb143700b",
-    "taille": 2564955
+    "sha256": "d40bf219d971d0df3d143fea46e5f62c9c554954ff73c2d104bdf4f29f671e16",
+    "taille": 2604685
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "c35aafbc892b7647aee1be8c091cf91be9767c51ad7e0140cb1c83099dfe929f",
@@ -318,12 +318,12 @@
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "2b4198d2a8ff95f91e9b1a2479b7179937e64aac160d458100237ddcb5a24005",
+    "sha256": "6876df60b7c690504c76373993bda8a6f17a962ac8b60aa7f28d78f2573aca71",
     "taille": 723
    },
    "Donnees/Auto.lua": {
-    "sha256": "c6ee2beb79a8205301cadbd48f8fe91cb480729e35026404ec6dac2a5ff498d8",
-    "taille": 2542859
+    "sha256": "164f3b712b114111b87aecd9881fe33bc0c517a393fd22dac3898b12d604786d",
+    "taille": 2582064
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "4fa0f179861bbe802cbcdbc948b64c3718e0dea6e10e2a228e8e5d60968c7281",
@@ -408,12 +408,12 @@
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "eb5f3896f550a1dcc264f867e244bd919634b8916cf3376ab6b4d173d0fbc053",
+    "sha256": "8cd1eb790d42a8a7ed0f8464d9058e72f18bec6d7f55171852dd00e01afcb813",
     "taille": 854
    },
    "Donnees/Auto.lua": {
-    "sha256": "a8681ab4a66d5141237880f3e3d901ac299dd7831bb4df7ce0d2b667458fd33c",
-    "taille": 3337587
+    "sha256": "b4502421e71b71a72a755fbacc6fe0740883f156365f936459887f738bcf71af",
+    "taille": 3388817
    },
    "Donnees/O_desc1.lua": {
     "sha256": "8e9257c0cf4ecd92024bc8f007fbe06e7d47f4138df2969da20fa6c559950652",
@@ -518,12 +518,12 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "35e3112b70b1b3dcffb8a6b486bc017211786438d9b74330128e6517f9c3464b",
+    "sha256": "92ff3531874553a39d1d7767ad8c52fd468546d102049e3fe1192cca9982d904",
     "taille": 343
    },
    "Donnees/Auto.lua": {
-    "sha256": "9ea86025a4d7d7b3120adb680e93a116234419b1694804451e03cf8e84ead95e",
-    "taille": 2531953
+    "sha256": "bd6845f42f07b436073c7a69d7e2e74fdc17370c5f21fbd611d23088a22af344",
+    "taille": 2571195
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e408453e7c6ca473e32c236afb0b9c2e680ba750695e2d9978eabc2f8f14d60e",
@@ -540,12 +540,12 @@
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "a91f0c69de764555082ddc30a074d8f952c0f336da654b386a25c83ab659ca65",
+    "sha256": "a986ba44a5e2de7506a632616fccdf0b2678a005adceb8fbfaa52a4dbb6a0795",
     "taille": 478
    },
    "Donnees/Auto.lua": {
-    "sha256": "aee41e922f59aaae453ac0050a4439b685aa7aaebc7b647d4e2e9850830256ae",
-    "taille": 2515572
+    "sha256": "18b0339a9a1912bb322d4e95a100ff7b0d5f4d2813466aaa5ca8a97caacc1785",
+    "taille": 2554247
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e261894b61c198c7213cbbc1c1f8095b776faaa27e2c0298b9777da52bd0975c",
