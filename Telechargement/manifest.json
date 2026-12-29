@@ -1,6 +1,6 @@
 {
- "version": "1.5.15",
- "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/2ba8e3621bf465868d6dfeb745a711234a1f28a0/",
+ "version": "1.5.16",
+ "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/a529bf5ceca723c8eaa389b537b8eacf3e7ebcd8/",
  "lanceur": {
   "version": "2.0.2",
   "url": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/6e686ba74be3bff2aab30078760f6b0336f909ee/Telechargement/CoA_Translate_Installateur.exe",
@@ -8,17 +8,17 @@
   "taille": 9561088
  },
  "nouveautes": {
-  "frFR": "1.5.15 : 112 nouveaux textes traduits (quêtes de Strangleronce, de Tanaris et de Lyonel, annonces de la Cache du Corbeau et du Grinch, objets…).",
-  "deDE": "1.5.15: 93 neue übersetzte Texte (Quests im Schlingendorntal, in Tanaris und um Lyonel, Ansagen zum Krähenversteck und zum Grinch, Gegenstände…).",
-  "esES": "1.5.15: 93 textos nuevos traducidos (misiones de Tuercespina, Tanaris y Lyonel, avisos del Alijo del Cuervo y del Grinch, objetos…).",
-  "ruRU": "1.5.15: 93 новых переведённых текста (задания Тернистой долины, Танариса и Лионеля, объявления о Тайнике Ворона и Гринче, предметы…).",
-  "itIT": "1.5.15: 93 nuovi testi tradotti (missioni di Rovotorto, Tanaris e Lyonel, annunci del Forziere del Corvo e del Grinch, oggetti…).",
-  "ptBR": "1.5.15: 93 novos textos traduzidos (missões de Selva do Espinhaço, Tanaris e Lyonel, avisos do Esconderijo do Corvo e do Grinch, itens…)."
+  "frFR": "1.5.16 : nom des PNJ traduit en titre des fenêtres de dialogue et de quête, et dans la discussion quand ils parlent. 79 dialogues de Scadeald, Graysky, Namarien et Dun Kazad traduits. Arbres de talents du Barbare : « Brutalité » et « Ascendance ».",
+  "deDE": "1.5.16: NSC-Namen im Titel der Dialog- und Questfenster sowie im Chat übersetzt. 79 Dialoge aus Scadeald, Graysky, Namarien und Dun Kazad übersetzt. Talentbäume des Barbaren übersetzt.",
+  "esES": "1.5.16: nombre de los PNJ traducido en el título de las ventanas de diálogo y de misión, y en el chat cuando hablan. 79 diálogos de Scadeald, Graysky, Namarien y Dun Kazad traducidos. Árboles de talentos del Bárbaro traducidos.",
+  "ruRU": "1.5.16: имена НИП переводятся в заголовке окон диалога и заданий, а также в чате. Переведено 79 диалогов Скадеальда, Грейская, Намариэна и Дун-Казада. Переведены деревья талантов Варвара.",
+  "itIT": "1.5.16: nome dei PNG tradotto nel titolo delle finestre di dialogo e di missione, e nella chat quando parlano. 79 dialoghi di Scadeald, Graysky, Namarien e Dun Kazad tradotti. Alberi dei talenti del Barbaro tradotti.",
+  "ptBR": "1.5.16: nome dos PNJs traduzido no título das janelas de diálogo e de missão, e no chat quando falam. 79 diálogos de Scadeald, Graysky, Namarien e Dun Kazad traduzidos. Árvores de talentos do Bárbaro traduzidas."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "f2b60caa1fb945ca6f45c8a7c17f3e2dbb6c5484f4a31de9ac0505ddacbd3de0",
+    "sha256": "12a2f0840364b3decc0edf16595dc7a81042ee1794fa431b9285b40eadbf7ed4",
     "taille": 1007
    },
    "Commandes.lua": {
@@ -30,16 +30,16 @@
     "taille": 13586
    },
    "Dialogues.lua": {
-    "sha256": "d6cb67baeb1fc0aabc72699524c5441753c38d4e33228cbc89d0d78e079dded0",
-    "taille": 2853
+    "sha256": "e2cc434386be3daf1e9ea4913db0ae5d950fdae4f0e6f72812fea56b964b6f73",
+    "taille": 3637
    },
    "Discussion.lua": {
     "sha256": "1465cbc7b47038746f85567cafa33a87f4cf362e361c23646e0b05d5a8edb0ad",
     "taille": 10052
    },
    "Donnees/Auto.lua": {
-    "sha256": "bc7cef221837e88dd7f03792b0298043358d28691f86007ff2febd8a00ab75b4",
-    "taille": 2604946
+    "sha256": "ef915800ae287982603bf7d889779e2f7fd85ca3e07680fa5af728980d366060",
+    "taille": 2644455
    },
    "Donnees/O_desc1.lua": {
     "sha256": "7904af0c4281856c054daa07bd80d416d78759c88749fc49fde358da69e442bd",
@@ -202,11 +202,11 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "316a7e9ef5217e079f5acde31ca1beca585c539f66965b084e9b817cfac50dc1",
-    "taille": 36451
+    "sha256": "6f17663e092815d68d0a9eb61537586b877b5ea6a8c90a0366803adb6ece3e0d",
+    "taille": 37940
    },
    "Noyau.lua": {
-    "sha256": "bbd1f961a9ea0585a0f2be45f72d7cfe800c86ece4d4865bec1484a526788ae5",
+    "sha256": "9141d7c0742b88f5643fa9bae19ea03b103e22d45374b3c0289ca15c7473565b",
     "taille": 23823
    },
    "Onglets.lua": {
@@ -228,12 +228,12 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "5ddc85630fb963c305bfc6fbac8995f79c9f9c31f63b91fa01c6c3c3fb63628e",
+    "sha256": "32dc6b970749bc91d940510683bef1b0c444e65cc744645965853f6de08e20b5",
     "taille": 731
    },
    "Donnees/Auto.lua": {
-    "sha256": "15cc50ab520489d564173c59477898c189476af809567a7b04ddccddbf1a344e",
-    "taille": 2525387
+    "sha256": "73f0d4966274c0a4648f954e82da05dd4696412ffc472ffb3d6c709fb143700b",
+    "taille": 2564955
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "c35aafbc892b7647aee1be8c091cf91be9767c51ad7e0140cb1c83099dfe929f",
@@ -318,12 +318,12 @@
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "7b5f4fdec9c048cc9f09464fb319448a9840a0f3daefca3ad9a86b68db27bb75",
+    "sha256": "2b4198d2a8ff95f91e9b1a2479b7179937e64aac160d458100237ddcb5a24005",
     "taille": 723
    },
    "Donnees/Auto.lua": {
-    "sha256": "9f323868b1fb07c9a7de92f62a682fbf45b2c8f01c0ff6defb69f7d6d629ef78",
-    "taille": 2504833
+    "sha256": "c6ee2beb79a8205301cadbd48f8fe91cb480729e35026404ec6dac2a5ff498d8",
+    "taille": 2542859
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "4fa0f179861bbe802cbcdbc948b64c3718e0dea6e10e2a228e8e5d60968c7281",
@@ -408,12 +408,12 @@
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "9d9513caa7756fc3f4852da07d6acdde990c18cd7b37335f70bc9efcd7af5725",
+    "sha256": "eb5f3896f550a1dcc264f867e244bd919634b8916cf3376ab6b4d173d0fbc053",
     "taille": 854
    },
    "Donnees/Auto.lua": {
-    "sha256": "83bc883c769537d3711f00a756baf073764a54e85e5c4e3a22a81d7ec02e79d2",
-    "taille": 3288364
+    "sha256": "a8681ab4a66d5141237880f3e3d901ac299dd7831bb4df7ce0d2b667458fd33c",
+    "taille": 3337587
    },
    "Donnees/O_desc1.lua": {
     "sha256": "8e9257c0cf4ecd92024bc8f007fbe06e7d47f4138df2969da20fa6c559950652",
@@ -518,12 +518,12 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "266e3984d4d97370173c56ceffb66254c7fe60d3920dbc7443875c0cdbf15ffd",
+    "sha256": "35e3112b70b1b3dcffb8a6b486bc017211786438d9b74330128e6517f9c3464b",
     "taille": 343
    },
    "Donnees/Auto.lua": {
-    "sha256": "57393728bef0f9f7d82bd4e121d3362477a7953eb6ab76449a5831f591e25b16",
-    "taille": 2493863
+    "sha256": "9ea86025a4d7d7b3120adb680e93a116234419b1694804451e03cf8e84ead95e",
+    "taille": 2531953
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e408453e7c6ca473e32c236afb0b9c2e680ba750695e2d9978eabc2f8f14d60e",
@@ -540,12 +540,12 @@
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "48331825e167547875bf40dc29d441898f3caa3b3c396b9de42a83cea10adae0",
+    "sha256": "a91f0c69de764555082ddc30a074d8f952c0f336da654b386a25c83ab659ca65",
     "taille": 478
    },
    "Donnees/Auto.lua": {
-    "sha256": "6d3e630ba5b97f3c143b960148ba02fd4963c2c24d212057604fe09331047299",
-    "taille": 2477932
+    "sha256": "aee41e922f59aaae453ac0050a4439b685aa7aaebc7b647d4e2e9850830256ae",
+    "taille": 2515572
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e261894b61c198c7213cbbc1c1f8095b776faaa27e2c0298b9777da52bd0975c",
