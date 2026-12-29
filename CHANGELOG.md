@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 1.5.15 — 29/12/2026
+
+- 112 nouveaux textes en français (93 dans les autres langues) : quêtes de Strangleronce, de Tanaris et de Lyonel, annonces de la Cache du Corbeau et du Grinch, butin en pièces, objets.
+
 ## 1.5.14 — 28/12/2026
 
 - Menus du clic droit sur les portraits (soi, cible, groupe…) traduits, et leurs entrées inconnues notées au relevé.

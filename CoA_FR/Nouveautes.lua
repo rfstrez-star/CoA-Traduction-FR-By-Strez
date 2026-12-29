@@ -2,6 +2,7 @@
 local _, ns = ...
 ns.NOUVEAUTES = {
   frFR = {
+    "1.5.15 : 112 nouveaux textes traduits (quêtes de Strangleronce, de Tanaris et de Lyonel, annonces de la Cache du Corbeau et du Grinch, objets…).",
     "1.5.14 : menu du clic droit sur les portraits traduit ; messages de champ de bataille, montée de niveau (niveau, vie, mana, caractéristiques) et sorts appris avec leur rang traduits dans la discussion. 60 nouveaux textes.",
     "1.5.13 : la fenêtre qui s'ouvre en cliquant sur un haut fait dans la discussion est maintenant traduite (nom, description, « Haut fait obtenu par … le … »).",
     "1.5.12 : 231 nouveaux textes traduits (quêtes de Gangrebois, de la Croisade écarlate et de Chanteguerre, Pierres de retraite, caches du tableau d'affichage, objets…).",
@@ -50,6 +51,7 @@ ns.NOUVEAUTES = {
     "Statistiques par catégorie : /coafr stats.",
   },
   deDE = {
+    "1.5.15: 93 neue übersetzte Texte (Quests im Schlingendorntal, in Tanaris und um Lyonel, Ansagen zum Krähenversteck und zum Grinch, Gegenstände…).",
     "1.5.14: Rechtsklick-Menü der Porträts übersetzt; Schlachtfeld-Meldungen, Stufenaufstieg (Stufe, Gesundheit, Mana, Attribute) und erlernte Zauber mit Rang im Chat übersetzt. 57 neue Texte.",
     "1.5.13: Das Fenster, das sich beim Klick auf einen Erfolg im Chat öffnet, wird jetzt übersetzt (Name, Beschreibung, „Erfolg errungen von … am …“).",
     "1.5.12: 203 neue übersetzte Texte (Quests in Teufelswald, Scharlachroter Kreuzzug und Kriegshymnenklan, Steine des Rückzugs, Aushangtafel-Truhen, Gegenstände…).",
@@ -93,6 +95,7 @@ ns.NOUVEAUTES = {
     "Statistik nach Kategorien: /coafr stats.",
   },
   esES = {
+    "1.5.15: 93 textos nuevos traducidos (misiones de Tuercespina, Tanaris y Lyonel, avisos del Alijo del Cuervo y del Grinch, objetos…).",
     "1.5.14: menú del clic derecho en los retratos traducido; mensajes de campo de batalla, subida de nivel (nivel, salud, maná, atributos) y hechizos aprendidos con su rango traducidos en el chat. 57 textos nuevos.",
     "1.5.13: la ventana que se abre al hacer clic en un logro del chat ya se traduce (nombre, descripción, «Logro conseguido por … el …»).",
     "1.5.12: 203 textos nuevos traducidos (misiones de Frondavil, la Cruzada Escarlata y Grito de Guerra, Piedras de retiro, alijos del tablón, objetos…).",
@@ -135,6 +138,7 @@ ns.NOUVEAUTES = {
     "Estadísticas por categoría: /coafr stats.",
   },
   ruRU = {
+    "1.5.15: 93 новых переведённых текста (задания Тернистой долины, Танариса и Лионеля, объявления о Тайнике Ворона и Гринче, предметы…).",
     "1.5.14: переведено меню правого клика по портретам; в чате переведены сообщения полей боя, повышение уровня (уровень, здоровье, мана, характеристики) и изученные заклинания с рангом. 57 новых текстов.",
     "1.5.13: окно, открывающееся при щелчке по достижению в чате, теперь переводится (название, описание, «Достижение получено: …»).",
     "1.5.12: 203 новых переведённых текста (задания Оскверненного леса, Алого ордена и Песни Войны, Камни отступления, тайники доски объявлений, предметы…).",
@@ -177,6 +181,7 @@ ns.NOUVEAUTES = {
     "Статистика по категориям: /coafr stats.",
   },
   itIT = {
+    "1.5.15: 93 nuovi testi tradotti (missioni di Rovotorto, Tanaris e Lyonel, annunci del Forziere del Corvo e del Grinch, oggetti…).",
     "1.5.14: menu del clic destro sui ritratti tradotto; messaggi dei campi di battaglia, salita di livello (livello, salute, mana, caratteristiche) e incantesimi appresi con il grado tradotti nella chat. 57 nuovi testi.",
     "1.5.13: la finestra che si apre cliccando su un'impresa nella chat ora è tradotta (nome, descrizione, «Impresa ottenuta da … il …»).",
     "1.5.12: 203 nuovi testi tradotti (missioni di Vilbosco, della Crociata Scarlatta e dei Cantaguerra, Pietre del Ritiro, forzieri della bacheca, oggetti…).",
@@ -220,6 +225,7 @@ ns.NOUVEAUTES = {
     "Statistiche per categoria: /coafr stats.",
   },
   ptBR = {
+    "1.5.15: 93 novos textos traduzidos (missões de Selva do Espinhaço, Tanaris e Lyonel, avisos do Esconderijo do Corvo e do Grinch, itens…).",
     "1.5.14: menu do clique direito nos retratos traduzido; mensagens de campo de batalha, subida de nível (nível, vida, mana, atributos) e feitiços aprendidos com o grau traduzidos no chat. 57 novos textos.",
     "1.5.13: a janela que abre ao clicar numa conquista no chat agora é traduzida (nome, descrição, «Conquista obtida por … em …»).",
     "1.5.12: 203 novos textos traduzidos (missões de Selvaruína, da Cruzada Escarlate e do Brado Guerreiro, Pedras de Retiro, baús do quadro de avisos, itens…).",
