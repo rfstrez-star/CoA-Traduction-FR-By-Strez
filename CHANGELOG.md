@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 1.5.18 — 29/12/2026
+
+- Talents du Barbare : 147 textes en français (148 dans les autres langues) — noms, descriptions, passifs de niveau, en-têtes d'arbres.
+
 ## 1.5.17 — 29/12/2026
 
 - 266 nouveaux textes en français (237 dans les autres langues) : Barbare (sorts, prérequis de rang, quête de la Bande de guerre), forêt d'Elwynn, Berceau-de-l'Hiver, Silithus (Hazzali), Cache du Corbeau, médaillons de raid, objets.
