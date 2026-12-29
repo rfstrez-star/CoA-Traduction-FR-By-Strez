@@ -2,6 +2,7 @@
 local _, ns = ...
 ns.NOUVEAUTES = {
   frFR = {
+    "1.5.19 : talents et sorts du Mage de sang traduits (329 textes : noms, descriptions, formes mortelle et maudite, en-têtes d'arbres).",
     "1.5.18 : talents du Barbare traduits (147 textes : noms, descriptions, en-têtes BRUTALITÉ, ASCENDANCE, CHASSEURS DE TÊTES).",
     "1.5.17 : 266 nouveaux textes traduits (Barbare : sorts et quête de la Bande de guerre, forêt d'Elwynn, Berceau-de-l'Hiver, Silithus, médaillons de raid, objets…).",
     "1.5.16 : nom des PNJ traduit en titre des fenêtres de dialogue et de quête, et dans la discussion quand ils parlent. 79 dialogues de Scadeald, Graysky, Namarien et Dun Kazad traduits. Arbres de talents du Barbare : « Brutalité » et « Ascendance ».",
@@ -54,6 +55,7 @@ ns.NOUVEAUTES = {
     "Statistiques par catégorie : /coafr stats.",
   },
   deDE = {
+    "1.5.19: Talente und Zauber des Blutmagiers übersetzt (316 Texte: Namen, Beschreibungen, Baumüberschriften).",
     "1.5.18: Talente des Barbaren übersetzt (148 Texte: Namen, Beschreibungen, Baumüberschriften).",
     "1.5.17: 237 neue übersetzte Texte (Barbar: Zauber und Quest der Kriegsschar, Wald von Elwynn, Winterquell, Silithus, Schlachtzugsmedaillons, Gegenstände…).",
     "1.5.16: NSC-Namen im Titel der Dialog- und Questfenster sowie im Chat übersetzt. 79 Dialoge aus Scadeald, Graysky, Namarien und Dun Kazad übersetzt. Talentbäume des Barbaren übersetzt.",
@@ -101,6 +103,7 @@ ns.NOUVEAUTES = {
     "Statistik nach Kategorien: /coafr stats.",
   },
   esES = {
+    "1.5.19: talentos y hechizos del Mago de sangre traducidos (316 textos: nombres, descripciones, encabezados de los árboles).",
     "1.5.18: talentos del Bárbaro traducidos (148 textos: nombres, descripciones, encabezados de los árboles).",
     "1.5.17: 237 textos nuevos traducidos (Bárbaro: hechizos y misión de la Banda de guerra, Bosque de Elwynn, Cuna del Invierno, Silithus, medallones de banda, objetos…).",
     "1.5.16: nombre de los PNJ traducido en el título de las ventanas de diálogo y de misión, y en el chat cuando hablan. 79 diálogos de Scadeald, Graysky, Namarien y Dun Kazad traducidos. Árboles de talentos del Bárbaro traducidos.",
@@ -147,6 +150,7 @@ ns.NOUVEAUTES = {
     "Estadísticas por categoría: /coafr stats.",
   },
   ruRU = {
+    "1.5.19: переведены таланты и заклинания Мага крови (316 текстов: названия, описания, заголовки деревьев).",
     "1.5.18: переведены таланты Варвара (148 текстов: названия, описания, заголовки деревьев).",
     "1.5.17: 237 новых переведённых текстов (Варвар: заклинания и задание Боевого отряда, Элвиннский лес, Зимние Ключи, Силитус, медальоны рейдов, предметы…).",
     "1.5.16: имена НИП переводятся в заголовке окон диалога и заданий, а также в чате. Переведено 79 диалогов Скадеальда, Грейская, Намариэна и Дун-Казада. Переведены деревья талантов Варвара.",
@@ -193,6 +197,7 @@ ns.NOUVEAUTES = {
     "Статистика по категориям: /coafr stats.",
   },
   itIT = {
+    "1.5.19: talenti e incantesimi del Mago del sangue tradotti (316 testi: nomi, descrizioni, intestazioni degli alberi).",
     "1.5.18: talenti del Barbaro tradotti (148 testi: nomi, descrizioni, intestazioni degli alberi).",
     "1.5.17: 237 nuovi testi tradotti (Barbaro: incantesimi e missione della Banda da guerra, Foresta di Elwynn, Fontefredda, Silithus, medaglioni delle incursioni, oggetti…).",
     "1.5.16: nome dei PNG tradotto nel titolo delle finestre di dialogo e di missione, e nella chat quando parlano. 79 dialoghi di Scadeald, Graysky, Namarien e Dun Kazad tradotti. Alberi dei talenti del Barbaro tradotti.",
@@ -240,6 +245,7 @@ ns.NOUVEAUTES = {
     "Statistiche per categoria: /coafr stats.",
   },
   ptBR = {
+    "1.5.19: talentos e feitiços do Mago de Sangue traduzidos (316 textos: nomes, descrições, cabeçalhos das árvores).",
     "1.5.18: talentos do Bárbaro traduzidos (148 textos: nomes, descrições, cabeçalhos das árvores).",
     "1.5.17: 237 novos textos traduzidos (Bárbaro: feitiços e missão do Bando de Guerra, Floresta de Elwynn, Hibérnia, Silithus, medalhões de raide, itens…).",
     "1.5.16: nome dos PNJs traduzido no título das janelas de diálogo e de missão, e no chat quando falam. 79 diálogos de Scadeald, Graysky, Namarien e Dun Kazad traduzidos. Árvores de talentos do Bárbaro traduzidas.",

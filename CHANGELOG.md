@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 1.5.19 — 29/12/2026
+
+- Mage de sang : 329 textes en français (316 dans les autres langues) — talents, sorts, formes mortelle et maudite, passifs de niveau, en-têtes d'arbres, objets et quêtes associés.
+
 ## 1.5.18 — 29/12/2026
 
 - Talents du Barbare : 147 textes en français (148 dans les autres langues) — noms, descriptions, passifs de niveau, en-têtes d'arbres.
