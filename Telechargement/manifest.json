@@ -1,6 +1,6 @@
 {
- "version": "1.5.18",
- "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/eba3e486786312be2d340272e8221f96deb77420/",
+ "version": "1.5.19",
+ "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/0163a69fd06712e9b9e3869c787a5136d5a71113/",
  "lanceur": {
   "version": "2.0.2",
   "url": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/6e686ba74be3bff2aab30078760f6b0336f909ee/Telechargement/CoA_Translate_Installateur.exe",
@@ -8,17 +8,17 @@
   "taille": 9561088
  },
  "nouveautes": {
-  "frFR": "1.5.18 : talents du Barbare traduits (147 textes : noms, descriptions, en-têtes BRUTALITÉ, ASCENDANCE, CHASSEURS DE TÊTES).",
-  "deDE": "1.5.18: Talente des Barbaren übersetzt (148 Texte: Namen, Beschreibungen, Baumüberschriften).",
-  "esES": "1.5.18: talentos del Bárbaro traducidos (148 textos: nombres, descripciones, encabezados de los árboles).",
-  "ruRU": "1.5.18: переведены таланты Варвара (148 текстов: названия, описания, заголовки деревьев).",
-  "itIT": "1.5.18: talenti del Barbaro tradotti (148 testi: nomi, descrizioni, intestazioni degli alberi).",
-  "ptBR": "1.5.18: talentos do Bárbaro traduzidos (148 textos: nomes, descrições, cabeçalhos das árvores)."
+  "frFR": "1.5.19 : talents et sorts du Mage de sang traduits (329 textes : noms, descriptions, formes mortelle et maudite, en-têtes d'arbres).",
+  "deDE": "1.5.19: Talente und Zauber des Blutmagiers übersetzt (316 Texte: Namen, Beschreibungen, Baumüberschriften).",
+  "esES": "1.5.19: talentos y hechizos del Mago de sangre traducidos (316 textos: nombres, descripciones, encabezados de los árboles).",
+  "ruRU": "1.5.19: переведены таланты и заклинания Мага крови (316 текстов: названия, описания, заголовки деревьев).",
+  "itIT": "1.5.19: talenti e incantesimi del Mago del sangue tradotti (316 testi: nomi, descrizioni, intestazioni degli alberi).",
+  "ptBR": "1.5.19: talentos e feitiços do Mago de Sangue traduzidos (316 textos: nomes, descrições, cabeçalhos das árvores)."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "0d8ec49faca3fd1a4561169848ebfd24ed0fd4c5bca004b7b548426e5810471a",
+    "sha256": "b0b1577573ebadcf9b9163b1673d08b8bebb997877f7e1e841025f56ab578010",
     "taille": 1007
    },
    "Commandes.lua": {
@@ -38,8 +38,8 @@
     "taille": 10052
    },
    "Donnees/Auto.lua": {
-    "sha256": "9e8ba5735a6671a37282b8efbe2c4eac5018e2fe9963b2452a2a1b61d905eaf9",
-    "taille": 2711518
+    "sha256": "8fc7b61a1c375e3b7f47712c11b64c62e3f0d7d4fda24c0dc903673dc0802953",
+    "taille": 2780890
    },
    "Donnees/O_desc1.lua": {
     "sha256": "7904af0c4281856c054daa07bd80d416d78759c88749fc49fde358da69e442bd",
@@ -202,11 +202,11 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "dee43af8b99df75809d7af24b73bdcccf30ee5f8f5a6cc3f72e56961519f2900",
-    "taille": 39809
+    "sha256": "95e2f2b6c420386995bcdd9dbc9d3a930552bf33c25bcd1eca03736fb24fa7bd",
+    "taille": 40640
    },
    "Noyau.lua": {
-    "sha256": "9d78151a790364ed9a070022f5d0adf6a72829e5ca7be3469235ec5db70b6b6f",
+    "sha256": "187f795ebd57d77da1cc95855e9ce84babff4a7bdd5373660e5d6e8b11cc464a",
     "taille": 23823
    },
    "Onglets.lua": {
@@ -228,12 +228,12 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "bb3fd0c79ad6a27f722a68a6854c47e25d35f8b5b6f0e228a9406497c2befabb",
+    "sha256": "e046d77fd996e341c1183f9b64ed7cc4f03f3308699def7477b2fbf4876889a3",
     "taille": 731
    },
    "Donnees/Auto.lua": {
-    "sha256": "92db76c89751ddf55b713fd8c39b31b9da0f9e30b573c00416aaed94f827f214",
-    "taille": 2631606
+    "sha256": "998a3747d9811d352d033c39b6366063dcc54d343457d2a18e06d5b7552c8e91",
+    "taille": 2699624
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "c35aafbc892b7647aee1be8c091cf91be9767c51ad7e0140cb1c83099dfe929f",
@@ -318,12 +318,12 @@
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "e15d93e4a17aebb9cafde5e234694b7094c81c41d30f0cd48163a0245c8c84b2",
+    "sha256": "264b836fbba0c9c80bb3e6c54303dd51d03f3438b1c1c1246272b84c3dacafee",
     "taille": 723
    },
    "Donnees/Auto.lua": {
-    "sha256": "a723771ae72ab1cb45614ded6239c325b47a0a0e87c29f71032bc35a33d069af",
-    "taille": 2608933
+    "sha256": "bc7da7adb808f797133f8d357f4ca174f2140d8cc8ffa227b1b0e2494820e425",
+    "taille": 2675739
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "4fa0f179861bbe802cbcdbc948b64c3718e0dea6e10e2a228e8e5d60968c7281",
@@ -408,12 +408,12 @@
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "62ecbbcb993e1a0efa767860fae1de36cc3645a63235302ea531af08dc37d46b",
+    "sha256": "afc43b3f9592669b2d506c32c801ae1cac64762b23cdfc8a34bd6c46431ee0dd",
     "taille": 854
    },
    "Donnees/Auto.lua": {
-    "sha256": "b6e9cef59c84018971837f9f57d39a2694b3b3eb813cbfaf811013e3fa1fbf24",
-    "taille": 3425470
+    "sha256": "6efc5760d317390d78014fc38938f6771c667fa24c23d00f9875c597f17d7582",
+    "taille": 3516243
    },
    "Donnees/O_desc1.lua": {
     "sha256": "8e9257c0cf4ecd92024bc8f007fbe06e7d47f4138df2969da20fa6c559950652",
@@ -518,12 +518,12 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "0356f937f9b0a34b6b12f3ef5ccd53c21d4364e7409627d9338f10c5028863ad",
+    "sha256": "700c04223bc15579d59ba4cbb730266404ffc1e869144a18144e3ec41097b355",
     "taille": 343
    },
    "Donnees/Auto.lua": {
-    "sha256": "129fe8941a7b38521430d6b450abe064001205e611510232a81091753bba0de7",
-    "taille": 2598083
+    "sha256": "9205f04e07f531b52136678194289de6dc05b859b4e9ced3b124bac8a5618cee",
+    "taille": 2664502
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e408453e7c6ca473e32c236afb0b9c2e680ba750695e2d9978eabc2f8f14d60e",
@@ -540,12 +540,12 @@
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "835f61b62b1ab6a42c8300ea7bc1f11cfaef3ef6996fb453e53d71e0a396a3a4",
+    "sha256": "0a9f087ad2a8954592dc50008c7b6431dca375bb90dfc86f4d6637db042e6930",
     "taille": 478
    },
    "Donnees/Auto.lua": {
-    "sha256": "8bfb9ed76afadcc105758d1a537256f089e2f1ab151171e3913b1b4a18ee83e1",
-    "taille": 2580623
+    "sha256": "a8b487a547ade0c09e2ce796de315c1e9d7f5c312cc978cefda7fc1664f5e9da",
+    "taille": 2646372
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e261894b61c198c7213cbbc1c1f8095b776faaa27e2c0298b9777da52bd0975c",
