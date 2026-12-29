@@ -1,6 +1,6 @@
 {
- "version": "1.5.14",
- "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/edfdbd144094f42697504b3a850f65279b361582/",
+ "version": "1.5.15",
+ "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/2ba8e3621bf465868d6dfeb745a711234a1f28a0/",
  "lanceur": {
   "version": "2.0.2",
   "url": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/6e686ba74be3bff2aab30078760f6b0336f909ee/Telechargement/CoA_Translate_Installateur.exe",
@@ -8,17 +8,17 @@
   "taille": 9561088
  },
  "nouveautes": {
-  "frFR": "1.5.14 : menu du clic droit sur les portraits traduit ; messages de champ de bataille, montée de niveau (niveau, vie, mana, caractéristiques) et sorts appris avec leur rang traduits dans la discussion. 60 nouveaux textes.",
-  "deDE": "1.5.14: Rechtsklick-Menü der Porträts übersetzt; Schlachtfeld-Meldungen, Stufenaufstieg (Stufe, Gesundheit, Mana, Attribute) und erlernte Zauber mit Rang im Chat übersetzt. 57 neue Texte.",
-  "esES": "1.5.14: menú del clic derecho en los retratos traducido; mensajes de campo de batalla, subida de nivel (nivel, salud, maná, atributos) y hechizos aprendidos con su rango traducidos en el chat. 57 textos nuevos.",
-  "ruRU": "1.5.14: переведено меню правого клика по портретам; в чате переведены сообщения полей боя, повышение уровня (уровень, здоровье, мана, характеристики) и изученные заклинания с рангом. 57 новых текстов.",
-  "itIT": "1.5.14: menu del clic destro sui ritratti tradotto; messaggi dei campi di battaglia, salita di livello (livello, salute, mana, caratteristiche) e incantesimi appresi con il grado tradotti nella chat. 57 nuovi testi.",
-  "ptBR": "1.5.14: menu do clique direito nos retratos traduzido; mensagens de campo de batalha, subida de nível (nível, vida, mana, atributos) e feitiços aprendidos com o grau traduzidos no chat. 57 novos textos."
+  "frFR": "1.5.15 : 112 nouveaux textes traduits (quêtes de Strangleronce, de Tanaris et de Lyonel, annonces de la Cache du Corbeau et du Grinch, objets…).",
+  "deDE": "1.5.15: 93 neue übersetzte Texte (Quests im Schlingendorntal, in Tanaris und um Lyonel, Ansagen zum Krähenversteck und zum Grinch, Gegenstände…).",
+  "esES": "1.5.15: 93 textos nuevos traducidos (misiones de Tuercespina, Tanaris y Lyonel, avisos del Alijo del Cuervo y del Grinch, objetos…).",
+  "ruRU": "1.5.15: 93 новых переведённых текста (задания Тернистой долины, Танариса и Лионеля, объявления о Тайнике Ворона и Гринче, предметы…).",
+  "itIT": "1.5.15: 93 nuovi testi tradotti (missioni di Rovotorto, Tanaris e Lyonel, annunci del Forziere del Corvo e del Grinch, oggetti…).",
+  "ptBR": "1.5.15: 93 novos textos traduzidos (missões de Selva do Espinhaço, Tanaris e Lyonel, avisos do Esconderijo do Corvo e do Grinch, itens…)."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "ccc87ab61c3c18a66e1ae96b23047b65019f6c97f064fac134500a511ea1b451",
+    "sha256": "f2b60caa1fb945ca6f45c8a7c17f3e2dbb6c5484f4a31de9ac0505ddacbd3de0",
     "taille": 1007
    },
    "Commandes.lua": {
@@ -38,8 +38,8 @@
     "taille": 10052
    },
    "Donnees/Auto.lua": {
-    "sha256": "6a09a5dba3749087c93fff0c18976eca0f3f1d7f0e1099c15f727f620cb6f8fa",
-    "taille": 2586204
+    "sha256": "bc7cef221837e88dd7f03792b0298043358d28691f86007ff2febd8a00ab75b4",
+    "taille": 2604946
    },
    "Donnees/O_desc1.lua": {
     "sha256": "7904af0c4281856c054daa07bd80d416d78759c88749fc49fde358da69e442bd",
@@ -202,11 +202,11 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "d92e9ddb2d191b7a1581e8eccbbcafe643752bb226b38ed94988a41657e38ceb",
-    "taille": 35465
+    "sha256": "316a7e9ef5217e079f5acde31ca1beca585c539f66965b084e9b817cfac50dc1",
+    "taille": 36451
    },
    "Noyau.lua": {
-    "sha256": "495d0d607edb7cbcdfc1b8af833ef8485363970b62bc47c82a5be5beb581834a",
+    "sha256": "bbd1f961a9ea0585a0f2be45f72d7cfe800c86ece4d4865bec1484a526788ae5",
     "taille": 23823
    },
    "Onglets.lua": {
@@ -228,12 +228,12 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "4de918e6322d2e949ad1f97c5b476d99d4d2458405a8ef77354e7e16cc8902fd",
+    "sha256": "5ddc85630fb963c305bfc6fbac8995f79c9f9c31f63b91fa01c6c3c3fb63628e",
     "taille": 731
    },
    "Donnees/Auto.lua": {
-    "sha256": "acdebdbe33000c5c40fea44dbeec15159f2c3afdf0c80498915bfcee684ea843",
-    "taille": 2506799
+    "sha256": "15cc50ab520489d564173c59477898c189476af809567a7b04ddccddbf1a344e",
+    "taille": 2525387
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "c35aafbc892b7647aee1be8c091cf91be9767c51ad7e0140cb1c83099dfe929f",
@@ -318,12 +318,12 @@
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "661a273230120707c4e21f65b3faf4ef89e6d3c3948a822d253db889508d54e6",
+    "sha256": "7b5f4fdec9c048cc9f09464fb319448a9840a0f3daefca3ad9a86b68db27bb75",
     "taille": 723
    },
    "Donnees/Auto.lua": {
-    "sha256": "0a06f3bd5efad4cb379502b5145c0f8f515bd68ff212d108ad265534bab89c23",
-    "taille": 2486600
+    "sha256": "9f323868b1fb07c9a7de92f62a682fbf45b2c8f01c0ff6defb69f7d6d629ef78",
+    "taille": 2504833
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "4fa0f179861bbe802cbcdbc948b64c3718e0dea6e10e2a228e8e5d60968c7281",
@@ -408,12 +408,12 @@
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "196a87251bcfeea998f4ebfb7f32897fc6e4b127a4bc67d4983cd90fe1c90f82",
+    "sha256": "9d9513caa7756fc3f4852da07d6acdde990c18cd7b37335f70bc9efcd7af5725",
     "taille": 854
    },
    "Donnees/Auto.lua": {
-    "sha256": "594256779206f59b007baf1edf428b78a3d05f378810ac0039e434fa4021f32a",
-    "taille": 3264090
+    "sha256": "83bc883c769537d3711f00a756baf073764a54e85e5c4e3a22a81d7ec02e79d2",
+    "taille": 3288364
    },
    "Donnees/O_desc1.lua": {
     "sha256": "8e9257c0cf4ecd92024bc8f007fbe06e7d47f4138df2969da20fa6c559950652",
@@ -518,12 +518,12 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "46aa779bf00040956e4f68ed23706733ed8ad62a1609655f7ed532662cd1e4ce",
+    "sha256": "266e3984d4d97370173c56ceffb66254c7fe60d3920dbc7443875c0cdbf15ffd",
     "taille": 343
    },
    "Donnees/Auto.lua": {
-    "sha256": "4507d71646c1c2ac60500a6d17ef36e9995276fc30809b95849e616169801f0d",
-    "taille": 2475447
+    "sha256": "57393728bef0f9f7d82bd4e121d3362477a7953eb6ab76449a5831f591e25b16",
+    "taille": 2493863
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e408453e7c6ca473e32c236afb0b9c2e680ba750695e2d9978eabc2f8f14d60e",
@@ -540,12 +540,12 @@
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "a59752d8fc9b90f7ddc1fa7fb17cb471701793ad47336d43397d4ab7410dce6d",
+    "sha256": "48331825e167547875bf40dc29d441898f3caa3b3c396b9de42a83cea10adae0",
     "taille": 478
    },
    "Donnees/Auto.lua": {
-    "sha256": "9277c9e58ebb74ad6bc1c8db24b9e6d157b0ef2565694c4c40b088e877687b6e",
-    "taille": 2459786
+    "sha256": "6d3e630ba5b97f3c143b960148ba02fd4963c2c24d212057604fe09331047299",
+    "taille": 2477932
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e261894b61c198c7213cbbc1c1f8095b776faaa27e2c0298b9777da52bd0975c",
