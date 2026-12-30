@@ -1,6 +1,6 @@
 {
- "version": "1.5.19",
- "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/0163a69fd06712e9b9e3869c787a5136d5a71113/",
+ "version": "1.5.20",
+ "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/1c1b1a363c7caa06ad4748a70fb277cbf7b4a642/",
  "lanceur": {
   "version": "2.0.2",
   "url": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/6e686ba74be3bff2aab30078760f6b0336f909ee/Telechargement/CoA_Translate_Installateur.exe",
@@ -8,17 +8,17 @@
   "taille": 9561088
  },
  "nouveautes": {
-  "frFR": "1.5.19 : talents et sorts du Mage de sang traduits (329 textes : noms, descriptions, formes mortelle et maudite, en-têtes d'arbres).",
-  "deDE": "1.5.19: Talente und Zauber des Blutmagiers übersetzt (316 Texte: Namen, Beschreibungen, Baumüberschriften).",
-  "esES": "1.5.19: talentos y hechizos del Mago de sangre traducidos (316 textos: nombres, descripciones, encabezados de los árboles).",
-  "ruRU": "1.5.19: переведены таланты и заклинания Мага крови (316 текстов: названия, описания, заголовки деревьев).",
-  "itIT": "1.5.19: talenti e incantesimi del Mago del sangue tradotti (316 testi: nomi, descrizioni, intestazioni degli alberi).",
-  "ptBR": "1.5.19: talentos e feitiços do Mago de Sangue traduzidos (316 textos: nomes, descrições, cabeçalhos das árvores)."
+  "frFR": "1.5.20 : 78 nouveaux textes traduits (objets, sorts du Mage de sang et du Nécromancien, quêtes journalières, butin…).",
+  "deDE": "1.5.20: 60 neue übersetzte Texte (Gegenstände, Zauber des Blutmagiers und des Nekromanten, tägliche Quests, Beute…).",
+  "esES": "1.5.20: 60 textos nuevos traducidos (objetos, hechizos del Mago de sangre y del Nigromante, misiones diarias, botín…).",
+  "ruRU": "1.5.20: 60 новых переведённых текстов (предметы, заклинания Мага крови и Некроманта, ежедневные задания, добыча…).",
+  "itIT": "1.5.20: 60 nuovi testi tradotti (oggetti, incantesimi del Mago del sangue e del Negromante, missioni giornaliere, bottino…).",
+  "ptBR": "1.5.20: 60 novos textos traduzidos (itens, feitiços do Mago de Sangue e do Necromante, missões diárias, saque…)."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "b0b1577573ebadcf9b9163b1673d08b8bebb997877f7e1e841025f56ab578010",
+    "sha256": "d17bc3f5eb4db4d717eb308b044e4c802a7ab3e915a9e5c8a69bb92ff5a11a65",
     "taille": 1007
    },
    "Commandes.lua": {
@@ -38,8 +38,8 @@
     "taille": 10052
    },
    "Donnees/Auto.lua": {
-    "sha256": "8fc7b61a1c375e3b7f47712c11b64c62e3f0d7d4fda24c0dc903673dc0802953",
-    "taille": 2780890
+    "sha256": "bcc2926115dd979a48dcb6d78ec8fe226582eb3cd09afba400ce9921eac159c4",
+    "taille": 2788965
    },
    "Donnees/O_desc1.lua": {
     "sha256": "7904af0c4281856c054daa07bd80d416d78759c88749fc49fde358da69e442bd",
@@ -202,11 +202,11 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "95e2f2b6c420386995bcdd9dbc9d3a930552bf33c25bcd1eca03736fb24fa7bd",
-    "taille": 40640
+    "sha256": "2b5e0cf7220eef42ceede0be7aea3dd5fa3c3d3442c8fd4d2698ac284b15e6a4",
+    "taille": 41496
    },
    "Noyau.lua": {
-    "sha256": "187f795ebd57d77da1cc95855e9ce84babff4a7bdd5373660e5d6e8b11cc464a",
+    "sha256": "f840b1b6f25d90b56544ce3f987a4d327ecc86ac094f684c3422b7682f2a782b",
     "taille": 23823
    },
    "Onglets.lua": {
@@ -228,12 +228,12 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "e046d77fd996e341c1183f9b64ed7cc4f03f3308699def7477b2fbf4876889a3",
+    "sha256": "0e3c9f5ebb72b4e75e1a60b0387d4694e2e6f9ccd8c4a4dde3dc2b5f63ed3d21",
     "taille": 731
    },
    "Donnees/Auto.lua": {
-    "sha256": "998a3747d9811d352d033c39b6366063dcc54d343457d2a18e06d5b7552c8e91",
-    "taille": 2699624
+    "sha256": "44f399ac4e26bbcba3d02c6466a5cb612903f3f44508a174666f97c3c57801fd",
+    "taille": 2707603
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "c35aafbc892b7647aee1be8c091cf91be9767c51ad7e0140cb1c83099dfe929f",
@@ -318,12 +318,12 @@
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "264b836fbba0c9c80bb3e6c54303dd51d03f3438b1c1c1246272b84c3dacafee",
+    "sha256": "7e7d005b0c0f602f5d75ab588e46b32d1d128185bcc257407a1af87e450adc81",
     "taille": 723
    },
    "Donnees/Auto.lua": {
-    "sha256": "bc7da7adb808f797133f8d357f4ca174f2140d8cc8ffa227b1b0e2494820e425",
-    "taille": 2675739
+    "sha256": "02c0a92be93a7f13eced162a42b69ff2a33a3be891817c302f7b5a9f252dae51",
+    "taille": 2683785
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "4fa0f179861bbe802cbcdbc948b64c3718e0dea6e10e2a228e8e5d60968c7281",
@@ -408,12 +408,12 @@
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "afc43b3f9592669b2d506c32c801ae1cac64762b23cdfc8a34bd6c46431ee0dd",
+    "sha256": "5ccadbc54049f6107fb39d999641f5fae4c91c4b3e6d3312025118a51fe94db8",
     "taille": 854
    },
    "Donnees/Auto.lua": {
-    "sha256": "6efc5760d317390d78014fc38938f6771c667fa24c23d00f9875c597f17d7582",
-    "taille": 3516243
+    "sha256": "5c5a6bc962b4b2a00123de987a5f04058c4c30ed88e6004e61b65c329478d215",
+    "taille": 3526934
    },
    "Donnees/O_desc1.lua": {
     "sha256": "8e9257c0cf4ecd92024bc8f007fbe06e7d47f4138df2969da20fa6c559950652",
@@ -518,12 +518,12 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "700c04223bc15579d59ba4cbb730266404ffc1e869144a18144e3ec41097b355",
+    "sha256": "488c22d2321a66108f644ed15cd4accc7a8bf1323a7bbdfdc9bb257d56afb72d",
     "taille": 343
    },
    "Donnees/Auto.lua": {
-    "sha256": "9205f04e07f531b52136678194289de6dc05b859b4e9ced3b124bac8a5618cee",
-    "taille": 2664502
+    "sha256": "94de1c4feb5b7f65cb34e4968567a701bc4500282ffe54234342c830a3e6cfd7",
+    "taille": 2672519
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e408453e7c6ca473e32c236afb0b9c2e680ba750695e2d9978eabc2f8f14d60e",
@@ -540,12 +540,12 @@
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "0a9f087ad2a8954592dc50008c7b6431dca375bb90dfc86f4d6637db042e6930",
+    "sha256": "e667943912278db3464c50144f617d0e08551e6755b145301f309c2f3d9c45a3",
     "taille": 478
    },
    "Donnees/Auto.lua": {
-    "sha256": "a8b487a547ade0c09e2ce796de315c1e9d7f5c312cc978cefda7fc1664f5e9da",
-    "taille": 2646372
+    "sha256": "fd98d6ee6cc39628956af695ca557fed1db8176fc1ad8c99c8d6748008c95084",
+    "taille": 2654348
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e261894b61c198c7213cbbc1c1f8095b776faaa27e2c0298b9777da52bd0975c",
