@@ -2,6 +2,7 @@
 local _, ns = ...
 ns.NOUVEAUTES = {
   frFR = {
+    "1.5.22 : hôtel des ventes traduit — catégories, sous-catégories et emplacements de la colonne de gauche (Mailles, Tête, Épaule…, Artisanat d'armes).",
     "1.5.21 : 84 nouveaux textes traduits (feuille de personnage, objets, alertes de boss, artisanat, quêtes de draenethyst…).",
     "1.5.20 : 78 nouveaux textes traduits (objets, sorts du Mage de sang et du Nécromancien, quêtes journalières, butin…).",
     "1.5.19 : talents et sorts du Mage de sang traduits (329 textes : noms, descriptions, formes mortelle et maudite, en-têtes d'arbres).",
@@ -57,6 +58,7 @@ ns.NOUVEAUTES = {
     "Statistiques par catégorie : /coafr stats.",
   },
   deDE = {
+    "1.5.22: Auktionshaus übersetzt – Kategorien, Unterkategorien und Plätze in der linken Spalte.",
     "1.5.21: 75 neue übersetzte Texte (Charakterbogen, Gegenstände, Bosswarnungen, Handwerk, Draenethystquests…).",
     "1.5.20: 60 neue übersetzte Texte (Gegenstände, Zauber des Blutmagiers und des Nekromanten, tägliche Quests, Beute…).",
     "1.5.19: Talente und Zauber des Blutmagiers übersetzt (316 Texte: Namen, Beschreibungen, Baumüberschriften).",
@@ -107,6 +109,7 @@ ns.NOUVEAUTES = {
     "Statistik nach Kategorien: /coafr stats.",
   },
   esES = {
+    "1.5.22: casa de subastas traducida: categorías, subcategorías y ranuras de la columna izquierda.",
     "1.5.21: 75 textos nuevos traducidos (hoja de personaje, objetos, alertas de jefe, artesanía, misiones de draenetista…).",
     "1.5.20: 60 textos nuevos traducidos (objetos, hechizos del Mago de sangre y del Nigromante, misiones diarias, botín…).",
     "1.5.19: talentos y hechizos del Mago de sangre traducidos (316 textos: nombres, descripciones, encabezados de los árboles).",
@@ -156,6 +159,7 @@ ns.NOUVEAUTES = {
     "Estadísticas por categoría: /coafr stats.",
   },
   ruRU = {
+    "1.5.22: переведён аукцион — категории, подкатегории и ячейки в левом столбце.",
     "1.5.21: 75 новых переведённых текстов (окно персонажа, предметы, предупреждения боссов, ремёсла, задания о дренетисте…).",
     "1.5.20: 60 новых переведённых текстов (предметы, заклинания Мага крови и Некроманта, ежедневные задания, добыча…).",
     "1.5.19: переведены таланты и заклинания Мага крови (316 текстов: названия, описания, заголовки деревьев).",
@@ -205,6 +209,7 @@ ns.NOUVEAUTES = {
     "Статистика по категориям: /coafr stats.",
   },
   itIT = {
+    "1.5.22: casa d'aste tradotta: categorie, sottocategorie e slot nella colonna di sinistra.",
     "1.5.21: 75 nuovi testi tradotti (scheda del personaggio, oggetti, avvisi dei boss, artigianato, missioni sulla draenetista…).",
     "1.5.20: 60 nuovi testi tradotti (oggetti, incantesimi del Mago del sangue e del Negromante, missioni giornaliere, bottino…).",
     "1.5.19: talenti e incantesimi del Mago del sangue tradotti (316 testi: nomi, descrizioni, intestazioni degli alberi).",
@@ -255,6 +260,7 @@ ns.NOUVEAUTES = {
     "Statistiche per categoria: /coafr stats.",
   },
   ptBR = {
+    "1.5.22: casa de leilões traduzida: categorias, subcategorias e espaços da coluna da esquerda.",
     "1.5.21: 75 novos textos traduzidos (ficha do personagem, itens, alertas de chefe, artesanato, missões de draenetista…).",
     "1.5.20: 60 novos textos traduzidos (itens, feitiços do Mago de Sangue e do Necromante, missões diárias, saque…).",
     "1.5.19: talentos e feitiços do Mago de Sangue traduzidos (316 textos: nomes, descrições, cabeçalhos das árvores).",

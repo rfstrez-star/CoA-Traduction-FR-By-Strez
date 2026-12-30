@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 1.5.22 — 30/12/2026
+
+- Hôtel des ventes : catégories, sous-catégories et emplacements de la colonne de gauche traduits (6 langues). Vocabulaire des objets prioritaire (Mail → Mailles, Back → Dos), double couleur des emplacements gérée, et le nom anglais est rendu au jeu juste avant chaque clic pour que les sous-menus s'ouvrent.
+- 27 catégories ajoutées (Conteneur, Recette, Gemme, sacs spécialisés, Artisanat, Artisanat d'armes…).
+
 ## 1.5.21 — 30/12/2026
 
 - 84 nouveaux textes en français (75 dans les autres langues) : feuille de personnage (score de critique, défense, puissance d'attaque à distance…), objets, alertes de boss, créations d'artisanat, quêtes de draenethyst.

@@ -369,6 +369,65 @@ ns.AuDemarrage(function()
     if cadre and cadre.GetRegions then ouvrir(cadre) end
   end)
 
+  -- Hotel des ventes : categories et sous-categories de la colonne de gauche
+  -- (le jeu les donne en anglais ; la fenetre est privee, donc non balayee).
+  -- On suit chaque SetText des boutons : le serveur remplit certains niveaux apres la mise a jour.
+  local hotelBranche, dansHotel = false, false
+  local function traduireBouton(bouton)
+    if dansHotel or not ns.reglages.actif or ns.altAnglais then return end
+    if bouton.coafrBouton then bouton = bouton.coafrBouton end   -- appele depuis le texte du bouton
+    local en = bouton:GetText()
+    if type(en) ~= "string" then return end
+    -- Les emplacements arrivent avec deux couleurs l'une dans l'autre : « |cff..|cff..Head|r|r ».
+    local debut, coeur, fin = "", en, ""
+    while true do
+      local c, reste = coeur:match("^(|c%x%x%x%x%x%x%x%x)(.*)|r$")
+      if not c then break end
+      debut, coeur, fin = debut .. c, reste, fin .. "|r"
+    end
+    local fr = ns.Traduire(coeur, "infobulle")   -- vocabulaire des objets d'abord (Mail = Mailles, Back = Dos)
+    if fr then fr = debut .. fr .. fin end
+    if fr and fr ~= en then
+      bouton.coafrAnglais = en
+      dansHotel = true
+      bouton:SetText(fr)
+      dansHotel = false
+    end
+  end
+  function ns.HotelDesVentes()
+    if hotelBranche or not _G.AuctionFilterButton1 then return end
+    hotelBranche = true
+    for i = 1, NUM_FILTERS_TO_DISPLAY or 15 do
+      local bouton = _G["AuctionFilterButton" .. i]
+      if bouton then
+        hooksecurefunc(bouton, "SetText", ns.Proteger(traduireBouton))
+        if bouton.SetFormattedText then hooksecurefunc(bouton, "SetFormattedText", ns.Proteger(traduireBouton)) end
+        -- Certains niveaux (les emplacements) ecrivent directement dans le texte du bouton.
+        local texte = (bouton.GetFontString and bouton:GetFontString()) or _G["AuctionFilterButton" .. i .. "NormalText"]
+        if texte and texte.SetText then
+          texte.coafrBouton = bouton
+          hooksecurefunc(texte, "SetText", ns.Proteger(traduireBouton))
+        end
+        -- Le jeu relit le texte du bouton au clic pour savoir quelle categorie ouvrir :
+        -- on lui rend l'anglais juste avant le clic, la mise a jour retraduit ensuite.
+        if bouton.HookScript then
+          bouton:HookScript("PreClick", function(self)
+            if self.coafrAnglais then dansHotel = true; self:SetText(self.coafrAnglais); dansHotel = false end
+          end)
+        end
+        traduireBouton(bouton)
+      end
+    end
+    if type(AuctionFrameFilters_Update) == "function" then
+      hooksecurefunc("AuctionFrameFilters_Update", ns.Proteger(function()
+        for i = 1, NUM_FILTERS_TO_DISPLAY or 15 do
+          local bouton = _G["AuctionFilterButton" .. i]
+          if bouton and bouton:IsShown() then traduireBouton(bouton) end
+        end
+      end))
+    end
+  end
+
   local modele = CreateFrame("Frame")
   surveiller(modele:CreateFontString(), ecritTexte)
   surveiller(CreateFrame("Button"), ecritBouton)
@@ -380,7 +439,9 @@ ns.AuDemarrage(function()
   cadre:SetScript("OnEvent", function()
     ns.Preparer()
     racines, position = lesRacines(), 1
+    ns.HotelDesVentes()
   end)
+  ns.HotelDesVentes()
   cadre:SetScript("OnUpdate", function(_, ecoule)
     guetter()
     preparer()
