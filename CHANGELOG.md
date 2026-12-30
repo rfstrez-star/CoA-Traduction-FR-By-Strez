@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 1.5.21 — 30/12/2026
+
+- 84 nouveaux textes en français (75 dans les autres langues) : feuille de personnage (score de critique, défense, puissance d'attaque à distance…), objets, alertes de boss, créations d'artisanat, quêtes de draenethyst.
+
 ## 1.5.20 — 30/12/2026
 
 - 78 nouveaux textes en français (60 dans les autres langues) : objets, sorts du Mage de sang et du Nécromancien, limite de quêtes journalières, butin en or.

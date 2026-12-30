@@ -2,6 +2,7 @@
 local _, ns = ...
 ns.NOUVEAUTES = {
   frFR = {
+    "1.5.21 : 84 nouveaux textes traduits (feuille de personnage, objets, alertes de boss, artisanat, quêtes de draenethyst…).",
     "1.5.20 : 78 nouveaux textes traduits (objets, sorts du Mage de sang et du Nécromancien, quêtes journalières, butin…).",
     "1.5.19 : talents et sorts du Mage de sang traduits (329 textes : noms, descriptions, formes mortelle et maudite, en-têtes d'arbres).",
     "1.5.18 : talents du Barbare traduits (147 textes : noms, descriptions, en-têtes BRUTALITÉ, ASCENDANCE, CHASSEURS DE TÊTES).",
@@ -56,6 +57,7 @@ ns.NOUVEAUTES = {
     "Statistiques par catégorie : /coafr stats.",
   },
   deDE = {
+    "1.5.21: 75 neue übersetzte Texte (Charakterbogen, Gegenstände, Bosswarnungen, Handwerk, Draenethystquests…).",
     "1.5.20: 60 neue übersetzte Texte (Gegenstände, Zauber des Blutmagiers und des Nekromanten, tägliche Quests, Beute…).",
     "1.5.19: Talente und Zauber des Blutmagiers übersetzt (316 Texte: Namen, Beschreibungen, Baumüberschriften).",
     "1.5.18: Talente des Barbaren übersetzt (148 Texte: Namen, Beschreibungen, Baumüberschriften).",
@@ -105,6 +107,7 @@ ns.NOUVEAUTES = {
     "Statistik nach Kategorien: /coafr stats.",
   },
   esES = {
+    "1.5.21: 75 textos nuevos traducidos (hoja de personaje, objetos, alertas de jefe, artesanía, misiones de draenetista…).",
     "1.5.20: 60 textos nuevos traducidos (objetos, hechizos del Mago de sangre y del Nigromante, misiones diarias, botín…).",
     "1.5.19: talentos y hechizos del Mago de sangre traducidos (316 textos: nombres, descripciones, encabezados de los árboles).",
     "1.5.18: talentos del Bárbaro traducidos (148 textos: nombres, descripciones, encabezados de los árboles).",
@@ -153,6 +156,7 @@ ns.NOUVEAUTES = {
     "Estadísticas por categoría: /coafr stats.",
   },
   ruRU = {
+    "1.5.21: 75 новых переведённых текстов (окно персонажа, предметы, предупреждения боссов, ремёсла, задания о дренетисте…).",
     "1.5.20: 60 новых переведённых текстов (предметы, заклинания Мага крови и Некроманта, ежедневные задания, добыча…).",
     "1.5.19: переведены таланты и заклинания Мага крови (316 текстов: названия, описания, заголовки деревьев).",
     "1.5.18: переведены таланты Варвара (148 текстов: названия, описания, заголовки деревьев).",
@@ -201,6 +205,7 @@ ns.NOUVEAUTES = {
     "Статистика по категориям: /coafr stats.",
   },
   itIT = {
+    "1.5.21: 75 nuovi testi tradotti (scheda del personaggio, oggetti, avvisi dei boss, artigianato, missioni sulla draenetista…).",
     "1.5.20: 60 nuovi testi tradotti (oggetti, incantesimi del Mago del sangue e del Negromante, missioni giornaliere, bottino…).",
     "1.5.19: talenti e incantesimi del Mago del sangue tradotti (316 testi: nomi, descrizioni, intestazioni degli alberi).",
     "1.5.18: talenti del Barbaro tradotti (148 testi: nomi, descrizioni, intestazioni degli alberi).",
@@ -250,6 +255,7 @@ ns.NOUVEAUTES = {
     "Statistiche per categoria: /coafr stats.",
   },
   ptBR = {
+    "1.5.21: 75 novos textos traduzidos (ficha do personagem, itens, alertas de chefe, artesanato, missões de draenetista…).",
     "1.5.20: 60 novos textos traduzidos (itens, feitiços do Mago de Sangue e do Necromante, missões diárias, saque…).",
     "1.5.19: talentos e feitiços do Mago de Sangue traduzidos (316 textos: nomes, descrições, cabeçalhos das árvores).",
     "1.5.18: talentos do Bárbaro traduzidos (148 textos: nomes, descrições, cabeçalhos das árvores).",
