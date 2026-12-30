@@ -2,6 +2,7 @@
 local _, ns = ...
 ns.NOUVEAUTES = {
   frFR = {
+    "1.5.23 : 183 nouveaux textes traduits (objets, créations d'artisanat, résistances, options de DragonUI et de Details!, emplacements de l'hôtel des ventes…).",
     "1.5.22 : hôtel des ventes traduit — catégories, sous-catégories et emplacements de la colonne de gauche (Mailles, Tête, Épaule…, Artisanat d'armes).",
     "1.5.21 : 84 nouveaux textes traduits (feuille de personnage, objets, alertes de boss, artisanat, quêtes de draenethyst…).",
     "1.5.20 : 78 nouveaux textes traduits (objets, sorts du Mage de sang et du Nécromancien, quêtes journalières, butin…).",
@@ -58,6 +59,7 @@ ns.NOUVEAUTES = {
     "Statistiques par catégorie : /coafr stats.",
   },
   deDE = {
+    "1.5.23: 154 neue übersetzte Texte (Gegenstände, Handwerk, Widerstände, Optionen von DragonUI und Details!, Plätze im Auktionshaus…).",
     "1.5.22: Auktionshaus übersetzt – Kategorien, Unterkategorien und Plätze in der linken Spalte.",
     "1.5.21: 75 neue übersetzte Texte (Charakterbogen, Gegenstände, Bosswarnungen, Handwerk, Draenethystquests…).",
     "1.5.20: 60 neue übersetzte Texte (Gegenstände, Zauber des Blutmagiers und des Nekromanten, tägliche Quests, Beute…).",
@@ -109,6 +111,7 @@ ns.NOUVEAUTES = {
     "Statistik nach Kategorien: /coafr stats.",
   },
   esES = {
+    "1.5.23: 154 textos nuevos traducidos (objetos, artesanía, resistencias, opciones de DragonUI y Details!, ranuras de la casa de subastas…).",
     "1.5.22: casa de subastas traducida: categorías, subcategorías y ranuras de la columna izquierda.",
     "1.5.21: 75 textos nuevos traducidos (hoja de personaje, objetos, alertas de jefe, artesanía, misiones de draenetista…).",
     "1.5.20: 60 textos nuevos traducidos (objetos, hechizos del Mago de sangre y del Nigromante, misiones diarias, botín…).",
@@ -159,6 +162,7 @@ ns.NOUVEAUTES = {
     "Estadísticas por categoría: /coafr stats.",
   },
   ruRU = {
+    "1.5.23: 154 новых переведённых текста (предметы, ремёсла, сопротивления, настройки DragonUI и Details!, ячейки аукциона…).",
     "1.5.22: переведён аукцион — категории, подкатегории и ячейки в левом столбце.",
     "1.5.21: 75 новых переведённых текстов (окно персонажа, предметы, предупреждения боссов, ремёсла, задания о дренетисте…).",
     "1.5.20: 60 новых переведённых текстов (предметы, заклинания Мага крови и Некроманта, ежедневные задания, добыча…).",
@@ -209,6 +213,7 @@ ns.NOUVEAUTES = {
     "Статистика по категориям: /coafr stats.",
   },
   itIT = {
+    "1.5.23: 154 nuovi testi tradotti (oggetti, artigianato, resistenze, opzioni di DragonUI e Details!, slot della casa d'aste…).",
     "1.5.22: casa d'aste tradotta: categorie, sottocategorie e slot nella colonna di sinistra.",
     "1.5.21: 75 nuovi testi tradotti (scheda del personaggio, oggetti, avvisi dei boss, artigianato, missioni sulla draenetista…).",
     "1.5.20: 60 nuovi testi tradotti (oggetti, incantesimi del Mago del sangue e del Negromante, missioni giornaliere, bottino…).",
@@ -260,6 +265,7 @@ ns.NOUVEAUTES = {
     "Statistiche per categoria: /coafr stats.",
   },
   ptBR = {
+    "1.5.23: 154 novos textos traduzidos (itens, artesanato, resistências, opções do DragonUI e do Details!, espaços da casa de leilões…).",
     "1.5.22: casa de leilões traduzida: categorias, subcategorias e espaços da coluna da esquerda.",
     "1.5.21: 75 novos textos traduzidos (ficha do personagem, itens, alertas de chefe, artesanato, missões de draenetista…).",
     "1.5.20: 60 novos textos traduzidos (itens, feitiços do Mago de Sangue e do Necromante, missões diárias, saque…).",

@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 1.5.23 — 30/12/2026
+
+- 183 nouveaux textes en français (154 dans les autres langues) : objets, créations d'artisanat, résistances, options de DragonUI et de Details!, emplacements de l'hôtel des ventes.
+
 ## 1.5.22 — 30/12/2026
 
 - Hôtel des ventes : catégories, sous-catégories et emplacements de la colonne de gauche traduits (6 langues). Vocabulaire des objets prioritaire (Mail → Mailles, Back → Dos), double couleur des emplacements gérée, et le nom anglais est rendu au jeu juste avant chaque clic pour que les sous-menus s'ouvrent.
