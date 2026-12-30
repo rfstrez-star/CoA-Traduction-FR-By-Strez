@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 1.5.20 — 30/12/2026
+
+- 78 nouveaux textes en français (60 dans les autres langues) : objets, sorts du Mage de sang et du Nécromancien, limite de quêtes journalières, butin en or.
+
 ## 1.5.19 — 29/12/2026
 
 - Mage de sang : 329 textes en français (316 dans les autres langues) — talents, sorts, formes mortelle et maudite, passifs de niveau, en-têtes d'arbres, objets et quêtes associés.
