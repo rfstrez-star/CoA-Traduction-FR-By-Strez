@@ -1,6 +1,6 @@
 {
- "version": "1.5.20",
- "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/1c1b1a363c7caa06ad4748a70fb277cbf7b4a642/",
+ "version": "1.5.21",
+ "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/7bcf1ca88c2a4883f08ab61cb78affb8c0c64074/",
  "lanceur": {
   "version": "2.0.2",
   "url": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/6e686ba74be3bff2aab30078760f6b0336f909ee/Telechargement/CoA_Translate_Installateur.exe",
@@ -8,17 +8,17 @@
   "taille": 9561088
  },
  "nouveautes": {
-  "frFR": "1.5.20 : 78 nouveaux textes traduits (objets, sorts du Mage de sang et du Nécromancien, quêtes journalières, butin…).",
-  "deDE": "1.5.20: 60 neue übersetzte Texte (Gegenstände, Zauber des Blutmagiers und des Nekromanten, tägliche Quests, Beute…).",
-  "esES": "1.5.20: 60 textos nuevos traducidos (objetos, hechizos del Mago de sangre y del Nigromante, misiones diarias, botín…).",
-  "ruRU": "1.5.20: 60 новых переведённых текстов (предметы, заклинания Мага крови и Некроманта, ежедневные задания, добыча…).",
-  "itIT": "1.5.20: 60 nuovi testi tradotti (oggetti, incantesimi del Mago del sangue e del Negromante, missioni giornaliere, bottino…).",
-  "ptBR": "1.5.20: 60 novos textos traduzidos (itens, feitiços do Mago de Sangue e do Necromante, missões diárias, saque…)."
+  "frFR": "1.5.21 : 84 nouveaux textes traduits (feuille de personnage, objets, alertes de boss, artisanat, quêtes de draenethyst…).",
+  "deDE": "1.5.21: 75 neue übersetzte Texte (Charakterbogen, Gegenstände, Bosswarnungen, Handwerk, Draenethystquests…).",
+  "esES": "1.5.21: 75 textos nuevos traducidos (hoja de personaje, objetos, alertas de jefe, artesanía, misiones de draenetista…).",
+  "ruRU": "1.5.21: 75 новых переведённых текстов (окно персонажа, предметы, предупреждения боссов, ремёсла, задания о дренетисте…).",
+  "itIT": "1.5.21: 75 nuovi testi tradotti (scheda del personaggio, oggetti, avvisi dei boss, artigianato, missioni sulla draenetista…).",
+  "ptBR": "1.5.21: 75 novos textos traduzidos (ficha do personagem, itens, alertas de chefe, artesanato, missões de draenetista…)."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "d17bc3f5eb4db4d717eb308b044e4c802a7ab3e915a9e5c8a69bb92ff5a11a65",
+    "sha256": "f3424f14269b9a60db651dee1caf5df27177ba0be3469940d5ea5a4befa0089d",
     "taille": 1007
    },
    "Commandes.lua": {
@@ -38,8 +38,8 @@
     "taille": 10052
    },
    "Donnees/Auto.lua": {
-    "sha256": "bcc2926115dd979a48dcb6d78ec8fe226582eb3cd09afba400ce9921eac159c4",
-    "taille": 2788965
+    "sha256": "882a59f78fac1c11feb4330ad1c15e12907a265ea3e3e4b4baf2384783fb712c",
+    "taille": 2799567
    },
    "Donnees/O_desc1.lua": {
     "sha256": "7904af0c4281856c054daa07bd80d416d78759c88749fc49fde358da69e442bd",
@@ -202,11 +202,11 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "2b5e0cf7220eef42ceede0be7aea3dd5fa3c3d3442c8fd4d2698ac284b15e6a4",
-    "taille": 41496
+    "sha256": "475fe4ad8591d0cc935e249ef876d0b33949eabddc4a6888885551373b635db2",
+    "taille": 42363
    },
    "Noyau.lua": {
-    "sha256": "f840b1b6f25d90b56544ce3f987a4d327ecc86ac094f684c3422b7682f2a782b",
+    "sha256": "5076281a6e176bcea9a2278d18ba4c9991198ae9d2353f1bb5f22f72c760eecf",
     "taille": 23823
    },
    "Onglets.lua": {
@@ -228,12 +228,12 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "0e3c9f5ebb72b4e75e1a60b0387d4694e2e6f9ccd8c4a4dde3dc2b5f63ed3d21",
+    "sha256": "ed730abebfb7dfbbe063c6165cddd71676c57d7701bb1cda855af63d75092ff2",
     "taille": 731
    },
    "Donnees/Auto.lua": {
-    "sha256": "44f399ac4e26bbcba3d02c6466a5cb612903f3f44508a174666f97c3c57801fd",
-    "taille": 2707603
+    "sha256": "274b18c7eaf526538e8ff7ea9a719b537240ea51c44667262d6b7f95a75ad678",
+    "taille": 2717881
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "c35aafbc892b7647aee1be8c091cf91be9767c51ad7e0140cb1c83099dfe929f",
@@ -318,12 +318,12 @@
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "7e7d005b0c0f602f5d75ab588e46b32d1d128185bcc257407a1af87e450adc81",
+    "sha256": "b31b46939d107f5c413ee3dfd2d6957e26a3b519698a56265e56f4900b81b75e",
     "taille": 723
    },
    "Donnees/Auto.lua": {
-    "sha256": "02c0a92be93a7f13eced162a42b69ff2a33a3be891817c302f7b5a9f252dae51",
-    "taille": 2683785
+    "sha256": "19a390ab8d400badb7433ca301dadf9a775c394c146e610a2508f54213f5a49d",
+    "taille": 2694105
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "4fa0f179861bbe802cbcdbc948b64c3718e0dea6e10e2a228e8e5d60968c7281",
@@ -408,12 +408,12 @@
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "5ccadbc54049f6107fb39d999641f5fae4c91c4b3e6d3312025118a51fe94db8",
+    "sha256": "ca83bae7a644d2e09210d2423efd85211b5ebc088506142b014154315f6e3557",
     "taille": 854
    },
    "Donnees/Auto.lua": {
-    "sha256": "5c5a6bc962b4b2a00123de987a5f04058c4c30ed88e6004e61b65c329478d215",
-    "taille": 3526934
+    "sha256": "5b4d829c5b411fea08f8566ceebd8616ffa64c869866001534dadc9f6dc0632d",
+    "taille": 3540607
    },
    "Donnees/O_desc1.lua": {
     "sha256": "8e9257c0cf4ecd92024bc8f007fbe06e7d47f4138df2969da20fa6c559950652",
@@ -518,12 +518,12 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "488c22d2321a66108f644ed15cd4accc7a8bf1323a7bbdfdc9bb257d56afb72d",
+    "sha256": "7d9090c6d419b9c8041120993d3d368a158b1648d83c8aed9db7f5c643f47fc1",
     "taille": 343
    },
    "Donnees/Auto.lua": {
-    "sha256": "94de1c4feb5b7f65cb34e4968567a701bc4500282ffe54234342c830a3e6cfd7",
-    "taille": 2672519
+    "sha256": "fcd074894bd6b002e4f35ebe8cf930100e5090e7d853e502fb009c9ac405dd01",
+    "taille": 2682876
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e408453e7c6ca473e32c236afb0b9c2e680ba750695e2d9978eabc2f8f14d60e",
@@ -540,12 +540,12 @@
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "e667943912278db3464c50144f617d0e08551e6755b145301f309c2f3d9c45a3",
+    "sha256": "6bd0edb8ab00a0c4b8b3b6ecc14d60ba74d6337f4326e5ac37551a6ed96b09f5",
     "taille": 478
    },
    "Donnees/Auto.lua": {
-    "sha256": "fd98d6ee6cc39628956af695ca557fed1db8176fc1ad8c99c8d6748008c95084",
-    "taille": 2654348
+    "sha256": "92ef2291fa5cd55f9cce54d5a6d6ec52c1eddefb74e4313caf5f47a5c4fff51e",
+    "taille": 2664420
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e261894b61c198c7213cbbc1c1f8095b776faaa27e2c0298b9777da52bd0975c",
