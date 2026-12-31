@@ -4,9 +4,14 @@
 local _, ns = ...
 CoAFR = ns
 
-ns.VERSION = "1.5.23"
-ns.DATE = "2026-12-30"     -- date de la derniere mise a jour (AAAA-MM-JJ)
+ns.VERSION = "1.5.24"
+ns.DATE = "2026-12-31"     -- date de la derniere mise a jour (AAAA-MM-JJ)
 ns.MAX_RELEVE = 20000
+-- Taille maximale du releve d'un joueur : il doit tenir en une seule partie a envoyer
+-- (une partie = 20 000 caracteres, voir Partage.lua). « /coafr releve illimite » leve la limite.
+ns.TAILLE_RELEVE = 19000
+local function tailleLigne(cat, cle) return #cat + #cle + 4 end
+ns.TailleLigne = tailleLigne
 ns.textes = {}     -- [categorie][cle anglaise] = francais
 ns.regles = {}     -- [categorie] = liste de phrases composees
 -- Categories essayees ensuite quand la premiere ne connait pas le texte.
@@ -313,6 +318,8 @@ function ns.Noter(cat, cle)
     or cle == "$N" or cat == "objectif" and cle:find("|n", 1, true) or not sansCodes(cle):find("[A-Za-z][A-Za-z]") then return end
   local releve = CoAFR_Releve
   if releve.total >= ns.MAX_RELEVE then return end
+  local taille = tailleLigne(cat, cle)
+  if not ns.reglages.releveIllimite and (releve.taille or 0) + taille > ns.TAILLE_RELEVE then return end
   local liste = releve.textes[cat]
   if not liste then
     liste = {}
@@ -321,6 +328,7 @@ function ns.Noter(cat, cle)
   if not liste[cle] then
     liste[cle] = true
     releve.total = releve.total + 1
+    releve.taille = (releve.taille or 0) + taille
   end
 end
 
@@ -568,13 +576,14 @@ function ns.Demarrer()
   end
 
   -- Ce qui a ete traduit depuis la derniere fois sort du releve.
-  local total = 0
+  local total, taille = 0, 0
   for cat, liste in pairs(CoAFR_Releve.textes) do
     for cle in pairs(liste) do
-      if chercher(cat, cle) or cat == "infobulle" and tropPersonnel(cle, cat) then liste[cle] = nil else total = total + 1 end
+      if chercher(cat, cle) or cat == "infobulle" and tropPersonnel(cle, cat) then liste[cle] = nil
+      else total, taille = total + 1, taille + tailleLigne(cat, cle) end
     end
   end
-  CoAFR_Releve.total = total
+  CoAFR_Releve.total, CoAFR_Releve.taille = total, taille
   CoAFR_Releve.version = ns.VERSION
   CoAFR_Releve.diag, CoAFR_Releve.carte, CoAFR_Releve.carte2, CoAFR_Releve.guide, CoAFR_Releve.guide2 = nil, nil, nil, nil, nil   -- restes d'anciens diagnostics
 

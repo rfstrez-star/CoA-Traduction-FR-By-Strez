@@ -161,6 +161,8 @@ L["Vous avez gagné %s points de vie et %s points de mana."] = "Você ganhou %s 
 L["Vous avez gagné %s points de vie."] = "Você ganhou %s pontos de vida."
 L["Vous avez gagné %s point(s) de talent."] = "Você ganhou %s ponto(s) de talento."
 L["Votre %s augmente de %s."] = "Seu atributo %s aumentou em %s."
+L["relevé sans limite de taille."] = "coleta sem limite de tamanho."
+L["relevé limité à une partie à envoyer."] = "coleta limitada a uma parte para enviar."
 ns.mots.a = " a "
 ns.mots.recharge = " (%s %s de recarga)"
 ns.mots.unites = { ["sec"] = "s", ["secs"] = "s", ["second"] = "s", ["seconds"] = "s", ["min"] = "min", ["mins"] = "min", ["minute"] = "min", ["minutes"] = "min", ["hour"] = "h", ["hours"] = "h", ["hr"] = "h", ["hrs"] = "h", ["day"] = "dia(s)", ["days"] = "dia(s)" }

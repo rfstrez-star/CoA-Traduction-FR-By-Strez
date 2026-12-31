@@ -161,6 +161,8 @@ L["Vous avez gagné %s points de vie et %s points de mana."] = "Ihr habt %s Gesu
 L["Vous avez gagné %s points de vie."] = "Ihr habt %s Gesundheit erhalten."
 L["Vous avez gagné %s point(s) de talent."] = "Ihr habt %s Talentpunkt(e) erhalten."
 L["Votre %s augmente de %s."] = "Eure %s erhöht sich um %s."
+L["relevé sans limite de taille."] = "Erfassung ohne Größenbegrenzung."
+L["relevé limité à une partie à envoyer."] = "Erfassung auf einen Teil zum Senden begrenzt."
 ns.mots.a = " bis "
 ns.mots.recharge = " (%s %s Abklingzeit)"
 ns.mots.unites = { ["sec"] = "Sek.", ["secs"] = "Sek.", ["second"] = "Sek.", ["seconds"] = "Sek.", ["min"] = "Min.", ["mins"] = "Min.", ["minute"] = "Min.", ["minutes"] = "Min.", ["hour"] = "Std.", ["hours"] = "Std.", ["hr"] = "Std.", ["hrs"] = "Std.", ["day"] = "Tag(e)", ["days"] = "Tag(e)" }

@@ -161,6 +161,8 @@ L["Vous avez gagné %s points de vie et %s points de mana."] = "Вы получ�
 L["Vous avez gagné %s points de vie."] = "Вы получили %s ед. здоровья."
 L["Vous avez gagné %s point(s) de talent."] = "Вы получили очков талантов: %s."
 L["Votre %s augmente de %s."] = "Характеристика «%s» увеличивается на %s."
+L["relevé sans limite de taille."] = "сбор без ограничения размера."
+L["relevé limité à une partie à envoyer."] = "сбор ограничен одной частью для отправки."
 ns.mots.a = " – "
 ns.mots.recharge = " (восстановление: %s %s)"
 ns.mots.unites = { ["sec"] = "сек.", ["secs"] = "сек.", ["second"] = "сек.", ["seconds"] = "сек.", ["min"] = "мин.", ["mins"] = "мин.", ["minute"] = "мин.", ["minutes"] = "мин.", ["hour"] = "ч.", ["hours"] = "ч.", ["hr"] = "ч.", ["hrs"] = "ч.", ["day"] = "дн.", ["days"] = "дн." }

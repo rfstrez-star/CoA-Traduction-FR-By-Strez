@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 1.5.24 — 31/12/2026
+
+- Relevé limité à environ 19 000 caractères : il tient en une seule partie à envoyer (un copier-coller, un mail). Les textes traduits par une mise à jour sortent du relevé et libèrent la place. « /coafr releve illimite » lève la limite.
+- Textes déjà en français venant d'autres addons (statistiques, priorités) mémorisés comme « à laisser tels quels » : ils ne reviennent plus dans le relevé.
+- Bois des Pins-Argentés : zones découvertes, quêtes, objets et artisanat traduits.
+
 ## 1.5.23 — 30/12/2026
 
 - 183 nouveaux textes en français (154 dans les autres langues) : objets, créations d'artisanat, résistances, options de DragonUI et de Details!, emplacements de l'hôtel des ventes.

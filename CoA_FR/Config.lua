@@ -344,7 +344,7 @@ ns.AuDemarrage(function()
     text = T("Vider le relevé des textes anglais ? Ceux qui n'ont pas encore été envoyés seront perdus."),
     button1 = T("Vider"), button2 = T("Annuler"),
     OnAccept = function()
-      CoAFR_Releve.textes, CoAFR_Releve.total = {}, 0
+      CoAFR_Releve.textes, CoAFR_Releve.total, CoAFR_Releve.taille = {}, 0, 0
       rafraichir()
     end,
     timeout = 0, whileDead = 1, hideOnEscape = 1,

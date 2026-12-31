@@ -21,6 +21,10 @@ actions.off = function()
 end
 actions["releve on"] = function() ns.reglages.releve = true; dire(T("relevé activé.")) end
 actions["releve off"] = function() ns.reglages.releve = false; dire(T("relevé coupé.")) end
+actions["releve illimite"] = function()
+  ns.reglages.releveIllimite = not ns.reglages.releveIllimite
+  dire(ns.reglages.releveIllimite and T("relevé sans limite de taille.") or T("relevé limité à une partie à envoyer."))
+end
 actions.maj = function() ns.Appeler("OuvrirMiseAJour") end
 actions.envoyer = function() ns.Appeler("OuvrirEnvoi") end
 actions.proposer = function() ns.Appeler("OuvrirPropositions") end
@@ -31,7 +35,7 @@ actions.salon = function()
 end
 actions.merci = function() dire(T("merci à : %s", ns.TexteMerci())) end
 actions.vider = function()
-  CoAFR_Releve.textes, CoAFR_Releve.total, CoAFR_Releve.propositions = {}, 0, {}
+  CoAFR_Releve.textes, CoAFR_Releve.total, CoAFR_Releve.propositions, CoAFR_Releve.taille = {}, 0, {}, 0
   dire(T("relevé vidé."))
 end
 actions.stats = function()
