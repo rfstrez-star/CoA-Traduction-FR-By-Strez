@@ -1,6 +1,6 @@
 {
- "version": "1.5.28",
- "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/5fe0ad5805b0a3bcd033c752c52a966f3be4dcd4/",
+ "version": "1.5.29",
+ "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/72bb7706e1ef1082ab46f55b0f1ee8f305fdb441/",
  "lanceur": {
   "version": "2.0.6",
   "url": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/e7afcadf1642631a4488a90016fb98a564416ae2/Telechargement/CoA_Translate_Installateur.exe",
@@ -8,17 +8,17 @@
   "taille": 8798720
  },
  "nouveautes": {
-  "frFR": "1.5.28 : 208 nouveaux textes traduits (Stromgarde : les Gardiens, Stephana, le Calice des voix d'opale ; ingénierie et alchimie au thorium, tenues et ensembles cosmétiques, système de mentors…).",
-  "deDE": "1.5.28: 208 neue übersetzte Texte (Stromgarde: die Hüter, Stephana, der Kelch der Opalstimmen; Thorium-Ingenieurskunst und Alchemie, kosmetische Sets, Mentorensystem…).",
-  "esES": "1.5.28: 208 textos nuevos traducidos (Stromgarde: los Custodios, Stephana, el Cáliz de las Voces de Ópalo; ingeniería y alquimia de torio, conjuntos cosméticos, sistema de mentores…).",
-  "ruRU": "1.5.28: 208 новых переведённых текстов (Стромгард: Хранители, Стефана, Чаша Опаловых Голосов; ториевое инженерное дело и алхимия, косметические комплекты, система наставников…).",
-  "itIT": "1.5.28: 208 nuovi testi tradotti (Stromgarde: i Custodi, Stephana, il Calice delle Voci d'Opale; ingegneria e alchimia del torio, set cosmetici, sistema dei mentori…).",
-  "ptBR": "1.5.28: 208 novos textos traduzidos (Stromgarde: os Zeladores, Stephana, o Cálice das Vozes de Opala; engenharia e alquimia de tório, conjuntos cosméticos, sistema de mentores…)."
+  "frFR": "1.5.29 : la classe Féticheur est traduite (sorts, talents, totems, idoles, effigies, chaudron et breuvages), plus la suite de Stromgarde (les ombres, la tisse-spectre du Syndicat, la Reine folle) : 350 nouveaux textes.",
+  "deDE": "1.5.29: Die Klasse Hexendoktor ist übersetzt (Zauber, Talente, Zauberschutze, Idole, Bildnisse, Kessel und Gebräue), dazu die Fortsetzung in Stromgarde (die Schatten, die Geisterweberin des Syndikats, die wahnsinnige Königin): 350 neue Texte.",
+  "esES": "1.5.29: La clase Médico brujo está traducida (hechizos, talentos, resguardos, ídolos, efigies, caldero y brebajes), además de la continuación de Stromgarde (las sombras, la tejeespectros del Sindicato, la Reina Loca): 350 textos nuevos.",
+  "ruRU": "1.5.29: Переведен класс «Знахарь» (заклинания, таланты, тотемы, идолы, чучела, котел и отвары), а также продолжение в Стромгарде (тени, ткачиха призраков из Синдиката, Безумная Королева): 350 новых текстов.",
+  "itIT": "1.5.29: La classe Dottore Stregone è tradotta (incantesimi, talenti, protezioni, idoli, effigi, calderone e intrugli), più il seguito a Stromgarde (le ombre, la Tessispettri del Sindacato, la Regina Folle): 350 nuovi testi.",
+  "ptBR": "1.5.29: A classe Médico Bruxo está traduzida (feitiços, talentos, sentinelas, ídolos, efígies, caldeirão e poções), além da continuação em Stromgarde (as sombras, a Tecelã de Espectros do Sindicato, a Rainha Louca): 350 novos textos."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "237cb4363c547dd5c16ad705514964bc91db69f22431d24ab96564f4b74450d2",
+    "sha256": "4d4b24456cc7be30a0bfb1c37fb95fc3ae1c59d33839090f1db0024344b1876d",
     "taille": 1007
    },
    "Commandes.lua": {
@@ -38,8 +38,8 @@
     "taille": 10052
    },
    "Donnees/Auto.lua": {
-    "sha256": "dcd25c8228d998fd2d99b5c952ec7f736ef2c45dfd4d74ec878d3d4981180802",
-    "taille": 2883063
+    "sha256": "6710014223df185a65fcbf9c65c6928253285c08e9ac346fd2ecae6b3da11942",
+    "taille": 2958721
    },
    "Donnees/O_desc1.lua": {
     "sha256": "7904af0c4281856c054daa07bd80d416d78759c88749fc49fde358da69e442bd",
@@ -202,11 +202,11 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "c7a713f2365b0e2d0a2254a44dc1e6b7e97fd8da52fd1a5232877d8c61022a3c",
-    "taille": 49859
+    "sha256": "029ff407b4517a942f0149b0ea42cdfa4539536920ff0d4fe237f92bb04c7ec3",
+    "taille": 51444
    },
    "Noyau.lua": {
-    "sha256": "7b1fe661d49e6860a8c4f09699febd2cd240c19023e6afe109fbcccee652cd70",
+    "sha256": "c7e78cce95c468b00517c2dd25f4b1115aad2119d77478afbc96984671a2339f",
     "taille": 24552
    },
    "Onglets.lua": {
@@ -228,12 +228,12 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "cf7dad1de032ad89ca2a847d766d33dde549e2f0fd75c53c10b3f9101f8867eb",
+    "sha256": "6bb03f8d45293487a319b3c700185063a09371e00b0f5a5a9335ae66e48e3c4a",
     "taille": 731
    },
    "Donnees/Auto.lua": {
-    "sha256": "176fc9f23167bd55d006c410adf5d599b07967d2a8963949417eec93598f5003",
-    "taille": 2790094
+    "sha256": "375ba07048b0952de8295c01425093f4c621a94e3e6c4d0fa75932933e4e08f5",
+    "taille": 2864727
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "c35aafbc892b7647aee1be8c091cf91be9767c51ad7e0140cb1c83099dfe929f",
@@ -318,12 +318,12 @@
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "b68d507fb99d5a85f2be24d8ec66ee85076eb79402bb74e12b2382a398aa0395",
+    "sha256": "68e53cf5bc7b974a22eaad67a7eef5faaee908b54301eff9f53339bdef6a4ff8",
     "taille": 723
    },
    "Donnees/Auto.lua": {
-    "sha256": "a21d80a4f7c6f83cf31be77a2a7a96a920d366ec7be6420ad653b371a86b3d18",
-    "taille": 2765998
+    "sha256": "3c2dfa328ea8e91cec6e8b1ade37489b35661ac10a1583083d75efb4dd3179c8",
+    "taille": 2839785
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "4fa0f179861bbe802cbcdbc948b64c3718e0dea6e10e2a228e8e5d60968c7281",
@@ -408,12 +408,12 @@
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "e44fb51001774d0b57794df9a42c178de6dca130b9d0abfadcfba04c8da9b166",
+    "sha256": "da2d04a03dea3cfae815622b1a265eafd0e6c991eceebe8f20663fdd9709df08",
     "taille": 854
    },
    "Donnees/Auto.lua": {
-    "sha256": "e17e58661a5afcd6d2d3ac6e1f2b637f43112b0f26147db6b165309bf9c17cfb",
-    "taille": 3634774
+    "sha256": "689071be139b7781e578519476d0d2c0aac43202384778e586976b86513ba491",
+    "taille": 3730348
    },
    "Donnees/O_desc1.lua": {
     "sha256": "8e9257c0cf4ecd92024bc8f007fbe06e7d47f4138df2969da20fa6c559950652",
@@ -518,12 +518,12 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "cf714fa50516be181090231097ff799c666ba837153e7889e9afad5f66a8392a",
+    "sha256": "66ee2194e030c62bb89abb24088115968567c36663fbee5bb63f45f95f3ffe3b",
     "taille": 343
    },
    "Donnees/Auto.lua": {
-    "sha256": "faf2f67f8a745e836f1d6b8fabb1481c1f17f0cd2c459985e115a4daae1cdd9b",
-    "taille": 2754676
+    "sha256": "dbb8001b35593833a5d15f99594f97987df1ae8db81d03d7ab4e21f2031bfd53",
+    "taille": 2827696
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e408453e7c6ca473e32c236afb0b9c2e680ba750695e2d9978eabc2f8f14d60e",
@@ -540,12 +540,12 @@
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "caf32d5a2ada01b2084dc3bae899059ce5d6cc5518f1afb4de3e329eeec0462c",
+    "sha256": "48be8904a2d602a8d237401a88fb17b53946f7abec1ff84c86f22a964cb7b269",
     "taille": 478
    },
    "Donnees/Auto.lua": {
-    "sha256": "467b1208ca58b6d03a6ffe0d49e3a96e72744ee71cb62f956cd7cf6e1e66e171",
-    "taille": 2735796
+    "sha256": "c18f9450a237bed60b1179b63cf2e7b3662109dcfd4cf2f2ac0bdc438a27d2c2",
+    "taille": 2808121
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e261894b61c198c7213cbbc1c1f8095b776faaa27e2c0298b9777da52bd0975c",
