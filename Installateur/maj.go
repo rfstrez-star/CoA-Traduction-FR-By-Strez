@@ -16,7 +16,7 @@ import (
 )
 
 // versionLanceur : à augmenter à chaque nouvelle version du programme.
-var versionLanceur = "2.0.2"
+var versionLanceur = "2.0.3"
 
 // argMaj : le programme vient d'être relancé après sa mise à jour.
 const argMaj = "--apres-mise-a-jour"
