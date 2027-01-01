@@ -8,6 +8,7 @@
 //   POST /admin             valider / refuser / supprimer
 // API des comptes (site rfstrez-star.github.io, jeton « Authorization: Bearer … ») :
 //   POST /api/connexion  POST /api/deconnexion  GET /api/moi  POST /api/motdepasse  POST /api/profil
+//   GET /api/membres  GET /api/membre?u=…  (fiches publiques)   GET /avatar/ID
 //   GET /api/guildes (modérateur)  POST /api/guildes/action (modérateur)
 //   GET /api/comptes  POST /api/comptes (administrateur)
 
@@ -219,6 +220,23 @@ async function hacher(motdepasse, sel) {
 async function sha(texte) { return hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texte))); }
 const egal = (a, b) => a.length === b.length && [...a].reduce((d, c, i) => d | (c.charCodeAt(0) ^ b.charCodeAt(i)), 0) === 0;
 const public_ = (c) => ({ id: c.id, identifiant: c.identifiant, email: c.email, pseudo: c.pseudo || "", role: c.role, cree: c.cree });
+// Profil de joueur (fiche du membre). Pour soi : avatar en data URL ; pour les autres : adresse /avatar/ID.
+const COULEURS = ["jade", "or", "azur", "pourpre", "braise", "givre"];
+const ROLES_JEU = ["tank", "soin", "degats", "soutien"];
+const fiche = (c, url) => ({
+  identifiant: c.identifiant, pseudo: c.pseudo || "", role: c.role, cree: c.cree,
+  titre: c.titre || "", bio: c.bio || "", site: c.site || "", discord: c.discord || "", faction: c.faction || "",
+  roles: c.roles ? c.roles.split(",") : [], classe: c.classe || "", guilde: c.guilde || "", langues: c.langues ? c.langues.split(",") : [],
+  couleur: c.couleur || "jade", public: !!c.public,
+  avatar: !c.avatar ? "" : url ? `${url.origin}/avatar/${c.id}?v=${encodeURIComponent(c.maj || "")}` : "data:image/jpeg;base64," + c.avatar,
+});
+const moiComplet = (c) => ({ ...public_(c), ...fiche(c) });
+async function avatarMembre(env, id) {
+  const r = await env.GUILDES.prepare("SELECT avatar FROM comptes WHERE id = ? AND public = 1 AND avatar IS NOT NULL").bind(id).first();
+  if (!r) return new Response("Introuvable", { status: 404 });
+  const octets = Uint8Array.from(atob(r.avatar), (c) => c.charCodeAt(0));
+  return new Response(octets, { headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=604800", "access-control-allow-origin": "*" } });
+}
 
 async function compteDuJeton(request, env) {
   const m = (request.headers.get("authorization") || "").match(/^Bearer ([A-Za-z0-9_-]{20,})$/);
@@ -251,23 +269,48 @@ async function api(request, env, url) {
     const expire = new Date(Date.now() + 30 * 86400000).toISOString();
     await env.GUILDES.prepare("INSERT INTO sessions (jeton, compte, expire) VALUES (?, ?, ?)").bind(await sha(jeton), c.id, expire).run();
     await env.GUILDES.prepare("DELETE FROM sessions WHERE expire < ?").bind(new Date().toISOString()).run();
-    return json(request, { jeton, expire, compte: public_(c) });
+    return json(request, { jeton, expire, compte: moiComplet(c) });
+  }
+  // Fiches publiques des membres (sans e-mail), visibles par tous.
+  if (chemin === "/membres" && request.method === "GET") {
+    const { results } = await env.GUILDES.prepare("SELECT * FROM comptes WHERE public = 1 ORDER BY COALESCE(NULLIF(pseudo, ''), identifiant) COLLATE NOCASE").all();
+    return json(request, { membres: results.map((c) => { const f = fiche(c, url); delete f.bio; return f; }) });
+  }
+  if (chemin === "/membre" && request.method === "GET") {
+    const c = await env.GUILDES.prepare("SELECT * FROM comptes WHERE identifiant = ? COLLATE NOCASE AND public = 1").bind(String(url.searchParams.get("u") || "")).first();
+    return c ? json(request, { membre: fiche(c, url) }) : json(request, { erreur: "introuvable" }, 404);
   }
   const moi = await compteDuJeton(request, env);
   if (!moi) return json(request, { erreur: "connexion" }, 401);
   const niveau = NIVEAUX[moi.role] || 0;
-  if (chemin === "/moi") return json(request, { compte: public_(moi) });
+  if (chemin === "/moi") return json(request, { compte: moiComplet(moi) });
   if (chemin === "/deconnexion" && request.method === "POST") {
     const m = request.headers.get("authorization").slice(7);
     await env.GUILDES.prepare("DELETE FROM sessions WHERE jeton = ?").bind(await sha(m)).run();
     return json(request, { ok: true });
   }
   if (chemin === "/profil" && request.method === "POST") {
-    const { email, pseudo } = await corpsJson(request);
-    const e = String(email || "").trim().slice(0, 120), p = String(pseudo || "").trim().slice(0, 40);
-    if (e && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) return json(request, { erreur: "email" }, 400);
-    await env.GUILDES.prepare("UPDATE comptes SET email = ?, pseudo = ? WHERE id = ?").bind(e, p, moi.id).run();
-    return json(request, { compte: public_({ ...moi, email: e, pseudo: p }) });
+    const d = await corpsJson(request);
+    const txt = (v, max) => propre(v, max).slice(0, max);
+    const liste = (v, ok) => [...new Set([].concat(v || []).filter((x) => ok.includes(x)))].join(",");
+    const n = {
+      email: txt(d.email, 120), pseudo: txt(d.pseudo, 40), titre: txt(d.titre, 60), bio: txt(d.bio, 400),
+      site: txt(d.site, 200), discord: txt(d.discord, 40), guilde: txt(d.guilde, 40), classe: txt(d.classe, 40),
+      faction: ["alliance", "horde"].includes(d.faction) ? d.faction : "",
+      roles: liste(d.roles, ROLES_JEU), langues: liste(d.langues, PARLEES),
+      couleur: COULEURS.includes(d.couleur) ? d.couleur : "jade", public: d.public ? 1 : 0,
+    };
+    if (n.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(n.email)) return json(request, { erreur: "email" }, 400);
+    if (n.site) { try { const u = new URL(n.site); if (!["https:", "http:"].includes(u.protocol)) throw 0; } catch { return json(request, { erreur: "site" }, 400); } }
+    let avatar = moi.avatar, maj = moi.maj;
+    if (d.avatar !== undefined) {
+      avatar = imageValide(d.avatar);
+      if (avatar === false) return json(request, { erreur: "avatar" }, 400);
+      maj = new Date().toISOString();
+    }
+    await env.GUILDES.prepare("UPDATE comptes SET email=?, pseudo=?, titre=?, bio=?, site=?, discord=?, guilde=?, classe=?, faction=?, roles=?, langues=?, couleur=?, public=?, avatar=?, maj=? WHERE id = ?")
+      .bind(n.email, n.pseudo, n.titre, n.bio, n.site, n.discord, n.guilde, n.classe, n.faction, n.roles, n.langues, n.couleur, n.public, avatar, maj, moi.id).run();
+    return json(request, { compte: moiComplet({ ...moi, ...n, avatar, maj }) });
   }
   if (chemin === "/motdepasse" && request.method === "POST") {
     const { ancien, nouveau } = await corpsJson(request);
@@ -313,6 +356,8 @@ export default {
     try {
       if (url.pathname.startsWith("/api/")) return await api(request, env, url);
       if (url.pathname === "/guildes" && request.method === "GET") return await liste(env, url);
+      const av = /^\/avatar\/(\d+)$/.exec(url.pathname);
+      if (av && request.method === "GET") return await avatarMembre(env, Number(av[1]));
       const im = /^\/image\/(\d+)$/.exec(url.pathname);
       if (im && request.method === "GET") return await imageGuilde(env, Number(im[1]));
       if (url.pathname === "/inscrire" && request.method === "POST") return await inscrire(request, env, l);

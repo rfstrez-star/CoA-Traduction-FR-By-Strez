@@ -8,7 +8,10 @@ CREATE TABLE IF NOT EXISTS guildes (
 CREATE INDEX IF NOT EXISTS guildes_statut ON guildes (statut);
 CREATE TABLE IF NOT EXISTS comptes (
   id INTEGER PRIMARY KEY AUTOINCREMENT, identifiant TEXT NOT NULL UNIQUE COLLATE NOCASE, email TEXT,
-  role TEXT NOT NULL DEFAULT 'membre', hash TEXT NOT NULL, sel TEXT NOT NULL, cree TEXT NOT NULL, pseudo TEXT
+  role TEXT NOT NULL DEFAULT 'membre', hash TEXT NOT NULL, sel TEXT NOT NULL, cree TEXT NOT NULL, pseudo TEXT,
+  avatar TEXT, titre TEXT, bio TEXT, site TEXT, discord TEXT, faction TEXT, roles TEXT, classe TEXT, guilde TEXT, langues TEXT,
+  couleur TEXT, public INTEGER NOT NULL DEFAULT 0, maj TEXT
 );
+-- Base existante : ALTER TABLE comptes ADD COLUMN … pour chacune des colonnes avatar … maj.
 CREATE TABLE IF NOT EXISTS sessions (jeton TEXT PRIMARY KEY, compte INTEGER NOT NULL, expire TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS echecs (ip TEXT NOT NULL, quand TEXT NOT NULL);
