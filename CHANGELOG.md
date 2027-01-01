@@ -1,5 +1,12 @@
 # Historique des versions
 
+## 1.5.29 — 01/01/2027
+
+- Classe Féticheur traduite dans les 6 langues : sorts, talents et passifs des trois spécialisations (Vaudou, Chasse aux ombres, Breuvages), totems, idoles, effigies, guignes, wujus, chaudron, ingrédients et breuvages.
+- Suite des quêtes de Stromgarde (Lentilles de vision véritable, les quatre ombres, la tisse-spectre du Syndicat, l'histoire de la reine Sybell) et quête de départ du Féticheur.
+- « Regalia of the Witch Doctor » devient « Tenue du féticheur ».
+- 350 nouveaux textes au total.
+
 ## 1.5.28 — 01/01/2027
 
 - 208 nouveaux textes dans les 6 langues : Stromgarde (les Gardiens et leur devoir solennel, Stephana, le Calice des voix d'opale, la Cape de protection élémentaire, l'Anneau de la Reine folle), composants et outils d'ingénierie au thorium, transmutations d'alchimie, tenues et ensembles cosmétiques, télécommandes de retraite, textes du système de mentors.

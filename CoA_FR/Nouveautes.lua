@@ -2,6 +2,7 @@
 local _, ns = ...
 ns.NOUVEAUTES = {
   frFR = {
+    "1.5.29 : la classe Féticheur est traduite (sorts, talents, totems, idoles, effigies, chaudron et breuvages), plus la suite de Stromgarde (les ombres, la tisse-spectre du Syndicat, la Reine folle) : 350 nouveaux textes.",
     "1.5.28 : 208 nouveaux textes traduits (Stromgarde : les Gardiens, Stephana, le Calice des voix d'opale ; ingénierie et alchimie au thorium, tenues et ensembles cosmétiques, système de mentors…).",
     "1.5.27 : 2 textes de quête des Hautes-terres d'Arathi (ogres Rochepoing, prince Galen Trollemort) traduits aussi dans le suivi des objectifs.",
     "1.5.26 : 131 nouveaux textes traduits (Hautes-terres d'Arathi : Stromgarde, le Syndicat, les ogres Rochepoing ; objets, artisanat, Pierres de retraite, Cache du Corbeau…).",
@@ -64,6 +65,7 @@ ns.NOUVEAUTES = {
     "Statistiques par catégorie : /coafr stats.",
   },
   deDE = {
+    "1.5.29: Die Klasse Hexendoktor ist übersetzt (Zauber, Talente, Zauberschutze, Idole, Bildnisse, Kessel und Gebräue), dazu die Fortsetzung in Stromgarde (die Schatten, die Geisterweberin des Syndikats, die wahnsinnige Königin): 350 neue Texte.",
     "1.5.28: 208 neue übersetzte Texte (Stromgarde: die Hüter, Stephana, der Kelch der Opalstimmen; Thorium-Ingenieurskunst und Alchemie, kosmetische Sets, Mentorensystem…).",
     "1.5.27: 2 Questtexte aus dem Arathihochland (Felsfaustoger, Prinz Galen Trollbann) jetzt auch in der Zielverfolgung übersetzt.",
     "1.5.26: 116 neue übersetzte Texte (Arathihochland: Stromgarde, das Syndikat, die Felsfaustoger; Gegenstände, Handwerk, Steine des Rückzugs…).",
@@ -121,6 +123,7 @@ ns.NOUVEAUTES = {
     "Statistik nach Kategorien: /coafr stats.",
   },
   esES = {
+    "1.5.29: La clase Médico brujo está traducida (hechizos, talentos, resguardos, ídolos, efigies, caldero y brebajes), además de la continuación de Stromgarde (las sombras, la tejeespectros del Sindicato, la Reina Loca): 350 textos nuevos.",
     "1.5.28: 208 textos nuevos traducidos (Stromgarde: los Custodios, Stephana, el Cáliz de las Voces de Ópalo; ingeniería y alquimia de torio, conjuntos cosméticos, sistema de mentores…).",
     "1.5.27: 2 textos de misión de las Tierras Altas de Arathi (ogros Puño de Roca, príncipe Galen Aterratrols) traducidos también en el seguimiento de objetivos.",
     "1.5.26: 116 textos nuevos traducidos (Tierras Altas de Arathi: Stromgarde, el Sindicato, los ogros Puño de Roca; objetos, artesanía, Piedras de retiro…).",
@@ -177,6 +180,7 @@ ns.NOUVEAUTES = {
     "Estadísticas por categoría: /coafr stats.",
   },
   ruRU = {
+    "1.5.29: Переведен класс «Знахарь» (заклинания, таланты, тотемы, идолы, чучела, котел и отвары), а также продолжение в Стромгарде (тени, ткачиха призраков из Синдиката, Безумная Королева): 350 новых текстов.",
     "1.5.28: 208 новых переведённых текстов (Стромгард: Хранители, Стефана, Чаша Опаловых Голосов; ториевое инженерное дело и алхимия, косметические комплекты, система наставников…).",
     "1.5.27: 2 текста заданий Нагорья Арати (огры Тяжелого Кулака, принц Гален Троллебой) теперь переведены и в списке целей.",
     "1.5.26: 116 новых переведённых текстов (Нагорье Арати: Стромгард, Синдикат, огры Тяжелого Кулака; предметы, ремёсла, Камни отступления…).",
@@ -233,6 +237,7 @@ ns.NOUVEAUTES = {
     "Статистика по категориям: /coafr stats.",
   },
   itIT = {
+    "1.5.29: La classe Dottore Stregone è tradotta (incantesimi, talenti, protezioni, idoli, effigi, calderone e intrugli), più il seguito a Stromgarde (le ombre, la Tessispettri del Sindacato, la Regina Folle): 350 nuovi testi.",
     "1.5.28: 208 nuovi testi tradotti (Stromgarde: i Custodi, Stephana, il Calice delle Voci d'Opale; ingegneria e alchimia del torio, set cosmetici, sistema dei mentori…).",
     "1.5.27: 2 testi di missione degli Altopiani di Arathi (ogre Pugnopietra, principe Galen) tradotti anche nel tracciamento degli obiettivi.",
     "1.5.26: 116 nuovi testi tradotti (Altopiani di Arathi: Stromgarde, il Sindacato, gli ogre Pugnopietra; oggetti, artigianato, Pietre del Ritiro…).",
@@ -290,6 +295,7 @@ ns.NOUVEAUTES = {
     "Statistiche per categoria: /coafr stats.",
   },
   ptBR = {
+    "1.5.29: A classe Médico Bruxo está traduzida (feitiços, talentos, sentinelas, ídolos, efígies, caldeirão e poções), além da continuação em Stromgarde (as sombras, a Tecelã de Espectros do Sindicato, a Rainha Louca): 350 novos textos.",
     "1.5.28: 208 novos textos traduzidos (Stromgarde: os Zeladores, Stephana, o Cálice das Vozes de Opala; engenharia e alquimia de tório, conjuntos cosméticos, sistema de mentores…).",
     "1.5.27: 2 textos de missão do Planalto Arathi (ogros Punho de Rocha, príncipe Galen) traduzidos também no rastreamento de objetivos.",
     "1.5.26: 116 novos textos traduzidos (Planalto Arathi: Stromgarde, o Sindicato, os ogros Punho de Rocha; itens, artesanato, Pedras de Retiro…).",
