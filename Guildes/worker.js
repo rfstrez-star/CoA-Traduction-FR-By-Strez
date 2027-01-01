@@ -4,6 +4,10 @@
 //   GET  /guildes           liste des guildes validées (JSON, lue par le launcher)
 //   GET  /admin?cle=…       page de validation (clé secrète ADMIN_CLE)
 //   POST /admin             valider / refuser / supprimer
+// API des comptes (site rfstrez-star.github.io, jeton « Authorization: Bearer … ») :
+//   POST /api/connexion  POST /api/deconnexion  GET /api/moi  POST /api/motdepasse
+//   GET /api/guildes (modérateur)  POST /api/guildes/action (modérateur)
+//   GET /api/comptes  POST /api/comptes (administrateur)
 
 const LANGUES = ["fr", "de", "es", "ru", "it", "pt"];
 const STYLES = ["pve", "pvp", "rp", "raid", "detente", "hardcore"];
@@ -154,11 +158,114 @@ ${g.statut !== "ok" ? bouton(g.id, "ok", "Valider") : ""}${g.statut !== "refus" 
   return page(0, `<h1>Guildes <span>— validation</span></h1>${lignes || "<p>Aucune inscription.</p>"}`);
 }
 
+// ---------------------------------------------------------------- Comptes
+const ORIGINES = ["https://rfstrez-star.github.io", "http://localhost:8000"];
+const NIVEAUX = { membre: 1, moderateur: 2, admin: 3 };
+const ITERATIONS = 100000;
+
+function cors(request) {
+  const o = request.headers.get("origin");
+  return {
+    "access-control-allow-origin": ORIGINES.includes(o) ? o : ORIGINES[0],
+    "access-control-allow-headers": "authorization, content-type",
+    "access-control-allow-methods": "GET, POST, OPTIONS",
+    "access-control-max-age": "86400", "vary": "origin",
+  };
+}
+function json(request, donnees, statut = 200) {
+  return new Response(JSON.stringify(donnees), { status: statut, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...cors(request) } });
+}
+const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+async function hacher(motdepasse, sel) {
+  const cle = await crypto.subtle.importKey("raw", new TextEncoder().encode(motdepasse), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: new TextEncoder().encode(sel), iterations: ITERATIONS }, cle, 256);
+  return hex(bits);
+}
+async function sha(texte) { return hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texte))); }
+const egal = (a, b) => a.length === b.length && [...a].reduce((d, c, i) => d | (c.charCodeAt(0) ^ b.charCodeAt(i)), 0) === 0;
+const public_ = (c) => ({ id: c.id, identifiant: c.identifiant, email: c.email, role: c.role, cree: c.cree });
+
+async function compteDuJeton(request, env) {
+  const m = (request.headers.get("authorization") || "").match(/^Bearer ([A-Za-z0-9_-]{20,})$/);
+  if (!m) return null;
+  const s = await env.GUILDES.prepare("SELECT c.* FROM sessions s JOIN comptes c ON c.id = s.compte WHERE s.jeton = ? AND s.expire > ?")
+    .bind(await sha(m[1]), new Date().toISOString()).first();
+  return s || null;
+}
+async function corpsJson(request) { try { return await request.json(); } catch { return {}; } }
+
+async function api(request, env, url) {
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(request) });
+  const chemin = url.pathname.slice(4);
+  if (chemin === "/connexion" && request.method === "POST") {
+    const { identifiant, motdepasse } = await corpsJson(request);
+    const ip = await sha((request.headers.get("cf-connecting-ip") || "") + (env.SEL || ""));
+    const depuis = new Date(Date.now() - 15 * 60000).toISOString();
+    const { n } = await env.GUILDES.prepare("SELECT COUNT(*) AS n FROM echecs WHERE ip = ? AND quand > ?").bind(ip, depuis).first();
+    if (n >= 8) return json(request, { erreur: "trop" }, 429);
+    const c = identifiant && await env.GUILDES.prepare("SELECT * FROM comptes WHERE identifiant = ? COLLATE NOCASE").bind(String(identifiant).trim()).first();
+    if (!c || !egal(await hacher(String(motdepasse || ""), c.sel), c.hash)) {
+      await env.GUILDES.prepare("INSERT INTO echecs (ip, quand) VALUES (?, ?)").bind(ip, new Date().toISOString()).run();
+      return json(request, { erreur: "identifiants" }, 401);
+    }
+    const jeton = hex(crypto.getRandomValues(new Uint8Array(32)));
+    const expire = new Date(Date.now() + 30 * 86400000).toISOString();
+    await env.GUILDES.prepare("INSERT INTO sessions (jeton, compte, expire) VALUES (?, ?, ?)").bind(await sha(jeton), c.id, expire).run();
+    await env.GUILDES.prepare("DELETE FROM sessions WHERE expire < ?").bind(new Date().toISOString()).run();
+    return json(request, { jeton, expire, compte: public_(c) });
+  }
+  const moi = await compteDuJeton(request, env);
+  if (!moi) return json(request, { erreur: "connexion" }, 401);
+  const niveau = NIVEAUX[moi.role] || 0;
+  if (chemin === "/moi") return json(request, { compte: public_(moi) });
+  if (chemin === "/deconnexion" && request.method === "POST") {
+    const m = request.headers.get("authorization").slice(7);
+    await env.GUILDES.prepare("DELETE FROM sessions WHERE jeton = ?").bind(await sha(m)).run();
+    return json(request, { ok: true });
+  }
+  if (chemin === "/motdepasse" && request.method === "POST") {
+    const { ancien, nouveau } = await corpsJson(request);
+    if (!egal(await hacher(String(ancien || ""), moi.sel), moi.hash)) return json(request, { erreur: "ancien" }, 403);
+    if (typeof nouveau !== "string" || nouveau.length < 10) return json(request, { erreur: "court" }, 400);
+    const sel = hex(crypto.getRandomValues(new Uint8Array(16)));
+    await env.GUILDES.prepare("UPDATE comptes SET hash = ?, sel = ? WHERE id = ?").bind(await hacher(nouveau, sel), sel, moi.id).run();
+    return json(request, { ok: true });
+  }
+  if (chemin === "/guildes" && niveau >= 2) {
+    const { results } = await env.GUILDES.prepare("SELECT id, nom, faction, langue, styles, description, recruteur, discord, cree, statut FROM guildes ORDER BY CASE statut WHEN 'attente' THEN 0 WHEN 'ok' THEN 1 ELSE 2 END, cree DESC").all();
+    return json(request, { guildes: results });
+  }
+  if (chemin === "/guildes/action" && request.method === "POST" && niveau >= 2) {
+    const { id, action } = await corpsJson(request);
+    if (action === "suppr") await env.GUILDES.prepare("DELETE FROM guildes WHERE id = ?").bind(Number(id)).run();
+    else if (["ok", "refus", "attente"].includes(action)) await env.GUILDES.prepare("UPDATE guildes SET statut = ? WHERE id = ?").bind(action, Number(id)).run();
+    else return json(request, { erreur: "action" }, 400);
+    return json(request, { ok: true });
+  }
+  if (chemin === "/comptes" && niveau >= 3) {
+    if (request.method === "POST") {
+      const { identifiant, email, role, motdepasse } = await corpsJson(request);
+      if (!/^[A-Za-z0-9_.-]{3,24}$/.test(identifiant || "") || !NIVEAUX[role] || typeof motdepasse !== "string" || motdepasse.length < 10)
+        return json(request, { erreur: "champs" }, 400);
+      const sel = hex(crypto.getRandomValues(new Uint8Array(16)));
+      try {
+        await env.GUILDES.prepare("INSERT INTO comptes (identifiant, email, role, hash, sel, cree) VALUES (?,?,?,?,?,?)")
+          .bind(identifiant, String(email || "").slice(0, 120), role, await hacher(motdepasse, sel), sel, new Date().toISOString()).run();
+      } catch { return json(request, { erreur: "existe" }, 409); }
+      return json(request, { ok: true });
+    }
+    const { results } = await env.GUILDES.prepare("SELECT * FROM comptes ORDER BY identifiant COLLATE NOCASE").all();
+    return json(request, { comptes: results.map(public_) });
+  }
+  return json(request, { erreur: "interdit" }, 403);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const l = langue(url);
     try {
+      if (url.pathname.startsWith("/api/")) return await api(request, env, url);
       if (url.pathname === "/guildes" && request.method === "GET") return await liste(env);
       if (url.pathname === "/inscrire" && request.method === "POST") return await inscrire(request, env, l);
       if (url.pathname === "/admin") return await admin(request, env, url);
