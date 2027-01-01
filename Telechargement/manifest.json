@@ -882,5 +882,12 @@
     }
    }
   }
- ]
+ ],
+ "guildes": {
+  "url": "https://coa-guildes.cartoparcours.workers.dev",
+  "testeurs": [
+   "FREDO"
+  ],
+  "pourTous": false
+ }
 }
