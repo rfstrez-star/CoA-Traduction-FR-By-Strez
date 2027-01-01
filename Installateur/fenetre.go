@@ -218,9 +218,9 @@ func (a *appli) touche(k uintptr) {
 	case win.VK_ESCAPE:
 		a.fermer()
 	case win.VK_DOWN:
-		a.defilement++
+		a.defiler(1)
 	case win.VK_UP:
-		a.defilement--
+		a.defiler(-1)
 	}
 	a.rafraichirVue()
 }
@@ -278,9 +278,9 @@ func (a *appli) messages(h win.HWND, msg uint32, w, l uintptr) uintptr {
 		return 0
 	case win.WM_MOUSEWHEEL:
 		if int16(w>>16) < 0 {
-			a.defilement++
+			a.defiler(1)
 		} else {
-			a.defilement--
+			a.defiler(-1)
 		}
 		a.rafraichirVue()
 		return 0

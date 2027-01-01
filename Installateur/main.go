@@ -70,6 +70,10 @@ func (a *appli) verifierTout(relire bool) {
 				return
 			}
 			a.manif, a.lignes = m, lignes
+			a.voirGuildes = voitGuildes(m.Guildes, addons)
+			if !a.voirGuildes {
+				a.panneau = ""
+			}
 			a.nouveautes = parLangue(m.Nouveautes, l.Code)
 			a.lanceurMaj = ""
 			if m.Lanceur.Url != "" && plusRecente(m.Lanceur.Version, versionLanceur) {
@@ -318,7 +322,63 @@ func (a *appli) brancher() {
 		changer: a.changerDossier, releve: a.envoyerReleve, apropos: a.credits, choisir: a.choisirLangue,
 		page: func(depot string) { ouvrir("https://github.com/rfstrez-star/" + depot) },
 		site: func() { ouvrir(urlSite) }, redessiner: a.rafraichirVue,
+		inscrireGuilde: a.inscrireGuilde, chargerGuildes: a.chargerGuildes, basculer: a.basculerGuildes,
 	}
+}
+
+// defiler : molette et flèches, dans le panneau affiché.
+func (a *appli) defiler(n int) {
+	if a.panneau == "guildes" {
+		a.defilGuildes += n
+	} else {
+		a.defilement += n
+	}
+}
+
+func (a *appli) basculerGuildes() {
+	if a.panneau == "guildes" {
+		a.panneau = ""
+	} else {
+		a.panneau, a.menu, a.focus = "guildes", false, ""
+		if a.guildes == nil {
+			a.chargerGuildes()
+		}
+	}
+	a.rafraichirVue()
+}
+
+func (a *appli) chargerGuildes() {
+	if a.manif == nil || a.manif.Guildes.Url == "" {
+		return
+	}
+	u := a.manif.Guildes.Url
+	a.guildesEtat = a.t("chargguildes")
+	a.rafraichirVue()
+	go func() {
+		g, err := lireGuildes(u)
+		a.sync(func() {
+			if err != nil {
+				a.guildesEtat = a.t("erreur") + err.Error()
+			} else {
+				a.guildes, a.guildesEtat = g, ""
+				if g == nil {
+					a.guildes = []Guilde{}
+				}
+			}
+			a.rafraichirVue()
+		})
+	}()
+}
+
+func (a *appli) inscrireGuilde() {
+	if a.manif == nil || a.manif.Guildes.Url == "" {
+		return
+	}
+	code := strings.ToLower(Langues[a.langue].Code)
+	if len(code) > 2 {
+		code = code[:2]
+	}
+	ouvrir(strings.TrimRight(a.manif.Guildes.Url, "/") + "/formulaire?l=" + code)
 }
 
 func main() {

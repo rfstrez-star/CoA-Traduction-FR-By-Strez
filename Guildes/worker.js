@@ -1,0 +1,171 @@
+// Recherche de guilde — service Cloudflare (Worker + base D1 « GUILDES »).
+//   GET  /formulaire?l=fr   formulaire d'inscription (6 langues)
+//   POST /inscrire          reçoit une inscription, en attente de validation
+//   GET  /guildes           liste des guildes validées (JSON, lue par le launcher)
+//   GET  /admin?cle=…       page de validation (clé secrète ADMIN_CLE)
+//   POST /admin             valider / refuser / supprimer
+
+const LANGUES = ["fr", "de", "es", "ru", "it", "pt"];
+const STYLES = ["pve", "pvp", "rp", "raid", "detente", "hardcore"];
+const PARLEES = ["fr", "en", "de", "es", "ru", "it", "pt"];
+const FACTIONS = ["alliance", "horde", "deux"];
+
+const T = {
+  titre: ["Inscrire ma guilde", "Meine Gilde eintragen", "Inscribir mi hermandad", "Добавить мою гильдию", "Iscrivi la mia gilda", "Inscrever minha guilda"],
+  intro: [
+    "Votre guilde apparaîtra dans le launcher Addons CoA by Strez après validation.",
+    "Eure Gilde erscheint nach Prüfung im Launcher Addons CoA by Strez.",
+    "Tu hermandad aparecerá en el launcher Addons CoA by Strez tras ser validada.",
+    "Ваша гильдия появится в лаунчере Addons CoA by Strez после проверки.",
+    "La tua gilda apparirà nel launcher Addons CoA by Strez dopo la verifica.",
+    "Sua guilda aparecerá no launcher Addons CoA by Strez após a validação."],
+  nom: ["Nom de la guilde", "Name der Gilde", "Nombre de la hermandad", "Название гильдии", "Nome della gilda", "Nome da guilda"],
+  faction: ["Faction", "Fraktion", "Facción", "Фракция", "Fazione", "Facção"],
+  deux: ["Les deux", "Beide", "Ambas", "Обе", "Entrambe", "Ambas"],
+  langue: ["Langue parlée", "Gesprochene Sprache", "Idioma hablado", "Язык общения", "Lingua parlata", "Idioma falado"],
+  styles: ["Style de jeu", "Spielstil", "Estilo de juego", "Стиль игры", "Stile di gioco", "Estilo de jogo"],
+  s_pve: ["JcE", "PvE", "JcE", "PvE", "PvE", "PvE"],
+  s_pvp: ["JcJ", "PvP", "JcJ", "PvP", "PvP", "PvP"],
+  s_rp: ["Jeu de rôle", "Rollenspiel", "Rol", "Ролевая игра", "Gioco di ruolo", "Roleplay"],
+  s_raid: ["Raids", "Schlachtzüge", "Bandas", "Рейды", "Incursioni", "Raides"],
+  s_detente: ["Détente", "Entspannt", "Relajado", "Без напряга", "Rilassato", "Casual"],
+  s_hardcore: ["Hardcore / Ironman", "Hardcore / Ironman", "Hardcore / Ironman", "Хардкор / Ironman", "Hardcore / Ironman", "Hardcore / Ironman"],
+  desc: ["Présentation (500 caractères max.)", "Beschreibung (max. 500 Zeichen)", "Presentación (máx. 500 caracteres)", "Описание (до 500 символов)", "Presentazione (max 500 caratteri)", "Apresentação (máx. 500 caracteres)"],
+  recruteur: ["Personnage à contacter en jeu", "Ansprechpartner im Spiel", "Personaje de contacto en el juego", "Персонаж для связи в игре", "Personaggio da contattare in gioco", "Personagem para contato no jogo"],
+  discord: ["Lien Discord (facultatif)", "Discord-Link (optional)", "Enlace de Discord (opcional)", "Ссылка на Discord (необязательно)", "Link Discord (facoltativo)", "Link do Discord (opcional)"],
+  envoyer: ["Envoyer", "Senden", "Enviar", "Отправить", "Invia", "Enviar"],
+  merci: [
+    "Merci ! Votre guilde sera visible dans le launcher dès qu'elle aura été validée.",
+    "Danke! Eure Gilde wird im Launcher angezeigt, sobald sie geprüft wurde.",
+    "¡Gracias! Tu hermandad será visible en el launcher en cuanto sea validada.",
+    "Спасибо! Ваша гильдия появится в лаунчере после проверки.",
+    "Grazie! La tua gilda sarà visibile nel launcher appena verificata.",
+    "Obrigado! Sua guilda ficará visível no launcher assim que for validada."],
+  erreur: [
+    "Il manque une information (nom, faction, langue, au moins un style, contact) ou un champ est trop long.",
+    "Es fehlt eine Angabe (Name, Fraktion, Sprache, mindestens ein Stil, Kontakt) oder ein Feld ist zu lang.",
+    "Falta un dato (nombre, facción, idioma, al menos un estilo, contacto) o un campo es demasiado largo.",
+    "Не хватает данных (название, фракция, язык, хотя бы один стиль, контакт) или поле слишком длинное.",
+    "Manca un'informazione (nome, fazione, lingua, almeno uno stile, contatto) o un campo è troppo lungo.",
+    "Falta uma informação (nome, facção, idioma, pelo menos um estilo, contato) ou um campo é longo demais."],
+  trop: [
+    "Trop d'inscriptions depuis votre connexion aujourd'hui. Réessayez demain.",
+    "Zu viele Einträge von Eurer Verbindung heute. Versucht es morgen erneut.",
+    "Demasiadas inscripciones desde tu conexión hoy. Inténtalo mañana.",
+    "Слишком много заявок с вашего подключения сегодня. Попробуйте завтра.",
+    "Troppe iscrizioni dalla tua connessione oggi. Riprova domani.",
+    "Muitas inscrições da sua conexão hoje. Tente amanhã."],
+  retour: ["Retour au formulaire", "Zurück zum Formular", "Volver al formulario", "Назад к форме", "Torna al modulo", "Voltar ao formulário"],
+};
+const NOMS_LANGUES = { fr: "Français", en: "English", de: "Deutsch", es: "Español", ru: "Русский", it: "Italiano", pt: "Português" };
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const propre = (s, max) => String(s ?? "").replace(/[\u0000-\u0009\u000b-\u001f]/g, "").trim().slice(0, max + 1);
+
+function page(l, corps) {
+  return new Response(`<!DOCTYPE html><html lang="${LANGUES[l]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(T.titre[l])}</title><style>
+body{margin:0;background:#11181f;color:#eef3f6;font:16px/1.45 system-ui,sans-serif}
+main{max-width:620px;margin:0 auto;padding:28px 20px}
+h1{font-size:26px;margin:0 0 6px}h1 span{color:#35d0a5}p.intro{color:#b3c2ce;margin:0 0 22px}
+label{display:block;margin:16px 0 6px;color:#b3c2ce}
+input[type=text],input[type=url],select,textarea{width:100%;box-sizing:border-box;background:#1b2530;color:#eef3f6;border:1px solid #2c3a47;border-radius:4px;padding:10px;font:inherit}
+textarea{min-height:110px}.cases label{display:inline-block;margin:4px 14px 4px 0;color:#eef3f6}
+button,a.bouton{display:inline-block;margin-top:22px;background:#35d0a5;color:#0e1a16;border:0;border-radius:4px;padding:12px 26px;font:600 16px system-ui;cursor:pointer;text-decoration:none}
+.langues a{color:#b3c2ce;margin-right:10px}.langues a.ici{color:#35d0a5}.cache{position:absolute;left:-9999px}
+.msg{background:#1b2530;border-left:4px solid #35d0a5;padding:14px}.msg.err{border-color:#e05555}
+</style></head><body><main>${corps}</main></body></html>`, { headers: { "content-type": "text/html; charset=utf-8" } });
+}
+
+function langue(url) {
+  const i = LANGUES.indexOf((url.searchParams.get("l") || "fr").slice(0, 2));
+  return i < 0 ? 0 : i;
+}
+
+function formulaire(l) {
+  const choixLangues = LANGUES.map((c, i) => `<a href="?l=${c}"${i === l ? ' class="ici"' : ""}>${c.toUpperCase()}</a>`).join("");
+  const opt = (v, t) => `<option value="${v}">${esc(t)}</option>`;
+  return page(l, `<p class="langues">${choixLangues}</p>
+<h1>${esc(T.titre[l])} <span>— Addons CoA by Strez</span></h1><p class="intro">${esc(T.intro[l])}</p>
+<form method="post" action="/inscrire?l=${LANGUES[l]}">
+<label>${esc(T.nom[l])}</label><input type="text" name="nom" maxlength="40" required>
+<label>${esc(T.faction[l])}</label><select name="faction" required>${opt("alliance", "Alliance")}${opt("horde", "Horde")}${opt("deux", T.deux[l])}</select>
+<label>${esc(T.langue[l])}</label><select name="langue" required>${PARLEES.map((c) => opt(c, NOMS_LANGUES[c])).join("")}</select>
+<label>${esc(T.styles[l])}</label><div class="cases">${STYLES.map((s) => `<label><input type="checkbox" name="styles" value="${s}"> ${esc(T["s_" + s][l])}</label>`).join("")}</div>
+<label>${esc(T.desc[l])}</label><textarea name="description" maxlength="500"></textarea>
+<label>${esc(T.recruteur[l])}</label><input type="text" name="recruteur" maxlength="40" required>
+<label>${esc(T.discord[l])}</label><input type="url" name="discord" maxlength="120" placeholder="https://discord.gg/…">
+<input class="cache" type="text" name="site" tabindex="-1" autocomplete="off">
+<button type="submit">${esc(T.envoyer[l])}</button></form>`);
+}
+
+async function empreinte(texte) {
+  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texte));
+  return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
+}
+
+async function inscrire(request, env, l) {
+  const f = await request.formData();
+  const retour = `<p><a class="bouton" href="/formulaire?l=${LANGUES[l]}">${esc(T.retour[l])}</a></p>`;
+  if (f.get("site")) return page(l, `<p class="msg">${esc(T.merci[l])}</p>`); // robot : on fait semblant
+  const g = {
+    nom: propre(f.get("nom"), 40), faction: f.get("faction"), langue: f.get("langue"),
+    styles: f.getAll("styles").filter((s) => STYLES.includes(s)),
+    description: propre(f.get("description"), 500), recruteur: propre(f.get("recruteur"), 40), discord: propre(f.get("discord"), 120),
+  };
+  const discordOk = !g.discord || /^https:\/\/(www\.)?(discord\.gg|discord\.com\/invite)\/[A-Za-z0-9-]+\/?$/.test(g.discord);
+  if (!g.nom || g.nom.length > 40 || !FACTIONS.includes(g.faction) || !PARLEES.includes(g.langue) || !g.styles.length
+      || g.description.length > 500 || !g.recruteur || g.recruteur.length > 40 || !discordOk) {
+    return page(l, `<p class="msg err">${esc(T.erreur[l])}</p>${retour}`);
+  }
+  const ip = await empreinte((request.headers.get("cf-connecting-ip") || "") + (env.SEL || ""));
+  const jour = new Date().toISOString().slice(0, 10);
+  const { n } = await env.GUILDES.prepare("SELECT COUNT(*) AS n FROM guildes WHERE ip = ? AND substr(cree,1,10) = ?").bind(ip, jour).first();
+  if (n >= 3) return page(l, `<p class="msg err">${esc(T.trop[l])}</p>`);
+  await env.GUILDES.prepare("INSERT INTO guildes (nom, faction, langue, styles, description, recruteur, discord, ip, cree, statut) VALUES (?,?,?,?,?,?,?,?,?, 'attente')")
+    .bind(g.nom, g.faction, g.langue, g.styles.join(","), g.description, g.recruteur, g.discord, ip, new Date().toISOString()).run();
+  return page(l, `<p class="msg">${esc(T.merci[l])}</p>`);
+}
+
+async function liste(env) {
+  const { results } = await env.GUILDES.prepare("SELECT nom, faction, langue, styles, description, recruteur, discord FROM guildes WHERE statut = 'ok' ORDER BY nom COLLATE NOCASE").all();
+  const guildes = results.map((r) => ({ ...r, styles: r.styles ? r.styles.split(",") : [] }));
+  return new Response(JSON.stringify({ guildes }), {
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=60", "access-control-allow-origin": "*" },
+  });
+}
+
+async function admin(request, env, url) {
+  const cle = request.method === "POST" ? (await request.clone().formData()).get("cle") : url.searchParams.get("cle");
+  if (!env.ADMIN_CLE || cle !== env.ADMIN_CLE) return new Response("Accès refusé", { status: 403 });
+  if (request.method === "POST") {
+    const f = await request.formData();
+    const id = Number(f.get("id")), action = f.get("action");
+    if (action === "suppr") await env.GUILDES.prepare("DELETE FROM guildes WHERE id = ?").bind(id).run();
+    else if (action === "ok" || action === "refus") await env.GUILDES.prepare("UPDATE guildes SET statut = ? WHERE id = ?").bind(action, id).run();
+    return Response.redirect(`${url.origin}/admin?cle=${encodeURIComponent(cle)}`, 303);
+  }
+  const { results } = await env.GUILDES.prepare("SELECT * FROM guildes ORDER BY CASE statut WHEN 'attente' THEN 0 WHEN 'ok' THEN 1 ELSE 2 END, cree DESC").all();
+  const bouton = (id, action, texte) => `<form method="post" style="display:inline"><input type="hidden" name="cle" value="${esc(cle)}"><input type="hidden" name="id" value="${id}"><input type="hidden" name="action" value="${action}"><button style="margin:6px 8px 0 0;padding:6px 14px">${texte}</button></form>`;
+  const lignes = results.map((g) => `<div class="msg" style="margin:12px 0">
+<b>${esc(g.nom)}</b> — ${esc(g.faction)} — ${esc(NOMS_LANGUES[g.langue] || g.langue)} — ${esc(g.styles)} — <i>${esc(g.statut)}</i><br>
+${esc(g.description)}<br>Contact : ${esc(g.recruteur)} ${g.discord ? "— " + esc(g.discord) : ""}<br><small>${esc(g.cree)}</small><br>
+${g.statut !== "ok" ? bouton(g.id, "ok", "Valider") : ""}${g.statut !== "refus" ? bouton(g.id, "refus", "Refuser") : ""}${bouton(g.id, "suppr", "Supprimer")}</div>`).join("");
+  return page(0, `<h1>Guildes <span>— validation</span></h1>${lignes || "<p>Aucune inscription.</p>"}`);
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const l = langue(url);
+    try {
+      if (url.pathname === "/guildes" && request.method === "GET") return await liste(env);
+      if (url.pathname === "/inscrire" && request.method === "POST") return await inscrire(request, env, l);
+      if (url.pathname === "/admin") return await admin(request, env, url);
+      if (url.pathname === "/" || url.pathname === "/formulaire") return formulaire(l);
+      return new Response("Introuvable", { status: 404 });
+    } catch (e) {
+      return new Response("Erreur : " + e.message, { status: 500 });
+    }
+  },
+};

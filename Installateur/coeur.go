@@ -52,6 +52,7 @@ type Manifeste struct {
 	Dossiers   map[string]map[string]Fichier `json:"dossiers"`
 	Autres     []Autre                       `json:"autres"`
 	Lanceur    Lanceur                       `json:"lanceur"`
+	Guildes    Guildes                       `json:"guildes"`
 }
 
 // Autre : un autre addon de Strez publié sur GitHub.

@@ -50,6 +50,14 @@ type vue struct {
 	boite       *boite
 	choixLangue bool // premier lancement
 
+	// Recherche de guilde (guildes.go).
+	panneau                                  string // "" : addons, "guildes" : recherche de guilde
+	voirGuildes                              bool
+	guildes                                  []Guilde
+	guildesEtat                              string
+	filtreFaction, filtreLangue, filtreStyle string
+	defilGuildes                             int
+
 	zones  []zone
 	survol string
 	focus  string
@@ -160,16 +168,23 @@ type actions struct {
 	page                                           func(depot string)
 	site                                           func()
 	redessiner                                     func()
+	inscrireGuilde, chargerGuildes, basculer       func()
 }
 
 func (v *vue) dessiner(t *toile, a *actions) {
 	v.zones = v.zones[:0]
 	t.plein(rect{0, 0, largeurVue, hauteurVue}, cEncre)
-	v.carte(t)
-	v.actualites(t, a)
-	v.liste(t, a)
+	if v.panneau == "guildes" {
+		v.panneauGuildes(t, a)
+	} else {
+		v.carte(t)
+		v.actualites(t, a)
+		v.liste(t, a)
+	}
 	v.entete(t, a)
-	v.pied(t, a)
+	if v.panneau == "" {
+		v.pied(t, a)
+	}
 	switch {
 	case v.choixLangue:
 		v.premierChoix(t, a)
@@ -212,6 +227,20 @@ func (v *vue) entete(t *toile, a *actions) {
 	}
 
 	droite := r.x - 16
+	// Bouton du panneau Guildes (ou retour aux addons).
+	if v.voirGuildes {
+		s := v.t("guildes")
+		if v.panneau == "guildes" {
+			s = v.t("addons")
+		}
+		lb := t.largeur(s, gras, 15) + 28
+		f := a.basculer
+		if v.occupe != "" {
+			f = nil
+		}
+		v.bouton(t, "panneau", s, rect{droite - lb, 15, lb, 32}, discret, 15, f)
+		droite -= lb + 12
+	}
 	if v.lanceurMaj != "" {
 		s := fmt.Sprintf(v.t("majlanceur"), v.lanceurMaj)
 		lb := t.largeur(s, gras, 15) + 28
