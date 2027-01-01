@@ -254,6 +254,32 @@ async function api(request, env, url) {
     const r = await enregistrer(request, env, await corpsJson(request));
     return json(request, r === "ok" ? { ok: true } : { erreur: r }, r === "ok" ? 200 : r === "trop" ? 429 : 400);
   }
+  // Création d'un compte par le visiteur lui-même (rôle membre), puis connexion directe.
+  if (chemin === "/creer" && request.method === "POST") {
+    const { identifiant, motdepasse, email, site } = await corpsJson(request);
+    if (site) return json(request, { erreur: "champs" }, 400); // robot (champ piège)
+    const id = String(identifiant || "").trim(), e = String(email || "").trim().slice(0, 120);
+    if (!/^[A-Za-z0-9_.-]{3,24}$/.test(id) || typeof motdepasse !== "string" || motdepasse.length < 10 || motdepasse.length > 200)
+      return json(request, { erreur: "champs" }, 400);
+    if (/^(admin|administrateur|moderateur|modérateur|strez|support|staff|root)$/i.test(id)) return json(request, { erreur: "existe" }, 409);
+    if (e && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) return json(request, { erreur: "email" }, 400);
+    const ip = await sha((request.headers.get("cf-connecting-ip") || "") + (env.SEL || ""));
+    const depuis = new Date(Date.now() - 86400000).toISOString();
+    const { n } = await env.GUILDES.prepare("SELECT COUNT(*) AS n FROM creations WHERE ip = ? AND quand > ?").bind(ip, depuis).first();
+    if (n >= 3) return json(request, { erreur: "tropcomptes" }, 429);
+    const sel = hex(crypto.getRandomValues(new Uint8Array(16)));
+    const maintenant = new Date().toISOString();
+    try {
+      await env.GUILDES.prepare("INSERT INTO comptes (identifiant, email, role, hash, sel, cree) VALUES (?,?, 'membre', ?,?,?)")
+        .bind(id, e, await hacher(motdepasse, sel), sel, maintenant).run();
+    } catch { return json(request, { erreur: "existe" }, 409); }
+    await env.GUILDES.prepare("INSERT INTO creations (ip, quand) VALUES (?, ?)").bind(ip, maintenant).run();
+    const c = await env.GUILDES.prepare("SELECT * FROM comptes WHERE identifiant = ? COLLATE NOCASE").bind(id).first();
+    const jeton = hex(crypto.getRandomValues(new Uint8Array(32)));
+    const expire = new Date(Date.now() + 30 * 86400000).toISOString();
+    await env.GUILDES.prepare("INSERT INTO sessions (jeton, compte, expire) VALUES (?, ?, ?)").bind(await sha(jeton), c.id, expire).run();
+    return json(request, { jeton, expire, compte: moiComplet(c) });
+  }
   if (chemin === "/connexion" && request.method === "POST") {
     const { identifiant, motdepasse } = await corpsJson(request);
     const ip = await sha((request.headers.get("cf-connecting-ip") || "") + (env.SEL || ""));

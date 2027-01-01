@@ -15,3 +15,4 @@ CREATE TABLE IF NOT EXISTS comptes (
 -- Base existante : ALTER TABLE comptes ADD COLUMN … pour chacune des colonnes avatar … maj.
 CREATE TABLE IF NOT EXISTS sessions (jeton TEXT PRIMARY KEY, compte INTEGER NOT NULL, expire TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS echecs (ip TEXT NOT NULL, quand TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS creations (ip TEXT NOT NULL, quand TEXT NOT NULL);
