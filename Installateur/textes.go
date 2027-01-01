@@ -4,6 +4,7 @@ package main
 
 var textes = map[string][6]string{
 	"titre":         {"Addons CoA by Strez", "CoA-Addons by Strez", "Addons CoA by Strez", "Аддоны CoA by Strez", "Addon CoA by Strez", "Addons CoA by Strez"},
+	"voeux":         {"Bonne année 2027 à toutes et à tous !", "Frohes neues Jahr 2027 an alle!", "¡Feliz año 2027 a todos!", "С Новым 2027 годом всех!", "Buon anno 2027 a tutti!", "Feliz Ano-Novo de 2027 a todos!"},
 	"desctrad":      {"Traduit le jeu : interface, quêtes, sorts, objets et dialogues.", "Übersetzt das Spiel: Oberfläche, Quests, Zauber, Gegenstände und Dialoge.", "Traduce el juego: interfaz, misiones, hechizos, objetos y diálogos.", "Переводит игру: интерфейс, задания, заклинания, предметы и диалоги.", "Traduce il gioco: interfaccia, missioni, incantesimi, oggetti e dialoghi.", "Traduz o jogo: interface, missões, feitiços, itens e diálogos."},
 	"verifier":      {"Vérifier les mises à jour", "Nach Updates suchen", "Buscar actualizaciones", "Проверить обновления", "Cerca aggiornamenti", "Verificar atualizações"},
 	"maj":           {"Mettre à jour", "Aktualisieren", "Actualizar", "Обновить", "Aggiorna", "Atualizar"},

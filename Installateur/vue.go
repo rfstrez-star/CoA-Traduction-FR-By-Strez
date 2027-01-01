@@ -220,9 +220,19 @@ func (v *vue) entete(t *toile, a *actions) {
 			f = nil
 		}
 		v.bouton(t, "lanceur", s, rect{droite - lb, 15, lb, 32}, or, 15, f)
+		droite -= lb
 	} else {
 		s := fmt.Sprintf(v.t("lanceur"), versionLanceur)
 		t.texte(s, droite-t.largeur(s, normal, 15), 36, normal, 15, cDoux)
+		droite -= t.largeur(s, normal, 15)
+	}
+
+	// Message de circonstance après le titre (textes.go, « voeux » ; vide = rien).
+	if voeux := v.t("voeux"); voeux != "" {
+		xv := x + 18
+		if place := droite - 20 - xv; place > 60 {
+			t.texte(t.tronque(voeux, place, normal, 16), xv, 39, normal, 16, cOr)
+		}
 	}
 }
 
