@@ -8,6 +8,7 @@
 //   POST /admin             valider / refuser / supprimer
 // API des comptes (site rfstrez-star.github.io, jeton « Authorization: Bearer … ») :
 //   POST /api/connexion  POST /api/deconnexion  GET /api/moi  POST /api/motdepasse  POST /api/profil
+//   POST /api/creer  POST /api/recuperer (code de secours)  POST /api/secours
 //   GET /api/membres  GET /api/membre?u=…  (fiches publiques)   GET /avatar/ID
 //   GET /api/guildes (modérateur)  POST /api/guildes/action (modérateur)
 //   GET /api/comptes  POST /api/comptes (administrateur)
@@ -219,6 +220,24 @@ async function hacher(motdepasse, sel) {
 }
 async function sha(texte) { return hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texte))); }
 const egal = (a, b) => a.length === b.length && [...a].reduce((d, c, i) => d | (c.charCodeAt(0) ^ b.charCodeAt(i)), 0) === 0;
+// Code de secours (mot de passe perdu) : 16 caractères lisibles, montré une seule fois, gardé sous forme d'empreinte.
+const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+function nouveauCode() {
+  const o = crypto.getRandomValues(new Uint8Array(16));
+  return [...o].map((b) => ALPHABET[b % 32]).join("").replace(/(.{4})(?=.)/g, "$1-");
+}
+const normCode = (c) => String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+async function poserCode(env, id) {
+  const code = nouveauCode();
+  await env.GUILDES.prepare("UPDATE comptes SET secours = ? WHERE id = ?").bind(await sha(normCode(code) + (env.SEL || "")), id).run();
+  return code;
+}
+async function ouvrirSession(env, id) {
+  const jeton = hex(crypto.getRandomValues(new Uint8Array(32)));
+  const expire = new Date(Date.now() + 30 * 86400000).toISOString();
+  await env.GUILDES.prepare("INSERT INTO sessions (jeton, compte, expire) VALUES (?, ?, ?)").bind(await sha(jeton), id, expire).run();
+  return { jeton, expire };
+}
 const public_ = (c) => ({ id: c.id, identifiant: c.identifiant, email: c.email, pseudo: c.pseudo || "", role: c.role, cree: c.cree });
 // Profil de joueur (fiche du membre). Pour soi : avatar en data URL ; pour les autres : adresse /avatar/ID.
 const COULEURS = ["jade", "or", "azur", "pourpre", "braise", "givre"];
@@ -275,10 +294,28 @@ async function api(request, env, url) {
     } catch { return json(request, { erreur: "existe" }, 409); }
     await env.GUILDES.prepare("INSERT INTO creations (ip, quand) VALUES (?, ?)").bind(ip, maintenant).run();
     const c = await env.GUILDES.prepare("SELECT * FROM comptes WHERE identifiant = ? COLLATE NOCASE").bind(id).first();
-    const jeton = hex(crypto.getRandomValues(new Uint8Array(32)));
-    const expire = new Date(Date.now() + 30 * 86400000).toISOString();
-    await env.GUILDES.prepare("INSERT INTO sessions (jeton, compte, expire) VALUES (?, ?, ?)").bind(await sha(jeton), c.id, expire).run();
-    return json(request, { jeton, expire, compte: moiComplet(c) });
+    const secours = await poserCode(env, c.id);
+    return json(request, { ...(await ouvrirSession(env, c.id)), compte: moiComplet(c), secours });
+  }
+  // Mot de passe perdu : identifiant + code de secours -> nouveau mot de passe, nouveau code, connexion.
+  if (chemin === "/recuperer" && request.method === "POST") {
+    const { identifiant, code, nouveau } = await corpsJson(request);
+    const ip = await sha((request.headers.get("cf-connecting-ip") || "") + (env.SEL || ""));
+    const depuis = new Date(Date.now() - 15 * 60000).toISOString();
+    const { n } = await env.GUILDES.prepare("SELECT COUNT(*) AS n FROM echecs WHERE ip = ? AND quand > ?").bind(ip, depuis).first();
+    if (n >= 8) return json(request, { erreur: "trop" }, 429);
+    if (typeof nouveau !== "string" || nouveau.length < 10 || nouveau.length > 200) return json(request, { erreur: "court" }, 400);
+    const c = identifiant && await env.GUILDES.prepare("SELECT * FROM comptes WHERE identifiant = ? COLLATE NOCASE").bind(String(identifiant).trim()).first();
+    const attendu = await sha(normCode(code) + (env.SEL || ""));
+    if (!c || !c.secours || !egal(attendu, c.secours)) {
+      await env.GUILDES.prepare("INSERT INTO echecs (ip, quand) VALUES (?, ?)").bind(ip, new Date().toISOString()).run();
+      return json(request, { erreur: "code" }, 403);
+    }
+    const sel = hex(crypto.getRandomValues(new Uint8Array(16)));
+    await env.GUILDES.prepare("UPDATE comptes SET hash = ?, sel = ? WHERE id = ?").bind(await hacher(nouveau, sel), sel, c.id).run();
+    await env.GUILDES.prepare("DELETE FROM sessions WHERE compte = ?").bind(c.id).run();
+    const secours = await poserCode(env, c.id);
+    return json(request, { ...(await ouvrirSession(env, c.id)), compte: moiComplet(c), secours });
   }
   if (chemin === "/connexion" && request.method === "POST") {
     const { identifiant, motdepasse } = await corpsJson(request);
@@ -310,6 +347,7 @@ async function api(request, env, url) {
   if (!moi) return json(request, { erreur: "connexion" }, 401);
   const niveau = NIVEAUX[moi.role] || 0;
   if (chemin === "/moi") return json(request, { compte: moiComplet(moi) });
+  if (chemin === "/secours" && request.method === "POST") return json(request, { secours: await poserCode(env, moi.id) });
   if (chemin === "/deconnexion" && request.method === "POST") {
     const m = request.headers.get("authorization").slice(7);
     await env.GUILDES.prepare("DELETE FROM sessions WHERE jeton = ?").bind(await sha(m)).run();
@@ -356,6 +394,16 @@ async function api(request, env, url) {
     else if (["ok", "refus", "attente"].includes(action)) await env.GUILDES.prepare("UPDATE guildes SET statut = ? WHERE id = ?").bind(action, Number(id)).run();
     else return json(request, { erreur: "action" }, 400);
     return json(request, { ok: true });
+  }
+  if (chemin === "/comptes/reinitialiser" && request.method === "POST" && niveau >= 3) {
+    const { id } = await corpsJson(request);
+    const c = await env.GUILDES.prepare("SELECT id FROM comptes WHERE id = ?").bind(Number(id)).first();
+    if (!c) return json(request, { erreur: "introuvable" }, 404);
+    const provisoire = nouveauCode();
+    const sel = hex(crypto.getRandomValues(new Uint8Array(16)));
+    await env.GUILDES.prepare("UPDATE comptes SET hash = ?, sel = ? WHERE id = ?").bind(await hacher(provisoire, sel), sel, c.id).run();
+    await env.GUILDES.prepare("DELETE FROM sessions WHERE compte = ?").bind(c.id).run();
+    return json(request, { provisoire });
   }
   if (chemin === "/comptes" && niveau >= 3) {
     if (request.method === "POST") {
