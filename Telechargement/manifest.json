@@ -1,6 +1,6 @@
 {
- "version": "1.5.24",
- "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/b258e793cacde6d6cde9c400bb7627af0741dbbb/",
+ "version": "1.5.25",
+ "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/6d04ab6cb67c5f8f89714ae7fb2775a361cc5a52/",
  "lanceur": {
   "version": "2.0.2",
   "url": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/6e686ba74be3bff2aab30078760f6b0336f909ee/Telechargement/CoA_Translate_Installateur.exe",
@@ -8,17 +8,17 @@
   "taille": 9561088
  },
  "nouveautes": {
-  "frFR": "1.5.24 : le relevé tient désormais en une seule partie à envoyer (environ 19 000 caractères) : un seul copier-coller, un seul mail. Bois des Pins-Argentés : zones, quêtes et objets traduits.",
-  "deDE": "1.5.24: Die Erfassung passt jetzt in einen einzigen Teil zum Senden (etwa 19 000 Zeichen): einmal kopieren, eine Mail. Silberwald: Gebiete, Quests und Gegenstände übersetzt.",
-  "esES": "1.5.24: el registro cabe ahora en una sola parte para enviar (unos 19 000 caracteres): una sola copia, un solo correo. Bosque de Argénteos: zonas, misiones y objetos traducidos.",
-  "ruRU": "1.5.24: собранные тексты теперь помещаются в одну часть для отправки (около 19 000 символов): одно копирование, одно письмо. Серебряный бор: переведены зоны, задания и предметы.",
-  "itIT": "1.5.24: la raccolta ora sta in una sola parte da inviare (circa 19 000 caratteri): una sola copia, una sola e-mail. Selva Pinargento: zone, missioni e oggetti tradotti.",
-  "ptBR": "1.5.24: a coleta agora cabe em uma única parte para enviar (cerca de 19 000 caracteres): uma só cópia, um só e-mail. Floresta de Pinhaprata: zonas, missões e itens traduzidos."
+  "frFR": "1.5.25 : dans les réglages, la date de mise à jour ne passe plus sous la croix de fermeture. Pendentif du sorcier traduit. Autres langues : incantation, portée, temps de recharge et titre du suivi des quêtes traduits.",
+  "deDE": "1.5.25: Zauberzeit, Reichweite, Abklingzeit und der Titel der Questverfolgung sind jetzt übersetzt. In den Einstellungen liegt das Datum nicht mehr unter dem Schließen-Kreuz.",
+  "esES": "1.5.25: tiempo de lanzamiento, alcance, reutilización y título del seguimiento de misiones traducidos. En los ajustes, la fecha ya no queda debajo de la cruz de cierre.",
+  "ruRU": "1.5.25: переведены время применения, радиус действия, время восстановления и заголовок списка отслеживаемых заданий. В настройках дата больше не заходит под крестик закрытия.",
+  "itIT": "1.5.25: tradotti il tempo di lancio, la gittata, il recupero e il titolo del tracciamento delle missioni. Nelle impostazioni la data non finisce più sotto la croce di chiusura.",
+  "ptBR": "1.5.25: tempo de lançamento, alcance, recarga e título do acompanhamento de missões traduzidos. Nas configurações, a data não fica mais embaixo do X de fechar."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "d0ea9c1f3b3d14bc963240cc2a94f9d7cd477df471b969b29318929926d1ecf1",
+    "sha256": "a22d930b3dbb8c4429489b83cca08d6088034854aaa41c6e7b6b63b5c5cfa604",
     "taille": 1007
    },
    "Commandes.lua": {
@@ -26,8 +26,8 @@
     "taille": 3620
    },
    "Config.lua": {
-    "sha256": "ca2e67415fbfcf411f51296b480a4f83c51e2141c7816a02bf5e118757a526db",
-    "taille": 13610
+    "sha256": "aa31f834505836d9139e1ae7ef26c2aa3e66ade26d47ee6a4ef42bf7aac75473",
+    "taille": 13835
    },
    "Dialogues.lua": {
     "sha256": "e2cc434386be3daf1e9ea4913db0ae5d950fdae4f0e6f72812fea56b964b6f73",
@@ -38,8 +38,8 @@
     "taille": 10052
    },
    "Donnees/Auto.lua": {
-    "sha256": "b4403cca4b919fdaa9876ed949a18932ee45bf26dd33716bb2bd69fe78f558d3",
-    "taille": 2831038
+    "sha256": "a16f5fdd5889b32a1fb4372a2a67440171e65685fe99558a3ed8272f525b24d2",
+    "taille": 2831090
    },
    "Donnees/O_desc1.lua": {
     "sha256": "7904af0c4281856c054daa07bd80d416d78759c88749fc49fde358da69e442bd",
@@ -202,12 +202,12 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "8d37100ae08a0339dce5ef52d0b7a8902f3ec20d69c0d08b1fd21aadebf8493e",
-    "taille": 45292
+    "sha256": "0276ac2750876082ceef3f00ae31af5ef18b3090ccbcc5d9396b41aa5bdd0f52",
+    "taille": 46565
    },
    "Noyau.lua": {
-    "sha256": "bcd212d62be284965076b19f03f9a663a2af6ae1c62a50789e4442ae9014a70a",
-    "taille": 24408
+    "sha256": "453b6aa1fcd5fe997db688fa0812ae9862e4f2cade322f02895524ab0a8c097c",
+    "taille": 24552
    },
    "Onglets.lua": {
     "sha256": "341416d26b778cb028186f534a5ee501bef302ac08f0ebb555279e3504cf636a",
@@ -228,12 +228,12 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "a697224a7ce7643ab748b0aa9fdcbfbc666a04be6dad0a6a98afa99ab4ad0cce",
+    "sha256": "0e13807b99cd28b2d1d8769454a76b51120e45610f06eabcbf1368b486bacae7",
     "taille": 731
    },
    "Donnees/Auto.lua": {
-    "sha256": "d90d3812b9d84f3b0be18ac4e52f51005fda6a77ee17cfa728d6f272c84d1847",
-    "taille": 2739802
+    "sha256": "7c751fc09401f6049b8d24a6ec2449ec8812c6d7e3613e5819578ed190658420",
+    "taille": 2740178
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "c35aafbc892b7647aee1be8c091cf91be9767c51ad7e0140cb1c83099dfe929f",
@@ -318,12 +318,12 @@
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "bb915583f64cba3facee0d6c8a54fc7e186b69f3e4cf8f6385ef2a778b0e1d78",
+    "sha256": "8f98405472ed9abb1032e35d71ee838d3764b5119e85a55209b7311a4edebfc1",
     "taille": 723
    },
    "Donnees/Auto.lua": {
-    "sha256": "2700b3f333400b91f661757552df9a27c2763aaf301a2fccf129f193eccbbde0",
-    "taille": 2716048
+    "sha256": "b780592a54c4b314f4785407e297e63116a719e8022a87c35ed28dc3e9992cf6",
+    "taille": 2716457
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "4fa0f179861bbe802cbcdbc948b64c3718e0dea6e10e2a228e8e5d60968c7281",
@@ -408,12 +408,12 @@
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "5f01880b7fc02c68dcca65da59da57553184a62b27feb716a37fa6fa87407c37",
+    "sha256": "c3dd89e6729b9c72e717ca070932fb39401830351df3472b3ecd3539d573d835",
     "taille": 854
    },
    "Donnees/Auto.lua": {
-    "sha256": "580d5d5fd82e6a29535addfb3ca6d801da03b14c1dd20acec35498948ccc23cf",
-    "taille": 3569139
+    "sha256": "39f376c55e3c9eba7f6dd23d32c85119d99aa4b4cdb08221a69058a6174e173e",
+    "taille": 3569682
    },
    "Donnees/O_desc1.lua": {
     "sha256": "8e9257c0cf4ecd92024bc8f007fbe06e7d47f4138df2969da20fa6c559950652",
@@ -518,12 +518,12 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "62c214a7c9ebb0c13750dde3193a40ed57de893c6600f3554972f6feb145fb53",
+    "sha256": "fec141a9059e4b980df99808384b392305766b2ac5dc4608ef2ad78fc5eb9c24",
     "taille": 343
    },
    "Donnees/Auto.lua": {
-    "sha256": "251d7c1ed141f6bfc35cb6ad26a3aa531461c45045c848d9cd025b7794df3c91",
-    "taille": 2704863
+    "sha256": "f3ade3c808a03cc7bb44931691b05e82a89cfb70c938e39962c336f6a50aae5d",
+    "taille": 2705243
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e408453e7c6ca473e32c236afb0b9c2e680ba750695e2d9978eabc2f8f14d60e",
@@ -540,12 +540,12 @@
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "aa034165d0e0cf5e95513215e5e83a9bf611dd0481205d4be49217f0896d0818",
+    "sha256": "c3957548f25fa5af46a55b3dcaf7143e3772650f842066b6cc2f1a921937739c",
     "taille": 478
    },
    "Donnees/Auto.lua": {
-    "sha256": "9d3440d7e9e99a738cd67b872a8137adcb95f1deb4b23433b486d637f6b22c7f",
-    "taille": 2686162
+    "sha256": "d715c1bfbf36fd988656319d3158daf21c46d0feedf1f5adca8fe074d844fed6",
+    "taille": 2686550
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e261894b61c198c7213cbbc1c1f8095b776faaa27e2c0298b9777da52bd0975c",
@@ -729,11 +729,11 @@
     "itIT": "L'enciclopedia in gioco delle 21 classi: incantesimi, talenti, ricerca per effetto e prossimi incantesimi.",
     "ptBR": "A enciclopédia das 21 classes dentro do jogo: feitiços, talentos, busca por efeito e próximos feitiços."
    },
-   "version": "1.0.0",
-   "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/e6e551d1a22c474c023062976ccdfdea94e1ce2d/",
+   "version": "1.0.1",
+   "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/6d04ab6cb67c5f8f89714ae7fb2775a361cc5a52/",
    "fichiers": {
     "CoA_Codex.toc": {
-     "sha256": "36eea0ae5d65f631d19e5fb5d7d4e0ae43299c09ee9a412bad252c2161fd96df",
+     "sha256": "7a914bf7365630bc44618f3ada9d48fb7207b6afe02642030100ebc845d1b032",
      "taille": 623
     },
     "Demarrage.lua": {
@@ -745,28 +745,28 @@
      "taille": 132439
     },
     "Donnees/Noms_deDE.lua": {
-     "sha256": "43232cd37834af77d634e2e65c57663e832e735bd783883f8ebb4ca038d4297f",
-     "taille": 843593
+     "sha256": "3ad82b7418c6b3b968ad71ebeb5cdd61942f6dc38985c7847c785e949243ca0b",
+     "taille": 843878
     },
     "Donnees/Noms_esES.lua": {
-     "sha256": "75e0dba50f7b270ee4180b11ac51743a2091e4d4a43db7fbd0770170859b5bbf",
-     "taille": 842300
+     "sha256": "570e4732281244e412db13a7d8a823c6b50183188fbaa9af84e306712c853e01",
+     "taille": 842615
     },
     "Donnees/Noms_frFR.lua": {
-     "sha256": "86b3f35ea8117c4314c33f77050d3a37907840625559dfd2d2b12025274b24a0",
-     "taille": 863065
+     "sha256": "3fe3f7f401cdb6b06be521ee88ae71e525548d929c3edd814d51d44fed44f156",
+     "taille": 863359
     },
     "Donnees/Noms_itIT.lua": {
-     "sha256": "6ed44689820455ec88c0f28f90b3fdc9ef323d1c0d1eedc7c023dc7e9b4c7564",
-     "taille": 833027
+     "sha256": "b8991a9df395ea1fdee3939b97281632d9c47d6913b915835ccbcda324bac492",
+     "taille": 833312
     },
     "Donnees/Noms_ptBR.lua": {
-     "sha256": "d8642d870e0f00819e331f92d0a615f95c374fcc385c5577736ccf2840589211",
-     "taille": 814625
+     "sha256": "07046b41b19f4d7fea5d95081a6fb43369cb12e04f30c96b951daf7a2da553c7",
+     "taille": 814919
     },
     "Donnees/Noms_ruRU.lua": {
-     "sha256": "2a312ea044b574192df71980feb380c6ec04fb1161c417bbac4e6530f11f346c",
-     "taille": 1176411
+     "sha256": "1bbd7d3c9785607cbb9c310e7717c999332dd37ea2dd61edf7af67477e74645a",
+     "taille": 1176842
     },
     "Fenetre.lua": {
      "sha256": "2055b7f90e80cb22a40d5fc3bc10feb749c192b37a558273414f1545ca42376a",
@@ -805,7 +805,7 @@
      "taille": 4140
     },
     "Noyau.lua": {
-     "sha256": "225564e53290b93780d95dac19944581640bf11b7ff46d2de893e6fdb7537aaf",
+     "sha256": "be8549b4325ccc77654c880cbd2c508f91f03dce70b605ad07c06979d0c6f2d0",
      "taille": 11015
     },
     "Strez.lua": {
@@ -833,20 +833,20 @@
     "itIT": "Tiene traccia dei buff del tuo personaggio su tutto il gruppo o l'incursione e li rinnova con un clic, con profili Solo, Spedizione, Incursione e PvP (in francese).",
     "ptBR": "Acompanha os bônus do seu personagem em todo o grupo ou raide e os renova com um clique, com perfis Solo, Masmorra, Raide e JxJ (em francês)."
    },
-   "version": "1.6.0",
-   "base": "https://raw.githubusercontent.com/rfstrez-star/Buff-Tracker-CoA/4a45fd949b4f697199a664bdf8dedbe02e6e98d0/",
+   "version": "1.6.1",
+   "base": "https://raw.githubusercontent.com/rfstrez-star/Buff-Tracker-CoA/8af2ba7b4151eadc91b1b130c3e86911d196b4f4/",
    "fichiers": {
     "Bindings.xml": {
      "sha256": "93d61b97299e0e1aff1c80ccc971f0f5bbccfc7c776cd2bf3bfcc304a66e83fe",
      "taille": 197
     },
     "CoABuffTracker.toc": {
-     "sha256": "6db32ca08963930690e12518d43a1003b4087d151a60ce60e2d18653404703b8",
-     "taille": 325
+     "sha256": "ad8aa00e5f2b0f0278ea4025f69ca8841f039f473f37b122ba73a243c152fd96",
+     "taille": 326
     },
     "Core.lua": {
-     "sha256": "f8ce588b4595e642c7a341afe17d311bd51ce92014e92c508cba8ac726c08aad",
-     "taille": 58835
+     "sha256": "1341e814f8ec58b51e687345821c901c1bfeccdb893248fe513f9217b6aa092a",
+     "taille": 58889
     },
     "Media/buffs.tga": {
      "sha256": "4f2d74318eaadbf64e040b61076b2f2cd696267f8875ac895dbd1db27a1e260c",
