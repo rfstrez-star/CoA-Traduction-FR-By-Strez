@@ -8,6 +8,7 @@
 //   POST /admin             valider / refuser / supprimer
 // API des comptes (site rfstrez-star.github.io, jeton « Authorization: Bearer … ») :
 //   POST /api/connexion  POST /api/deconnexion  GET /api/moi  POST /api/motdepasse  POST /api/profil
+//   POST /api/contact (formulaire de contact)   GET/POST /api/messages (administrateur)
 //   POST /api/creer  POST /api/recuperer (code de secours)  POST /api/secours
 //   GET /api/membres  GET /api/membre?u=…  (fiches publiques)   GET /avatar/ID
 //   GET /api/guildes (modérateur)  POST /api/guildes/action (modérateur)
@@ -220,6 +221,22 @@ async function hacher(motdepasse, sel) {
 }
 async function sha(texte) { return hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texte))); }
 const egal = (a, b) => a.length === b.length && [...a].reduce((d, c, i) => d | (c.charCodeAt(0) ^ b.charCodeAt(i)), 0) === 0;
+// Envoi du message de contact vers la boîte de Strez (service FormSubmit, sans domaine à soi). Un échec n'empêche pas
+// l'enregistrement : le message reste lisible dans le back-office.
+const BOITE = "addons.coa.strez@gmail.com";
+const SUJETS = { question: "Question", traduction: "Traduction / bug", guilde: "Guilde", autre: "Autre" };
+async function transmettre(m) {
+  try {
+    const r = await fetch("https://formsubmit.co/ajax/" + BOITE, {
+      method: "POST", signal: AbortSignal.timeout(8000),
+      headers: { "content-type": "application/json", accept: "application/json", origin: ORIGINES[0], referer: ORIGINES[0] + "/" },
+      body: JSON.stringify({ _subject: `[Addons CoA] ${SUJETS[m.sujet] || m.sujet || "Message"} — ${m.nom}`, _template: "table", _captcha: "false", _replyto: m.email,
+        Nom: m.nom, "E-mail": m.email, Sujet: SUJETS[m.sujet] || m.sujet, Langue: m.langue, Page: m.page, Message: m.message }),
+    });
+    return r.ok;
+  } catch { return false; }
+}
+
 // Code de secours (mot de passe perdu) : 16 caractères lisibles, montré une seule fois, gardé sous forme d'empreinte.
 const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 function nouveauCode() {
@@ -272,6 +289,22 @@ async function api(request, env, url) {
   if (chemin === "/inscrire" && request.method === "POST") {
     const r = await enregistrer(request, env, await corpsJson(request));
     return json(request, r === "ok" ? { ok: true } : { erreur: r }, r === "ok" ? 200 : r === "trop" ? 429 : 400);
+  }
+  // Formulaire de contact du site : message gardé pour le back-office et transmis par e-mail à Strez.
+  if (chemin === "/contact" && request.method === "POST") {
+    const d = await corpsJson(request);
+    if (d.site) return json(request, { ok: true }); // robot (champ piège) : on fait semblant
+    const m = { nom: propre(d.nom, 60), email: propre(d.email, 120), sujet: propre(d.sujet, 40), message: propre(d.message, 3000).slice(0, 3000), page: propre(d.page, 200), langue: propre(d.langue, 5) };
+    if (!m.nom || m.nom.length > 60 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.email) || m.message.length < 10) return json(request, { erreur: "champs" }, 400);
+    const ip = await sha((request.headers.get("cf-connecting-ip") || "") + (env.SEL || ""));
+    const depuis = new Date(Date.now() - 86400000).toISOString();
+    const { n } = await env.GUILDES.prepare("SELECT COUNT(*) AS n FROM messages WHERE ip = ? AND cree > ?").bind(ip, depuis).first();
+    if (n >= 5) return json(request, { erreur: "tropmessages" }, 429);
+    const cree = new Date().toISOString();
+    await env.GUILDES.prepare("INSERT INTO messages (nom, email, sujet, message, page, langue, ip, cree) VALUES (?,?,?,?,?,?,?,?)")
+      .bind(m.nom, m.email, m.sujet, m.message, m.page, m.langue, ip, cree).run();
+    await transmettre(m);
+    return json(request, { ok: true });
   }
   // Création d'un compte par le visiteur lui-même (rôle membre), puis connexion directe.
   if (chemin === "/creer" && request.method === "POST") {
@@ -394,6 +427,17 @@ async function api(request, env, url) {
     else if (["ok", "refus", "attente"].includes(action)) await env.GUILDES.prepare("UPDATE guildes SET statut = ? WHERE id = ?").bind(action, Number(id)).run();
     else return json(request, { erreur: "action" }, 400);
     return json(request, { ok: true });
+  }
+  if (chemin === "/messages" && niveau >= 3) {
+    if (request.method === "POST") {
+      const { id, action } = await corpsJson(request);
+      if (action === "suppr") await env.GUILDES.prepare("DELETE FROM messages WHERE id = ?").bind(Number(id)).run();
+      else if (action === "lu" || action === "nonlu") await env.GUILDES.prepare("UPDATE messages SET lu = ? WHERE id = ?").bind(action === "lu" ? 1 : 0, Number(id)).run();
+      else return json(request, { erreur: "action" }, 400);
+      return json(request, { ok: true });
+    }
+    const { results } = await env.GUILDES.prepare("SELECT id, nom, email, sujet, message, page, langue, cree, lu FROM messages ORDER BY lu, cree DESC LIMIT 200").all();
+    return json(request, { messages: results });
   }
   if (chemin === "/comptes/reinitialiser" && request.method === "POST" && niveau >= 3) {
     const { id } = await corpsJson(request);
