@@ -2,10 +2,10 @@
  "version": "1.5.26",
  "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/6ee2ed21d20091a8643bc21a5e0383413ea12b9b/",
  "lanceur": {
-  "version": "2.0.5",
-  "url": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/9bd02ce4ddd911211320340b61fb424e422f72cf/Telechargement/CoA_Translate_Installateur.exe",
-  "sha256": "f654440d77686089e116a58988ae39d63c30b60c99114df63cc8bbe613752d58",
-  "taille": 8744960
+  "version": "2.0.6",
+  "url": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/e7afcadf1642631a4488a90016fb98a564416ae2/Telechargement/CoA_Translate_Installateur.exe",
+  "sha256": "ffe1d1a9f426f95efbbc04e64cc4360431030bd3a37b15887938dca99c2997d3",
+  "taille": 8798720
  },
  "nouveautes": {
   "frFR": "1.5.26 : 131 nouveaux textes traduits (Hautes-terres d'Arathi : Stromgarde, le Syndicat, les ogres Rochepoing ; objets, artisanat, Pierres de retraite, Cache du Corbeau…).",
