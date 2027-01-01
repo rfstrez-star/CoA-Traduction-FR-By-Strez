@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 1.5.27 — 01/01/2027
+
+- 2 textes de quête des Hautes-terres d'Arathi (ogres Rochepoing, prince Galen Trollemort), déjà traduits dans le journal de quêtes, sont maintenant traduits aussi dans le suivi des objectifs, dans les 6 langues.
+
 ## 1.5.26 — 01/01/2027
 
 - 131 nouveaux textes en français (116 dans les autres langues) : Hautes-terres d'Arathi (Stromgarde, le Syndicat, les ogres Rochepoing), objets, artisanat, Pierres de retraite, Cache du Corbeau, Voile d'hiver.
