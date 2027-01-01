@@ -13,6 +13,9 @@
 //   GET /api/membres  GET /api/membre?u=…  (fiches publiques)   GET /avatar/ID
 //   GET /api/guildes (modérateur)  POST /api/guildes/action (modérateur)
 //   GET /api/comptes  POST /api/comptes (administrateur)
+// Statistiques des addons :
+//   POST /api/telecharge (clic de téléchargement du site, anonyme)   GET /api/stats (administrateur, ou programme CoA Stats)
+//   Tâche planifiée : relève les compteurs de la « release » GitHub « stats » et range les nouveautés du jour.
 
 const LANGUES = ["fr", "de", "es", "ru", "it", "pt"];
 const STYLES = ["pve", "pvp", "rp", "raid", "detente", "hardcore"];
@@ -283,6 +286,83 @@ async function compteDuJeton(request, env) {
 }
 async function corpsJson(request) { try { return await request.json(); } catch { return {}; } }
 
+// ------------------------------------------------------------ Statistiques des addons
+// GitHub ne donne que des totaux : à chaque relevé, ce qui s'est ajouté depuis le précédent est compté pour le jour.
+// Aucune information sur les joueurs n'est gardée (ni adresse IP, ni compte).
+const COMPTEURS = "https://api.github.com/repos/rfstrez-star/CoA-Traduction-FR-By-Strez/releases/tags/stats";
+const ADDONS_STATS = [
+  ["CoA_FR", "CoA Translate"], ["CoA_Codex", "CoA Codex"], ["CoABuffTracker", "CoA Buff Tracker"], ["JetonsBazar", "Jetons du Bazar"],
+  ["PierresRetraite", "Pierres de retraite"], ["CoAStatPriority", "CoA Stat Priority"], ["HeritageCoA", "Équipements Héritage"], ["launcher", "Launcher"],
+];
+// Empreinte de la clé de lecture du programme CoA Stats (la clé elle-même n'est pas publiée).
+const CLE_STATS = "9c2ea67b267319686de3557671e2552c9643b7c12f1b4fc6851b9482ef483ed0";
+const jourParis = (d = new Date()) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Paris" }).format(d);
+
+async function relever(env) {
+  const r = await fetch(COMPTEURS, { headers: { "user-agent": "addons-coa-by-strez", accept: "application/vnd.github+json" } });
+  if (!r.ok) throw new Error("GitHub " + r.status);
+  const d = await r.json();
+  await ranger(env, Object.fromEntries((d.assets || []).map((a) => [a.name.replace(/\.txt$/, ""), a.download_count])));
+}
+async function ranger(env, totaux) {
+  const B = env.GUILDES, jour = jourParis();
+  // Tout premier relevé : les totaux déjà atteints vont dans « avant », car on ne sait pas de quel jour ils datent.
+  const premier = !(await B.prepare("SELECT 1 AS n FROM stats_totaux LIMIT 1").first());
+  const q = [];
+  for (const [c, n] of Object.entries(totaux)) {
+    if (!/^(installation|maj)_[A-Za-z_]{2,40}$|^premier_lancement$/.test(c) || !Number.isInteger(n) || n < 0) continue;
+    q.push(B.prepare("INSERT OR IGNORE INTO stats_totaux (compteur, total) VALUES (?, ?)").bind(c, premier ? n : 0));
+    if (premier) { if (n) q.push(B.prepare("INSERT INTO stats (jour, compteur, n) VALUES ('avant', ?, ?)").bind(c, n)); continue; }
+    q.push(B.prepare("INSERT INTO stats (jour, compteur, n) SELECT ?, compteur, ? - total FROM stats_totaux WHERE compteur = ? AND total < ? ON CONFLICT (jour, compteur) DO UPDATE SET n = n + excluded.n").bind(jour, n, c, n));
+    q.push(B.prepare("UPDATE stats_totaux SET total = ? WHERE compteur = ? AND total < ?").bind(n, c, n));
+  }
+  if (!q.length) return;
+  q.push(B.prepare("INSERT OR IGNORE INTO stats_infos (cle, valeur) VALUES ('debut', ?)").bind(jour));
+  q.push(B.prepare("INSERT OR REPLACE INTO stats_infos (cle, valeur) VALUES ('releve', ?)").bind(new Date().toISOString()));
+  await B.batch(q);
+}
+const infoStats = async (env, cle) => (await env.GUILDES.prepare("SELECT valeur FROM stats_infos WHERE cle = ?").bind(cle).first())?.valeur || null;
+
+// Compteur -> [addon, colonne] ; colonnes : 0 = installations, 1 = mises à jour, 2 = téléchargements depuis le site.
+function classer(c) {
+  if (c === "premier_lancement") return ["launcher", 0];
+  const m = /^(installation|maj|site)_(.+)$/.exec(c);
+  if (!m) return null;
+  const id = m[2].startsWith("CoA_Translate") ? "CoA_FR" : m[2];
+  return ADDONS_STATS.some(([a]) => a === id) ? [id, { installation: 0, maj: 1, site: 2 }[m[1]]] : null;
+}
+async function statistiques(env) {
+  const avant = await infoStats(env, "releve");
+  let souci = null;
+  if (!avant || Date.now() - Date.parse(avant) > 5 * 60000) { try { await relever(env); } catch (e) { souci = e.message; } }
+  const { results } = await env.GUILDES.prepare("SELECT jour, compteur, n FROM stats").all();
+  const jour = jourParis(), t0 = Date.parse(jour + "T00:00:00Z");
+  const iso = (ms) => new Date(ms).toISOString().slice(0, 10);
+  const lundi = (j) => { const ms = Date.parse(j + "T00:00:00Z"); return iso(ms - ((new Date(ms).getUTCDay() + 6) % 7) * 86400000); };
+  const cles = { jour: (j) => j, semaine: lundi, mois: (j) => j.slice(0, 7) + "-01" };
+  const [a, m] = jour.split("-").map(Number);
+  const debuts = {
+    jour: [...Array(14)].map((_, i) => iso(t0 - (13 - i) * 86400000)),
+    semaine: [...Array(12)].map((_, i) => iso(Date.parse(lundi(jour) + "T00:00:00Z") - (11 - i) * 7 * 86400000)),
+    mois: [...Array(12)].map((_, i) => iso(Date.UTC(a, m - 1 - (11 - i), 1))),
+  };
+  const periodes = {}, total = {}, langues = {};
+  for (const g in debuts) periodes[g] = debuts[g].map((debut) => ({ debut, v: {} }));
+  for (const l of results) {
+    const c = classer(l.compteur);
+    if (!c) continue;
+    (total[c[0]] ||= [0, 0, 0])[c[1]] += l.n;
+    const lg = /^installation_CoA_Translate_([a-z]{2})/.exec(l.compteur);
+    if (lg) langues[lg[1]] = (langues[lg[1]] || 0) + l.n;
+    if (l.jour === "avant") continue;
+    for (const g in debuts) {
+      const p = periodes[g][debuts[g].indexOf(cles[g](l.jour))];
+      if (p) (p.v[c[0]] ||= [0, 0, 0])[c[1]] += l.n;
+    }
+  }
+  return { aujourdhui: jour, debut: await infoStats(env, "debut"), releve: await infoStats(env, "releve"), souci, addons: ADDONS_STATS.map(([id, nom]) => ({ id, nom })), total, langues, periodes };
+}
+
 async function api(request, env, url) {
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(request) });
   const chemin = url.pathname.slice(4);
@@ -306,6 +386,16 @@ async function api(request, env, url) {
     await transmettre(m);
     return json(request, { ok: true });
   }
+  // Clic sur un bouton de téléchargement du site : +1 pour cet addon, aujourd'hui. Rien d'autre n'est gardé.
+  if (chemin === "/telecharge" && request.method === "POST") {
+    const nom = (await request.text()).slice(0, 40);
+    if (request.headers.get("origin") === "https://rfstrez-star.github.io" && ADDONS_STATS.some(([a]) => a === nom))
+      await env.GUILDES.prepare("INSERT INTO stats (jour, compteur, n) VALUES (?, ?, 1) ON CONFLICT (jour, compteur) DO UPDATE SET n = n + 1").bind(jourParis(), "site_" + nom).run();
+    return new Response(null, { status: 204, headers: cors(request) });
+  }
+  // Programme CoA Stats (Windows) : lecture seule, avec sa clé.
+  if (chemin === "/stats" && request.method === "GET" && request.headers.get("x-cle-stats"))
+    return egal(await sha(request.headers.get("x-cle-stats")), CLE_STATS) ? json(request, await statistiques(env)) : json(request, { erreur: "interdit" }, 403);
   // Création d'un compte par le visiteur lui-même (rôle membre), puis connexion directe.
   if (chemin === "/creer" && request.method === "POST") {
     const { identifiant, motdepasse, email, site } = await corpsJson(request);
@@ -439,6 +529,7 @@ async function api(request, env, url) {
     const { results } = await env.GUILDES.prepare("SELECT id, nom, email, sujet, message, page, langue, cree, lu FROM messages ORDER BY lu, cree DESC LIMIT 200").all();
     return json(request, { messages: results });
   }
+  if (chemin === "/stats" && request.method === "GET" && niveau >= 3) return json(request, await statistiques(env));
   if (chemin === "/comptes/reinitialiser" && request.method === "POST" && niveau >= 3) {
     const { id } = await corpsJson(request);
     const c = await env.GUILDES.prepare("SELECT id FROM comptes WHERE id = ?").bind(Number(id)).first();
@@ -468,6 +559,7 @@ async function api(request, env, url) {
 }
 
 export default {
+  async scheduled(evenement, env) { await relever(env); },
   async fetch(request, env) {
     const url = new URL(request.url);
     const l = langue(url);

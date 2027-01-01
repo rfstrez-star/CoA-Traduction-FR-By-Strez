@@ -17,3 +17,7 @@ CREATE TABLE IF NOT EXISTS sessions (jeton TEXT PRIMARY KEY, compte INTEGER NOT 
 CREATE TABLE IF NOT EXISTS echecs (ip TEXT NOT NULL, quand TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS creations (ip TEXT NOT NULL, quand TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS messages (id INTEGER PRIMARY KEY AUTOINCREMENT, nom TEXT, email TEXT, sujet TEXT, message TEXT, page TEXT, langue TEXT, ip TEXT, cree TEXT NOT NULL, lu INTEGER NOT NULL DEFAULT 0);
+-- Statistiques des addons : ajouts par jour (« avant » = avant le premier relevé), derniers totaux GitHub, dates.
+CREATE TABLE IF NOT EXISTS stats (jour TEXT NOT NULL, compteur TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (jour, compteur));
+CREATE TABLE IF NOT EXISTS stats_totaux (compteur TEXT PRIMARY KEY, total INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS stats_infos (cle TEXT PRIMARY KEY, valeur TEXT NOT NULL);
