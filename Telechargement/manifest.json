@@ -1,6 +1,6 @@
 {
- "version": "1.5.32",
- "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/e5a6832efcd9b0a4c0538ad0a4b481449be5f63f/",
+ "version": "1.5.33",
+ "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/2e15fdc6db25bb7107c66ff51b0a7e1cc8599d48/",
  "lanceur": {
   "version": "2.0.6",
   "url": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/e7afcadf1642631a4488a90016fb98a564416ae2/Telechargement/CoA_Translate_Installateur.exe",
@@ -8,17 +8,17 @@
   "taille": 8798720
  },
  "nouveautes": {
-  "frFR": "1.5.32 : suite du nouveau Maître des runes : ses trois spécialisations (Gravure, Glyphique, Lame de faille) avec tous leurs talents, glyphes surchargés, Zénith, Bouclier de granit, Transcription… et la quête des trolls de l'île de l'Écho : 199 textes.",
-  "deDE": "1.5.32: Fortsetzung des neuen Runenmeisters: seine drei Spezialisierungen (Gravur, Glyphisch, Rissklinge) mit allen Talenten, überladene Glyphen, Zenit, Granitschild, Transkription… und die Quest der Trolle der Echoinseln: 199 Texte.",
-  "esES": "1.5.32: continuación del nuevo Maestro de runas: sus tres especializaciones (Grabado, Glífico, Hojafalla) con todos sus talentos, glifos sobrecargados, Cénit, Escudo de granito, Transcripción… y la misión de los trols de las Islas del Eco: 199 textos.",
-  "ruRU": "1.5.32: продолжение обновленного Мастера рун: три его специализации (Гравировка, Символика, Клинок разлома) со всеми талантами, перегруженные символы, Зенит, Гранитный щит, Переписывание… и задание троллей Островов Эха: 199 текстов.",
-  "itIT": "1.5.32: seguito del nuovo Maestro delle Rune: le sue tre specializzazioni (Incisione, Glifico, Lama di faglia) con tutti i talenti, glifi sovraccarichi, Zenit, Scudo di Granito, Trascrizione… e la missione dei troll delle Isole dell'Eco: 199 testi.",
-  "ptBR": "1.5.32: continuação do novo Mestre das Runas: suas três especializações (Gravação, Glífico, Lâmina da Fenda) com todos os talentos, glifos sobrecarregados, Zênite, Escudo de Granito, Transcrição… e a missão dos trolls das Ilhas do Eco: 199 textos."
+  "frFR": "1.5.33 : suite de l'histoire de Stromgarde traduite : la chute de Stromgarde, la traque de Zengu et de Trol'kalar, la reine Sybell, le régent Vaillehuche et la lettre pour Hurlevent : 157 textes.",
+  "deDE": "1.5.33: Fortsetzung der Geschichte von Stromgarde übersetzt: der Fall Stromgardes, die Jagd nach Zengu und Trol'kalar, Königin Sybell, Regent Heldenruf und der Brief nach Sturmwind: 157 Texte.",
+  "esES": "1.5.33: traducida la continuación de la historia de Stromgarde: la caída de Stromgarde, la persecución de Zengu y Trol'kalar, la reina Sybell, el regente Valeroso y la carta para Ventormenta: 157 textos.",
+  "ruRU": "1.5.33: переведено продолжение истории Стромгарда: падение Стромгарда, погоня за Зенгу и Трол'каларом, королева Сибелла, регент Храброглас и письмо в Штормград: 157 текстов.",
+  "itIT": "1.5.33: tradotto il seguito della storia di Stromgarde: la caduta di Stromgarde, la caccia a Zengu e Trol'kalar, la regina Sybell, il reggente Valorcall e la lettera per Roccavento: 157 testi.",
+  "ptBR": "1.5.33: traduzida a continuação da história de Stromgarde: a queda de Stromgarde, a caçada a Zengu e Trol'kalar, a rainha Sybell, o regente Valorcall e a carta para Ventobravo: 157 textos."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "d65bf11893597fb6130777f6f30dd29feda22494180782e9c22d00c9047e7e8e",
+    "sha256": "458aa984c1cf081d3091e10913cb2854f4b9b44e50734bf60b50bf77b95c9c2c",
     "taille": 1043
    },
    "Commandes.lua": {
@@ -38,8 +38,8 @@
     "taille": 10052
    },
    "Donnees/Auto.lua": {
-    "sha256": "3264e7d4611cf46c76ef45372dba9b62fd806fa719ddd78ff8dc1f9ccf63bb1e",
-    "taille": 3075520
+    "sha256": "350a24b2925a996c96d1bc5eaa1e3409e0cfc07f987b7982eb9c4a650bd1c0b2",
+    "taille": 3119505
    },
    "Donnees/O_desc1.lua": {
     "sha256": "7904af0c4281856c054daa07bd80d416d78759c88749fc49fde358da69e442bd",
@@ -206,11 +206,11 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "93da443be22ae8fc7a7fce06c6fe7e0e7b1c5f0cf0c0a656aa886aa02bcac2d9",
-    "taille": 56956
+    "sha256": "66c1f64989c6f56114e2daea33b8708c1187f7a17f5517c8fb58bf9a2b6a474f",
+    "taille": 58292
    },
    "Noyau.lua": {
-    "sha256": "79985628cf57746920dbfdd2f5bff8811a7917187c306416af3344823a1c8f0a",
+    "sha256": "4072860db9da2f4d9f397a26939c99cff295d16f2a00943e71bba14099d50d91",
     "taille": 24571
    },
    "Onglets.lua": {
@@ -236,12 +236,12 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "621491605c22e09a24c169fae7dcbb3890ec7afad35ad5a9d3ba8142742da5cd",
+    "sha256": "fced915f3be294bf55c2e8ad556b751987ce85e71fa93241098888bc8ab9f8dd",
     "taille": 731
    },
    "Donnees/Auto.lua": {
-    "sha256": "87a98719a3d299470fee046f2747ffc89efc90b6b2812777823fb6190d03b473",
-    "taille": 2976352
+    "sha256": "784305c54fdfb456c56ceb550484c8b0515b2b822a2db9bae8ee0eca8c0acb50",
+    "taille": 3019720
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "c35aafbc892b7647aee1be8c091cf91be9767c51ad7e0140cb1c83099dfe929f",
@@ -326,12 +326,12 @@
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "5b982304a8e0ccb85efc5d958fe85c64ecc5aff8725b159887047b50cad7f798",
+    "sha256": "9e2f862395ef98333ed330e418f66d01dd92ff1b942eb20bd2520c7a1cea40ea",
     "taille": 723
    },
    "Donnees/Auto.lua": {
-    "sha256": "c48f97566dfcbbaf5f69e8e1d0978a592acd16c84886b60a8ec122874a49dbef",
-    "taille": 2952028
+    "sha256": "69ffa670253a993e7285ec8d06911e47f21dab76a9c51ae6059337679c2136d6",
+    "taille": 2994111
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "4fa0f179861bbe802cbcdbc948b64c3718e0dea6e10e2a228e8e5d60968c7281",
@@ -416,12 +416,12 @@
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "687f8fb1350cf44c19ae006539243e0b907615db6563e7e17fc0e1bf033ee213",
+    "sha256": "3902b912a0c67a5ac828235ba06e4b2260c30a7de865288419d5c2c11ccfffd2",
     "taille": 854
    },
    "Donnees/Auto.lua": {
-    "sha256": "1bc00591647c8d60d2e5bf8d81919d9491b9807bbfcc015051e49c6a15615c9e",
-    "taille": 3874987
+    "sha256": "231bb2342b62757002e15b40e1beb36453235edf40786728bfb438f82f85f215",
+    "taille": 3929970
    },
    "Donnees/O_desc1.lua": {
     "sha256": "8e9257c0cf4ecd92024bc8f007fbe06e7d47f4138df2969da20fa6c559950652",
@@ -526,12 +526,12 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "2b70fb0ade0292e58a7a9c05433f38d167b98eb685f181b1eb8067c704d1cb14",
+    "sha256": "27d813f4a352fce4ae6580c7a23fff952be60dad693c189d4a3161c4a4b690ec",
     "taille": 343
    },
    "Donnees/Auto.lua": {
-    "sha256": "59407fea41e25863cf2f2de1f8a29cfa28a0a206efff38d902ce8c909c49cfdc",
-    "taille": 2939216
+    "sha256": "3eb86c2ccce4a046645a542d849c9c7c8d4b570973339c88346f227631e6e71b",
+    "taille": 2981208
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e408453e7c6ca473e32c236afb0b9c2e680ba750695e2d9978eabc2f8f14d60e",
@@ -548,12 +548,12 @@
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "714e8ca1eaa18c63cfa3633e617b82835549d2f0fea62110f08165239bd60ced",
+    "sha256": "b060152c123f4564661c7cf18b4d91a830ee141e0053760429bbb38bc5e3ff30",
     "taille": 478
    },
    "Donnees/Auto.lua": {
-    "sha256": "5f6e385208a20531569a0a16d3ccb0cd0200a9a5698fa140ade549491700d7ae",
-    "taille": 2918404
+    "sha256": "e897c9ce4c1f0aa385bb15fe001c14963d9ec41e10b19854023dc06ad194210c",
+    "taille": 2960346
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e261894b61c198c7213cbbc1c1f8095b776faaa27e2c0298b9777da52bd0975c",
