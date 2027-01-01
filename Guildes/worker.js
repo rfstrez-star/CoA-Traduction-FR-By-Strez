@@ -347,7 +347,7 @@ async function statistiques(env) {
     mois: [...Array(12)].map((_, i) => iso(Date.UTC(a, m - 1 - (11 - i), 1))),
   };
   const periodes = {}, total = {}, langues = {};
-  for (const g in debuts) periodes[g] = debuts[g].map((debut) => ({ debut, v: {} }));
+  for (const g in debuts) periodes[g] = debuts[g].map((debut) => ({ debut, v: {}, lg: {} }));
   for (const l of results) {
     const c = classer(l.compteur);
     if (!c) continue;
@@ -357,7 +357,9 @@ async function statistiques(env) {
     if (l.jour === "avant") continue;
     for (const g in debuts) {
       const p = periodes[g][debuts[g].indexOf(cles[g](l.jour))];
-      if (p) (p.v[c[0]] ||= [0, 0, 0])[c[1]] += l.n;
+      if (!p) continue;
+      (p.v[c[0]] ||= [0, 0, 0])[c[1]] += l.n;
+      if (lg) p.lg[lg[1]] = (p.lg[lg[1]] || 0) + l.n;
     }
   }
   return { aujourdhui: jour, debut: await infoStats(env, "debut"), releve: await infoStats(env, "releve"), souci, addons: ADDONS_STATS.map(([id, nom]) => ({ id, nom })), total, langues, periodes };
