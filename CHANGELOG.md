@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 1.5.26 — 01/01/2027
+
+- 131 nouveaux textes en français (116 dans les autres langues) : Hautes-terres d'Arathi (Stromgarde, le Syndicat, les ogres Rochepoing), objets, artisanat, Pierres de retraite, Cache du Corbeau, Voile d'hiver.
+- Les lignes de sorts ajoutées en 1.5.25 (portée, incantation, recharge) sont intégrées à la chaîne de traduction des 5 langues.
+
 ## 1.5.25 — 01/01/2027
 
 - Fenêtre des réglages : la date de mise à jour ne passe plus sous la croix de fermeture.
