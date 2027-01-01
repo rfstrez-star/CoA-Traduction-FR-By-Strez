@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 1.5.28 — 01/01/2027
+
+- 208 nouveaux textes dans les 6 langues : Stromgarde (les Gardiens et leur devoir solennel, Stephana, le Calice des voix d'opale, la Cape de protection élémentaire, l'Anneau de la Reine folle), composants et outils d'ingénierie au thorium, transmutations d'alchimie, tenues et ensembles cosmétiques, télécommandes de retraite, textes du système de mentors.
+
 ## 1.5.27 — 01/01/2027
 
 - 2 textes de quête des Hautes-terres d'Arathi (ogres Rochepoing, prince Galen Trollemort), déjà traduits dans le journal de quêtes, sont maintenant traduits aussi dans le suivi des objectifs, dans les 6 langues.
