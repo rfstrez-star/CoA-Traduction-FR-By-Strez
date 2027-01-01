@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 1.5.32 — 01/01/2027
+
+- Suite du nouveau Maître des runes, dans les 6 langues : ses trois spécialisations (Gravure, Glyphique, Lame de faille), leurs présentations et tous leurs talents (Zénith, Bouclier de granit, Transcription, glyphes surchargés, Rune de vitesse, Surcharge glyphique…).
+- Quête des trolls de l'île de l'Écho (Zalazane, trolls maléficiés et vaudous), découvertes de Sen'jin et de Camp Taurajo, quelques objets.
+- 199 textes au total.
+
 ## 1.5.31 — 01/01/2027
 
 - Nouveau Maître des runes traduit dans les 6 langues : gravures d'arme (feu, eau, air, terre, arcanes, glace), tatouages runiques, sceaux palmaires, harmonisations, Lame runique, Pierre runique du retour, et sa quête de départ dans la vallée des Épreuves.
