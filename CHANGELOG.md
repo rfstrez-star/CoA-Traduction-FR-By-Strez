@@ -1,5 +1,12 @@
 # Historique des versions
 
+## 1.5.31 — 01/01/2027
+
+- Nouveau Maître des runes traduit dans les 6 langues : gravures d'arme (feu, eau, air, terre, arcanes, glace), tatouages runiques, sceaux palmaires, harmonisations, Lame runique, Pierre runique du retour, et sa quête de départ dans la vallée des Épreuves.
+- Derniers talents signalés par le premier bilan `/coafr talents` (Faucheur, Bricoleur, Templier…), dont les noms identiques en français (Bastion, Discipline, Incursion…).
+- Pages d'aide du jeu : Hurlevent, sous-zones, couture, familiers apprivoisés, Tiraxis, rôle de tank.
+- 330 textes au total. Bilan des talents avant cette version : 99,4 % des lignes de talents traduites (56 lignes sur 9 531).
+
 ## 1.5.30 — 01/01/2027
 
 - Nouvelle commande `/coafr talents` : lit en silence l'infobulle des sorts et talents des 21 classes (liste tirée de CoA Codex) et donne le pourcentage traduit par classe. Les lignes encore en anglais rejoignent le relevé, sans limite de taille pendant le bilan.
