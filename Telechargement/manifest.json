@@ -1,6 +1,6 @@
 {
- "version": "1.5.29",
- "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/72bb7706e1ef1082ab46f55b0f1ee8f305fdb441/",
+ "version": "1.5.30",
+ "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/2711559160b50a89ecf39b04c798e60536c3c82d/",
  "lanceur": {
   "version": "2.0.6",
   "url": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/e7afcadf1642631a4488a90016fb98a564416ae2/Telechargement/CoA_Translate_Installateur.exe",
@@ -8,22 +8,22 @@
   "taille": 8798720
  },
  "nouveautes": {
-  "frFR": "1.5.29 : la classe Féticheur est traduite (sorts, talents, totems, idoles, effigies, chaudron et breuvages), plus la suite de Stromgarde (les ombres, la tisse-spectre du Syndicat, la Reine folle) : 350 nouveaux textes.",
-  "deDE": "1.5.29: Die Klasse Hexendoktor ist übersetzt (Zauber, Talente, Zauberschutze, Idole, Bildnisse, Kessel und Gebräue), dazu die Fortsetzung in Stromgarde (die Schatten, die Geisterweberin des Syndikats, die wahnsinnige Königin): 350 neue Texte.",
-  "esES": "1.5.29: La clase Médico brujo está traducida (hechizos, talentos, resguardos, ídolos, efigies, caldero y brebajes), además de la continuación de Stromgarde (las sombras, la tejeespectros del Sindicato, la Reina Loca): 350 textos nuevos.",
-  "ruRU": "1.5.29: Переведен класс «Знахарь» (заклинания, таланты, тотемы, идолы, чучела, котел и отвары), а также продолжение в Стромгарде (тени, ткачиха призраков из Синдиката, Безумная Королева): 350 новых текстов.",
-  "itIT": "1.5.29: La classe Dottore Stregone è tradotta (incantesimi, talenti, protezioni, idoli, effigi, calderone e intrugli), più il seguito a Stromgarde (le ombre, la Tessispettri del Sindacato, la Regina Folle): 350 nuovi testi.",
-  "ptBR": "1.5.29: A classe Médico Bruxo está traduzida (feitiços, talentos, sentinelas, ídolos, efígies, caldeirão e poções), além da continuação em Stromgarde (as sombras, a Tecelã de Espectros do Sindicato, a Rainha Louca): 350 novos textos."
+  "frFR": "1.5.30 : nouvelle commande /coafr talents : bilan de traduction des sorts et talents des 21 classes, avec le pourcentage par classe ; les lignes encore en anglais rejoignent votre relevé. /coafr bilan réaffiche le dernier résultat.",
+  "deDE": "1.5.30: Neuer Befehl /coafr talents: Übersetzungsbilanz der Zauber und Talente aller 21 Klassen mit Prozentsatz pro Klasse; noch englische Zeilen kommen in deine Erfassung. /coafr bilan zeigt das letzte Ergebnis erneut.",
+  "esES": "1.5.30: nuevo comando /coafr talents: balance de traducción de los hechizos y talentos de las 21 clases, con el porcentaje por clase; las líneas aún en inglés pasan a tu registro. /coafr bilan vuelve a mostrar el último resultado.",
+  "ruRU": "1.5.30: новая команда /coafr talents: отчёт о переводе заклинаний и талантов всех 21 класса с процентом по каждому классу; строки на английском попадают в ваш сбор. /coafr bilan снова покажет последний результат.",
+  "itIT": "1.5.30: nuovo comando /coafr talents: resoconto della traduzione di incantesimi e talenti delle 21 classi, con la percentuale per classe; le righe ancora in inglese finiscono nella tua raccolta. /coafr bilan mostra di nuovo l'ultimo risultato.",
+  "ptBR": "1.5.30: novo comando /coafr talents: balanço da tradução dos feitiços e talentos das 21 classes, com a porcentagem por classe; as linhas ainda em inglês vão para a sua coleta. /coafr bilan mostra de novo o último resultado."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "4d4b24456cc7be30a0bfb1c37fb95fc3ae1c59d33839090f1db0024344b1876d",
-    "taille": 1007
+    "sha256": "a7fca53cf8a4709f5403ce3ddb99f26f07e9ed2a6f46420672dc5a80e94b1a0f",
+    "taille": 1043
    },
    "Commandes.lua": {
-    "sha256": "8da74a1ae2b62b82c980263e62d5ae2693545cbbc6ee3eb54848d2fa726395a6",
-    "taille": 3620
+    "sha256": "1c0a2faf46f69811f92c6fe6d2ae27b374a8a16747c6403b9950d3f2ba01aae4",
+    "taille": 3808
    },
    "Config.lua": {
     "sha256": "aa31f834505836d9139e1ae7ef26c2aa3e66ade26d47ee6a4ef42bf7aac75473",
@@ -129,6 +129,10 @@
     "sha256": "a50279dd6302d32f6723505137cc797384e8440d13b872a925cdd0de855edd25",
     "taille": 893075
    },
+   "Donnees/Talents_CoA.lua": {
+    "sha256": "2a072d3a1c3448ec29ef153440da7c6581dfa96d0c61e371c5cd3c430bcc2961",
+    "taille": 25982
+   },
    "Donnees/Textes.lua": {
     "sha256": "d0b855ef7f9cbe77081814190e8fbbb391e912940f324c0b1c5e584a5b34ae4a",
     "taille": 1976797
@@ -202,12 +206,12 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "029ff407b4517a942f0149b0ea42cdfa4539536920ff0d4fe237f92bb04c7ec3",
-    "taille": 51444
+    "sha256": "58fe5f7bd30aa0a7795542c17a4407e0ec4b59a60556f945f527b07609dde5eb",
+    "taille": 53010
    },
    "Noyau.lua": {
-    "sha256": "c7e78cce95c468b00517c2dd25f4b1115aad2119d77478afbc96984671a2339f",
-    "taille": 24552
+    "sha256": "22d0dec96d3f5e595ecd6d2f57c18a712dcace0524fec46d6b5f54407cca484e",
+    "taille": 24571
    },
    "Onglets.lua": {
     "sha256": "341416d26b778cb028186f534a5ee501bef302ac08f0ebb555279e3504cf636a",
@@ -224,11 +228,15 @@
    "Strez.lua": {
     "sha256": "d6391cca940a6f45396e2ac48e8212ca0d2dd5423d73fc8fef0a6d9f47a20797",
     "taille": 3277
+   },
+   "Talents.lua": {
+    "sha256": "7c45f1554f1721ccc3b22fa6207261e2a122105f5a916f74348393aa42031145",
+    "taille": 4315
    }
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "6bb03f8d45293487a319b3c700185063a09371e00b0f5a5a9335ae66e48e3c4a",
+    "sha256": "d0d30a2f41329e0b42e338e1cf4849c176b83754d612caa7e6d7fd1143db9285",
     "taille": 731
    },
    "Donnees/Auto.lua": {
@@ -312,13 +320,13 @@
     "taille": 841062
    },
    "Langue.lua": {
-    "sha256": "9dec4b260c88c3a147a064c31d020bb67667fbb25ec5e3f59dffdb8f0fd3b79d",
-    "taille": 149910
+    "sha256": "6eaddf474bc32568039af1e07b1fac87629b8e7a466213175f6dbb4a6d388f44",
+    "taille": 150426
    }
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "68e53cf5bc7b974a22eaad67a7eef5faaee908b54301eff9f53339bdef6a4ff8",
+    "sha256": "97cea665d14a15cc5687f53972240ff0e7077ef1af6342f0d5322321240aec95",
     "taille": 723
    },
    "Donnees/Auto.lua": {
@@ -402,13 +410,13 @@
     "taille": 839515
    },
    "Langue.lua": {
-    "sha256": "bf1ae18015e086a99597ceb8f0be8fde5430b059d3469f5fea5cdb1435ed0729",
-    "taille": 141439
+    "sha256": "8f1fbcdbc5136f27494129b067e760a76179d392efac52425dbc013d1f32c57a",
+    "taille": 141998
    }
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "da2d04a03dea3cfae815622b1a265eafd0e6c991eceebe8f20663fdd9709df08",
+    "sha256": "2cf5c93da44d86e9a88cdda044e68eac1e781ae62bda41ec39ec16fe6c2de8b0",
     "taille": 854
    },
    "Donnees/Auto.lua": {
@@ -504,8 +512,8 @@
     "taille": 1155285
    },
    "Langue.lua": {
-    "sha256": "af81fa89eb6a17d1a667cdc1b55a838471d86c4d6441992d5d35d4c37dfd2dc1",
-    "taille": 196455
+    "sha256": "bf3f29126a1bb97e4087a72fc416d528503cad8e49ab448b324cf19435b6542a",
+    "taille": 197140
    },
    "Polices/DejaVuSansCondensed.ttf": {
     "sha256": "8b4d7f13947aa922594024f078cc9e89e8aa1ae6172150cbfe83f234be4f8985",
@@ -518,7 +526,7 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "66ee2194e030c62bb89abb24088115968567c36663fbee5bb63f45f95f3ffe3b",
+    "sha256": "6606cc2f2f2386babafa5805e8682fc2b323139126ce7aa71c8a7f3a8d6f426c",
     "taille": 343
    },
    "Donnees/Auto.lua": {
@@ -534,13 +542,13 @@
     "taille": 833626
    },
    "Langue.lua": {
-    "sha256": "7dc15e8c4900baa22940266a0cf0d73e9fc03094be2623800eccd833b0f4fb04",
-    "taille": 142620
+    "sha256": "b6ea308409fa40f49a3d0a4d14fc6e5c89d3b7382483cc1ce76b61d5c74427d4",
+    "taille": 143180
    }
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "48be8904a2d602a8d237401a88fb17b53946f7abec1ff84c86f22a964cb7b269",
+    "sha256": "5da464c85a124fdaf24ed15e473a76c01e50a91ec948ab3f618f24081202a6f2",
     "taille": 478
    },
    "Donnees/Auto.lua": {
@@ -580,8 +588,8 @@
     "taille": 815304
    },
    "Langue.lua": {
-    "sha256": "d348b7562a559b4cabc1b6c6bfcfdc0c5cebcf7d705489a82924a0b2485b7c24",
-    "taille": 142599
+    "sha256": "8f80f38667ce67b39f6cd3df810140ad6b4f7c2d27d5b7f90f584a5e37fefa06",
+    "taille": 143159
    }
   }
  },
