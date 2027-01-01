@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 1.5.33 — 01/01/2027
+
+- Suite de l'histoire de Stromgarde traduite dans les 6 langues : « Stromgarde est tombé », la traque de Zengu jusqu'au viaduc de Thandol et le retour de Trol'kalar, le choc des volontés avec la reine Sybell, la régence de Lionel Vaillehuche et sa lettre pour Hurlevent.
+- Dialogues des habitants (Kerrisk, Sindony, Galwell, Wynefrede Marten), objets et récompenses de la chaîne.
+- 157 textes au total.
+
 ## 1.5.32 — 01/01/2027
 
 - Suite du nouveau Maître des runes, dans les 6 langues : ses trois spécialisations (Gravure, Glyphique, Lame de faille), leurs présentations et tous leurs talents (Zénith, Bouclier de granit, Transcription, glyphes surchargés, Rune de vitesse, Surcharge glyphique…).
