@@ -2,7 +2,8 @@
 //   GET  /formulaire?l=fr   renvoie vers le formulaire du site (rfstrez-star.github.io)
 //   POST /inscrire          ancien formulaire HTML (gardé pour compatibilité)
 //   POST /api/inscrire      inscription envoyée par le site (JSON), en attente de validation
-//   GET  /guildes           liste des guildes validées (JSON, lue par le launcher)
+//   GET  /guildes           liste des guildes validées (JSON, lue par le launcher et le site)
+//   GET  /image/ID          image d'une guilde validée (JPEG)
 //   GET  /admin?cle=…       page de validation (clé secrète ADMIN_CLE)
 //   POST /admin             valider / refuser / supprimer
 // API des comptes (site rfstrez-star.github.io, jeton « Authorization: Bearer … ») :
@@ -109,6 +110,23 @@ async function empreinte(texte) {
   return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
 }
 
+// Image de la guilde : JPEG envoyé par le site (déjà réduit à 256 × 256), en base64.
+// Rend le base64, null s'il n'y a pas d'image, false si elle n'est pas valable.
+const IMAGE_MAX = 200000;
+function imageValide(v) {
+  if (!v) return null;
+  const m = /^data:image\/jpeg;base64,([A-Za-z0-9+/]+={0,2})$/.exec(String(v));
+  if (!m || m[1].length > IMAGE_MAX) return false;
+  try { const b = atob(m[1].slice(0, 8)); if (b.charCodeAt(0) !== 0xff || b.charCodeAt(1) !== 0xd8) return false; } catch { return false; }
+  return m[1];
+}
+async function imageGuilde(env, id) {
+  const r = await env.GUILDES.prepare("SELECT image FROM guildes WHERE id = ? AND statut = 'ok' AND image IS NOT NULL").bind(id).first();
+  if (!r) return new Response("Introuvable", { status: 404 });
+  const octets = Uint8Array.from(atob(r.image), (c) => c.charCodeAt(0));
+  return new Response(octets, { headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=86400", "access-control-allow-origin": "*" } });
+}
+
 // Vérifie et enregistre une inscription ; rend "ok", "erreur" ou "trop".
 async function enregistrer(request, env, d) {
   if (d.site) return "ok"; // robot : on fait semblant
@@ -116,7 +134,9 @@ async function enregistrer(request, env, d) {
     nom: propre(d.nom, 40), faction: d.faction, langue: d.langue,
     styles: [].concat(d.styles || []).filter((s) => STYLES.includes(s)),
     description: propre(d.description, 500), recruteur: propre(d.recruteur, 40), discord: propre(d.discord, 120),
+    image: imageValide(d.image),
   };
+  if (g.image === false) return "erreur";
   const discordOk = !g.discord || /^https:\/\/(www\.)?(discord\.gg|discord\.com\/invite)\/[A-Za-z0-9-]+\/?$/.test(g.discord);
   if (!g.nom || g.nom.length > 40 || !FACTIONS.includes(g.faction) || !PARLEES.includes(g.langue) || !g.styles.length
       || g.description.length > 500 || !g.recruteur || g.recruteur.length > 40 || !discordOk) return "erreur";
@@ -124,8 +144,8 @@ async function enregistrer(request, env, d) {
   const jour = new Date().toISOString().slice(0, 10);
   const { n } = await env.GUILDES.prepare("SELECT COUNT(*) AS n FROM guildes WHERE ip = ? AND substr(cree,1,10) = ?").bind(ip, jour).first();
   if (n >= 3) return "trop";
-  await env.GUILDES.prepare("INSERT INTO guildes (nom, faction, langue, styles, description, recruteur, discord, ip, cree, statut) VALUES (?,?,?,?,?,?,?,?,?, 'attente')")
-    .bind(g.nom, g.faction, g.langue, g.styles.join(","), g.description, g.recruteur, g.discord, ip, new Date().toISOString()).run();
+  await env.GUILDES.prepare("INSERT INTO guildes (nom, faction, langue, styles, description, recruteur, discord, ip, cree, statut, image) VALUES (?,?,?,?,?,?,?,?,?, 'attente', ?)")
+    .bind(g.nom, g.faction, g.langue, g.styles.join(","), g.description, g.recruteur, g.discord, ip, new Date().toISOString(), g.image).run();
   return "ok";
 }
 
@@ -146,9 +166,9 @@ async function inscrire(request, env, l) {
   return page(l, `<p class="msg">${esc(T.merci[l])}</p>`);
 }
 
-async function liste(env) {
-  const { results } = await env.GUILDES.prepare("SELECT nom, faction, langue, styles, description, recruteur, discord FROM guildes WHERE statut = 'ok' ORDER BY nom COLLATE NOCASE").all();
-  const guildes = results.map((r) => ({ ...r, styles: r.styles ? r.styles.split(",") : [] }));
+async function liste(env, url) {
+  const { results } = await env.GUILDES.prepare("SELECT id, nom, faction, langue, styles, description, recruteur, discord, image IS NOT NULL AS img FROM guildes WHERE statut = 'ok' ORDER BY nom COLLATE NOCASE").all();
+  const guildes = results.map(({ id, img, ...r }) => ({ ...r, styles: r.styles ? r.styles.split(",") : [], image: img ? `${url.origin}/image/${id}` : "" }));
   return new Response(JSON.stringify({ guildes }), {
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=60", "access-control-allow-origin": "*" },
   });
@@ -258,7 +278,7 @@ async function api(request, env, url) {
     return json(request, { ok: true });
   }
   if (chemin === "/guildes" && niveau >= 2) {
-    const { results } = await env.GUILDES.prepare("SELECT id, nom, faction, langue, styles, description, recruteur, discord, cree, statut FROM guildes ORDER BY CASE statut WHEN 'attente' THEN 0 WHEN 'ok' THEN 1 ELSE 2 END, cree DESC").all();
+    const { results } = await env.GUILDES.prepare("SELECT id, nom, faction, langue, styles, description, recruteur, discord, cree, statut, image FROM guildes ORDER BY CASE statut WHEN 'attente' THEN 0 WHEN 'ok' THEN 1 ELSE 2 END, cree DESC").all();
     return json(request, { guildes: results });
   }
   if (chemin === "/guildes/action" && request.method === "POST" && niveau >= 2) {
@@ -292,7 +312,9 @@ export default {
     const l = langue(url);
     try {
       if (url.pathname.startsWith("/api/")) return await api(request, env, url);
-      if (url.pathname === "/guildes" && request.method === "GET") return await liste(env);
+      if (url.pathname === "/guildes" && request.method === "GET") return await liste(env, url);
+      const im = /^\/image\/(\d+)$/.exec(url.pathname);
+      if (im && request.method === "GET") return await imageGuilde(env, Number(im[1]));
       if (url.pathname === "/inscrire" && request.method === "POST") return await inscrire(request, env, l);
       if (url.pathname === "/admin") return await admin(request, env, url);
       if (url.pathname === "/" || url.pathname === "/formulaire") return versSite(url);

@@ -9,6 +9,7 @@ import (
 	"image"
 	"image/color"
 	"image/draw"
+	_ "image/jpeg"
 	_ "image/png"
 	"strings"
 
@@ -210,6 +211,20 @@ func (t *toile) lignes(s string, l float64, p police, taille float64, max int) (
 		return r, true
 	}
 	return r, false
+}
+
+// imageSource : dessine une image déjà décodée (ex. blason d'une guilde) dans un carré de côté `cote`.
+// La réduction est gardée en mémoire sous la clé donnée.
+func (t *toile) imageSource(cle string, src image.Image, x, y, cote float64) {
+	c := cleImage{"@" + cle, t.px(cote), false}
+	m := t.images[c]
+	if m == nil {
+		m = image.NewRGBA(image.Rect(0, 0, c.cote, c.cote))
+		xdraw.CatmullRom.Scale(m, m.Bounds(), src, src.Bounds(), draw.Src, nil)
+		t.images[c] = m
+	}
+	o := image.Pt(t.px(x), t.px(y))
+	draw.Draw(t.img, m.Bounds().Add(o), m, image.Point{}, draw.Over)
 }
 
 // image : dessine ressources/nom.png dans un carré de côté `cote` (réduction gardée en mémoire).

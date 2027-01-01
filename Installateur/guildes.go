@@ -6,7 +6,9 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"image"
 	"image/color"
+	"io"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -29,6 +31,8 @@ type Guilde struct {
 	Description string   `json:"description"`
 	Recruteur   string   `json:"recruteur"`
 	Discord     string   `json:"discord"`
+	Image       string   `json:"image"` // adresse du blason (JPEG), vide s'il n'y en a pas
+	img         image.Image
 }
 
 var (
@@ -79,6 +83,21 @@ func lireGuildes(url string) ([]Guilde, error) {
 	}
 	if err := json.NewDecoder(rep.Body).Decode(&r); err != nil {
 		return nil, err
+	}
+	// Blasons : téléchargés une fois au chargement de la liste (petits JPEG de 256 × 256).
+	for i := range r.Guildes {
+		g := &r.Guildes[i]
+		if !strings.HasPrefix(g.Image, "https://") {
+			continue
+		}
+		if rep, err := c.Get(g.Image); err == nil {
+			if rep.StatusCode == 200 {
+				if m, _, err := image.Decode(io.LimitReader(rep.Body, 1<<20)); err == nil {
+					g.img = m
+				}
+			}
+			rep.Body.Close()
+		}
 	}
 	return r.Guildes, nil
 }
@@ -210,7 +229,15 @@ func (v *vue) panneauGuildes(t *toile, a *actions) {
 		if i > 0 {
 			t.plein(rect{x0, y, larg, 1}, cTrait)
 		}
-		xn := x0 + 12 + t.texte(t.tronque(g.Nom, 300, titre, 19), x0+12, y+28, titre, 19, cTexte) + 12
+		// Avec un blason : image carrée à gauche, texte décalé.
+		xt, lt := x0+12, larg-24
+		if g.img != nil {
+			const cote = hautGuilde - 24
+			t.imageSource(g.Image, g.img, x0+12, y+12, cote)
+			t.cadre(rect{x0 + 12, y + 12, cote, cote}, 1, cTrait)
+			xt, lt = x0+12+cote+14, larg-24-cote-14
+		}
+		xn := xt + t.texte(t.tronque(g.Nom, lt-220, titre, 19), xt, y+28, titre, 19, cTexte) + 12
 		nf, cf := v.nomFaction(g.Faction)
 		xn += t.texte(nf, xn, y+27, gras, 14, cf) + 12
 		xn += t.texte(strings.ToUpper(g.Langue), xn, y+27, gras, 14, cJade) + 12
@@ -219,12 +246,12 @@ func (v *vue) panneauGuildes(t *toile, a *actions) {
 			st = append(st, v.nomStyle(s))
 		}
 		t.texte(t.tronque(strings.Join(st, " · "), x0+larg-12-xn, normal, 14), xn, y+27, normal, 14, cDoux)
-		d, _ := t.lignes(g.Description, larg-24, normal, 14, 3)
+		d, _ := t.lignes(g.Description, lt, normal, 14, 3)
 		for j, s := range d {
-			t.texte(s, x0+12, y+49+float64(j)*17, normal, 14, cDoux)
+			t.texte(s, xt, y+49+float64(j)*17, normal, 14, cDoux)
 		}
 		c := fmt.Sprintf(v.t("contact"), g.Recruteur)
-		t.texte(t.tronque(c, larg-140, gras, 14), x0+12, y+hautGuilde-10, gras, 14, cTexte)
+		t.texte(t.tronque(c, lt-116, gras, 14), xt, y+hautGuilde-10, gras, 14, cTexte)
 		if g.Discord != "" {
 			lien := g.Discord
 			v.lien(t, "discord:"+g.Nom, "Discord", x0+larg-12, y+hautGuilde-10, func() { ouvrir(lien) })
