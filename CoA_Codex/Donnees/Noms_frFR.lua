@@ -3406,6 +3406,13 @@ Zealotry~Zèle
 -- Descriptions : modele anglais (nombres numerotes) = traduction
 local d = {}
 ns.DESC.frFR = d
+d["Instant cast"]="Incantation immédiate"
+d["{1} yd range"]="{1} m de portée"
+d["{1}-{2} yd range"]="{1}-{2} m de portée"
+d["{1} sec cast"]="{1} s d'incantation"
+d["{1} sec cooldown"]="{1} s de recharge"
+d["{1} min cooldown"]="{1} min de recharge"
+d["{1} hour cooldown"]="{1} h de recharge"
 d["\"Strikes an enemy for Weapon Damage plus {1} to {2} and applies {3} stacks of Carnage."]="Frappe un ennemi pour les dégâts de l'arme plus {1} à {2} et applique {3} charges de Carnage."
 d["A nearby Standard of Supremacy is granting additional damage dealt on attacks."]="Un Étendard de suprématie proche confère des dégâts supplémentaires aux attaques."
 d["A nearby Standard of Valiance is damaging you and slowing your movement speed."]="Un Étendard de vaillance proche vous inflige des dégâts et ralentit votre vitesse de déplacement."

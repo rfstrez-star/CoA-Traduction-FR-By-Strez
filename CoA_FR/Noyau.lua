@@ -4,8 +4,8 @@
 local _, ns = ...
 CoAFR = ns
 
-ns.VERSION = "1.5.24"
-ns.DATE = "2026-12-31"     -- date de la derniere mise a jour (AAAA-MM-JJ)
+ns.VERSION = "1.5.25"
+ns.DATE = "2027-01-01"     -- date de la derniere mise a jour (AAAA-MM-JJ)
 ns.MAX_RELEVE = 20000
 -- Taille maximale du releve d'un joueur : il doit tenir en une seule partie a envoyer
 -- (une partie = 20 000 caracteres, voir Partage.lua). « /coafr releve illimite » leve la limite.
@@ -510,6 +510,8 @@ end
 function ns.Poser(objet, cat, cible)
   if type(objet) == "string" then objet = _G[objet] end
   if not objet or not objet.GetText then return end
+  -- Texte encore sans police : SetText y declenche une erreur (« Font not set »).
+  if objet.GetFont and not objet:GetFont() then return end
   local en = objet:GetText()
   local fr = ns.Traduire(en, cat, cible)
   if fr then

@@ -3463,6 +3463,13 @@ Zealotry~Fanatismo
 -- Descriptions : modele anglais (nombres numerotes) = traduction
 local d = {}
 ns.DESC.ptBR = d
+d["Instant cast"]="Lançamento instantâneo"
+d["{1} yd range"]="Alcance de {1} m"
+d["{1}-{2} yd range"]="Alcance de {1}-{2} m"
+d["{1} sec cast"]="{1} s de lançamento"
+d["{1} sec cooldown"]="Recarga de {1} s"
+d["{1} min cooldown"]="Recarga de {1} min"
+d["{1} hour cooldown"]="Recarga de {1} h"
 d["\"Strikes an enemy for Weapon Damage plus {1} to {2} and applies {3} stacks of Carnage."]="Golpeia um inimigo, causando dano de arma mais {1} a {2} e aplicando {3} acúmulos de Carnificina."
 d["A nearby Standard of Supremacy is granting additional damage dealt on attacks."]="Um Estandarte da Supremacia próximo está concedendo dano adicional aos ataques."
 d["A nearby Standard of Valiance is damaging you and slowing your movement speed."]="Um Estandarte da Valentia próximo está causando dano a você e reduzindo sua velocidade de movimento."

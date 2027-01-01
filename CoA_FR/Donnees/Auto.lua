@@ -13442,6 +13442,7 @@ t["recyclable scrap"]="ferraille recyclable"
 t["up a Crispy Bat Wing"]="une aile de chauve-souris croustillante"
 t["{1}CN-DRFT D.R.I.V.E Kart's Keys"]="Clés du kart D.R.I.V.E {1}CN-DRFT"
 t["|cffFFFFFFFelwood: Plague"]="|cffFFFFFFGangrebois : peste"
+t["Pendant of the Sorcerer"]="Pendentif du sorcier"
 t = ns.textes.page or {}
 ns.textes.page = t
 t["<A crate, its contents scattered across the ground. Scribbled on the lid: “For the cult nutjobs. DO NOT drop.”>"]="<Une caisse, son contenu éparpillé par terre. Griffonné sur le couvercle : « Pour les cinglés du culte. NE PAS faire tomber. »>"

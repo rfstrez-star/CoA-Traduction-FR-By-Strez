@@ -4,7 +4,7 @@
 ## Author: Strez
 ## Notes: In-game encyclopedia of the 21 Conquest of Azeroth classes. EN, FR, DE, ES, RU, IT, PT. Command: /codex
 ## Notes-frFR: L'encyclopédie en jeu des 21 classes de Conquest of Azeroth. Commande : /codex
-## Version: 1.0.0
+## Version: 1.0.1
 ## OptionalDeps: CoA_FR
 ## SavedVariables: CoACodex_Reglages
 

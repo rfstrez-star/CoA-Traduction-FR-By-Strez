@@ -3432,6 +3432,13 @@ Zealotry~Fanatismus
 -- Descriptions : modele anglais (nombres numerotes) = traduction
 local d = {}
 ns.DESC.deDE = d
+d["Instant cast"]="Sofort"
+d["{1} yd range"]="{1} m Reichweite"
+d["{1}-{2} yd range"]="{1}-{2} m Reichweite"
+d["{1} sec cast"]="{1} Sek. Zauberzeit"
+d["{1} sec cooldown"]="{1} Sek. Abklingzeit"
+d["{1} min cooldown"]="{1} Min. Abklingzeit"
+d["{1} hour cooldown"]="{1} Std. Abklingzeit"
 d["\"Strikes an enemy for Weapon Damage plus {1} to {2} and applies {3} stacks of Carnage."]="Trifft einen Gegner, verursacht Waffenschaden plus {1} bis {2} und wendet {3} Stapel von Gemetzel an."
 d["A nearby Standard of Supremacy is granting additional damage dealt on attacks."]="Eine Standarte der Überlegenheit in der Nähe gewährt zusätzlichen Schaden bei Angriffen."
 d["A nearby Standard of Valiance is damaging you and slowing your movement speed."]="Eine Standarte der Tapferkeit in der Nähe fügt Euch Schaden zu und verlangsamt Eure Bewegungsgeschwindigkeit."

@@ -243,7 +243,12 @@ local function creerFenetre()
   local entete = f:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
   entete:SetPoint("TOPLEFT", 44, -10)
   entete:SetTextColor(1, 1, 1)
-  entete:SetText(NOM .. " |cffa0a0a0— " .. T("MAJ du %s", ns.DateFr(ns.DATE)) .. "|r")
+  entete:SetText(NOM)
+  -- La date a son propre texte, accroche a la croix : elle ne passe plus dessous.
+  local date = f:CreateFontString(nil, "ARTWORK", "GameFontNormalSmall")
+  date:SetPoint("RIGHT", croix, "LEFT", -6, 0)
+  date:SetTextColor(0.63, 0.63, 0.63)
+  date:SetText(T("MAJ du %s", ns.DateFr(ns.DATE)))
 
   case({ "actif", "Activer la traduction", "Coupe ou remet toute la traduction." }, false, 24, -44)
 

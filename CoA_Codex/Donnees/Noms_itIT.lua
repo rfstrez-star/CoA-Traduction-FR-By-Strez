@@ -3460,6 +3460,13 @@ Zealotry~Zelo
 -- Descriptions : modele anglais (nombres numerotes) = traduction
 local d = {}
 ns.DESC.itIT = d
+d["Instant cast"]="Lancio istantaneo"
+d["{1} yd range"]="Gittata di {1} m"
+d["{1}-{2} yd range"]="Gittata di {1}-{2} m"
+d["{1} sec cast"]="Lancio in {1} s"
+d["{1} sec cooldown"]="Recupero di {1} s"
+d["{1} min cooldown"]="Recupero di {1} min"
+d["{1} hour cooldown"]="Recupero di {1} h"
 d["\"Strikes an enemy for Weapon Damage plus {1} to {2} and applies {3} stacks of Carnage."]="Colpisce un nemico per i danni dell'arma più da {1} a {2} e applica {3} applicazioni di Carneficina."
 d["A nearby Standard of Supremacy is granting additional damage dealt on attacks."]="Uno Stendardo della Supremazia nelle vicinanze conferisce danni aggiuntivi agli attacchi."
 d["A nearby Standard of Valiance is damaging you and slowing your movement speed."]="Uno Stendardo del Valore nelle vicinanze ti infligge danni e rallenta la tua velocità di movimento."

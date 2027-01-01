@@ -2,6 +2,7 @@
 local _, ns = ...
 ns.NOUVEAUTES = {
   frFR = {
+    "1.5.25 : dans les réglages, la date de mise à jour ne passe plus sous la croix de fermeture. Pendentif du sorcier traduit. Autres langues : incantation, portée, temps de recharge et titre du suivi des quêtes traduits.",
     "1.5.24 : le relevé tient désormais en une seule partie à envoyer (environ 19 000 caractères) : un seul copier-coller, un seul mail. Bois des Pins-Argentés : zones, quêtes et objets traduits.",
     "1.5.23 : 183 nouveaux textes traduits (objets, créations d'artisanat, résistances, options de DragonUI et de Details!, emplacements de l'hôtel des ventes…).",
     "1.5.22 : hôtel des ventes traduit — catégories, sous-catégories et emplacements de la colonne de gauche (Mailles, Tête, Épaule…, Artisanat d'armes).",
@@ -60,6 +61,7 @@ ns.NOUVEAUTES = {
     "Statistiques par catégorie : /coafr stats.",
   },
   deDE = {
+    "1.5.25: Zauberzeit, Reichweite, Abklingzeit und der Titel der Questverfolgung sind jetzt übersetzt. In den Einstellungen liegt das Datum nicht mehr unter dem Schließen-Kreuz.",
     "1.5.24: Die Erfassung passt jetzt in einen einzigen Teil zum Senden (etwa 19 000 Zeichen): einmal kopieren, eine Mail. Silberwald: Gebiete, Quests und Gegenstände übersetzt.",
     "1.5.23: 154 neue übersetzte Texte (Gegenstände, Handwerk, Widerstände, Optionen von DragonUI und Details!, Plätze im Auktionshaus…).",
     "1.5.22: Auktionshaus übersetzt – Kategorien, Unterkategorien und Plätze in der linken Spalte.",
@@ -113,6 +115,7 @@ ns.NOUVEAUTES = {
     "Statistik nach Kategorien: /coafr stats.",
   },
   esES = {
+    "1.5.25: tiempo de lanzamiento, alcance, reutilización y título del seguimiento de misiones traducidos. En los ajustes, la fecha ya no queda debajo de la cruz de cierre.",
     "1.5.24: el registro cabe ahora en una sola parte para enviar (unos 19 000 caracteres): una sola copia, un solo correo. Bosque de Argénteos: zonas, misiones y objetos traducidos.",
     "1.5.23: 154 textos nuevos traducidos (objetos, artesanía, resistencias, opciones de DragonUI y Details!, ranuras de la casa de subastas…).",
     "1.5.22: casa de subastas traducida: categorías, subcategorías y ranuras de la columna izquierda.",
@@ -165,6 +168,7 @@ ns.NOUVEAUTES = {
     "Estadísticas por categoría: /coafr stats.",
   },
   ruRU = {
+    "1.5.25: переведены время применения, радиус действия, время восстановления и заголовок списка отслеживаемых заданий. В настройках дата больше не заходит под крестик закрытия.",
     "1.5.24: собранные тексты теперь помещаются в одну часть для отправки (около 19 000 символов): одно копирование, одно письмо. Серебряный бор: переведены зоны, задания и предметы.",
     "1.5.23: 154 новых переведённых текста (предметы, ремёсла, сопротивления, настройки DragonUI и Details!, ячейки аукциона…).",
     "1.5.22: переведён аукцион — категории, подкатегории и ячейки в левом столбце.",
@@ -217,6 +221,7 @@ ns.NOUVEAUTES = {
     "Статистика по категориям: /coafr stats.",
   },
   itIT = {
+    "1.5.25: tradotti il tempo di lancio, la gittata, il recupero e il titolo del tracciamento delle missioni. Nelle impostazioni la data non finisce più sotto la croce di chiusura.",
     "1.5.24: la raccolta ora sta in una sola parte da inviare (circa 19 000 caratteri): una sola copia, una sola e-mail. Selva Pinargento: zone, missioni e oggetti tradotti.",
     "1.5.23: 154 nuovi testi tradotti (oggetti, artigianato, resistenze, opzioni di DragonUI e Details!, slot della casa d'aste…).",
     "1.5.22: casa d'aste tradotta: categorie, sottocategorie e slot nella colonna di sinistra.",
@@ -270,6 +275,7 @@ ns.NOUVEAUTES = {
     "Statistiche per categoria: /coafr stats.",
   },
   ptBR = {
+    "1.5.25: tempo de lançamento, alcance, recarga e título do acompanhamento de missões traduzidos. Nas configurações, a data não fica mais embaixo do X de fechar.",
     "1.5.24: a coleta agora cabe em uma única parte para enviar (cerca de 19 000 caracteres): uma só cópia, um só e-mail. Floresta de Pinhaprata: zonas, missões e itens traduzidos.",
     "1.5.23: 154 novos textos traduzidos (itens, artesanato, resistências, opções do DragonUI e do Details!, espaços da casa de leilões…).",
     "1.5.22: casa de leilões traduzida: categorias, subcategorias e espaços da coluna da esquerda.",

@@ -1,5 +1,13 @@
 # Historique des versions
 
+## 1.5.25 — 01/01/2027
+
+- Fenêtre des réglages : la date de mise à jour ne passe plus sous la croix de fermeture.
+- Allemand, espagnol, russe, italien et portugais : incantation immédiate, temps d'incantation, portée, temps de recharge et titre « Objectifs (n) » du suivi des quêtes traduits.
+- Correction de l'erreur « Font not set » au chargement : elle interrompait la préparation des fenêtres, et certaines n'étaient traduites qu'à l'ouverture.
+- « Pendant of the Sorcerer » traduit dans les 6 langues.
+- CoA Codex 1.0.1 : les mêmes lignes de sort sont traduites, même sans CoA Translate.
+
 ## 1.5.24 — 31/12/2026
 
 - Relevé limité à environ 19 000 caractères : il tient en une seule partie à envoyer (un copier-coller, un mail). Les textes traduits par une mise à jour sortent du relevé et libèrent la place. « /coafr releve illimite » lève la limite.

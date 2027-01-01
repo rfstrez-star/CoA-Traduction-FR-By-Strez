@@ -4,7 +4,7 @@
 local _, ns = ...
 CoACodex = ns
 
-ns.VERSION = "1.0.0"
+ns.VERSION = "1.0.1"
 ns.langue, ns.rangLangue = "enUS", 1
 
 function ns.Dire(t) DEFAULT_CHAT_FRAME:AddMessage("|cff35d0a5CoA Codex|r : " .. t) end

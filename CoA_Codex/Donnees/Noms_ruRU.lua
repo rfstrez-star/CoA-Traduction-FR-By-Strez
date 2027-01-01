@@ -3478,6 +3478,13 @@ Zealotry~Фанатизм
 -- Descriptions : modele anglais (nombres numerotes) = traduction
 local d = {}
 ns.DESC.ruRU = d
+d["Instant cast"]="Мгновенное действие"
+d["{1} yd range"]="Радиус действия: {1} м"
+d["{1}-{2} yd range"]="Радиус действия: {1}-{2} м"
+d["{1} sec cast"]="Применение: {1} сек."
+d["{1} sec cooldown"]="Восстановление: {1} сек."
+d["{1} min cooldown"]="Восстановление: {1} мин."
+d["{1} hour cooldown"]="Восстановление: {1} ч."
 d["\"Strikes an enemy for Weapon Damage plus {1} to {2} and applies {3} stacks of Carnage."]="Наносит противнику урон от оружия плюс от {1} до {2} и накладывает эффекты «Бойня»: {3}."
 d["A nearby Standard of Supremacy is granting additional damage dealt on attacks."]="«Штандарт превосходства» поблизости увеличивает урон, наносимый атаками."
 d["A nearby Standard of Valiance is damaging you and slowing your movement speed."]="«Штандарт доблести» поблизости наносит вам урон и замедляет ваше передвижение."
