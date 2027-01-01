@@ -1,6 +1,7 @@
 // Recherche de guilde — service Cloudflare (Worker + base D1 « GUILDES »).
-//   GET  /formulaire?l=fr   formulaire d'inscription (6 langues)
-//   POST /inscrire          reçoit une inscription, en attente de validation
+//   GET  /formulaire?l=fr   renvoie vers le formulaire du site (rfstrez-star.github.io)
+//   POST /inscrire          ancien formulaire HTML (gardé pour compatibilité)
+//   POST /api/inscrire      inscription envoyée par le site (JSON), en attente de validation
 //   GET  /guildes           liste des guildes validées (JSON, lue par le launcher)
 //   GET  /admin?cle=…       page de validation (clé secrète ADMIN_CLE)
 //   POST /admin             valider / refuser / supprimer
@@ -108,26 +109,40 @@ async function empreinte(texte) {
   return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
 }
 
-async function inscrire(request, env, l) {
-  const f = await request.formData();
-  const retour = `<p><a class="bouton" href="/formulaire?l=${LANGUES[l]}">${esc(T.retour[l])}</a></p>`;
-  if (f.get("site")) return page(l, `<p class="msg">${esc(T.merci[l])}</p>`); // robot : on fait semblant
+// Vérifie et enregistre une inscription ; rend "ok", "erreur" ou "trop".
+async function enregistrer(request, env, d) {
+  if (d.site) return "ok"; // robot : on fait semblant
   const g = {
-    nom: propre(f.get("nom"), 40), faction: f.get("faction"), langue: f.get("langue"),
-    styles: f.getAll("styles").filter((s) => STYLES.includes(s)),
-    description: propre(f.get("description"), 500), recruteur: propre(f.get("recruteur"), 40), discord: propre(f.get("discord"), 120),
+    nom: propre(d.nom, 40), faction: d.faction, langue: d.langue,
+    styles: [].concat(d.styles || []).filter((s) => STYLES.includes(s)),
+    description: propre(d.description, 500), recruteur: propre(d.recruteur, 40), discord: propre(d.discord, 120),
   };
   const discordOk = !g.discord || /^https:\/\/(www\.)?(discord\.gg|discord\.com\/invite)\/[A-Za-z0-9-]+\/?$/.test(g.discord);
   if (!g.nom || g.nom.length > 40 || !FACTIONS.includes(g.faction) || !PARLEES.includes(g.langue) || !g.styles.length
-      || g.description.length > 500 || !g.recruteur || g.recruteur.length > 40 || !discordOk) {
-    return page(l, `<p class="msg err">${esc(T.erreur[l])}</p>${retour}`);
-  }
+      || g.description.length > 500 || !g.recruteur || g.recruteur.length > 40 || !discordOk) return "erreur";
   const ip = await empreinte((request.headers.get("cf-connecting-ip") || "") + (env.SEL || ""));
   const jour = new Date().toISOString().slice(0, 10);
   const { n } = await env.GUILDES.prepare("SELECT COUNT(*) AS n FROM guildes WHERE ip = ? AND substr(cree,1,10) = ?").bind(ip, jour).first();
-  if (n >= 3) return page(l, `<p class="msg err">${esc(T.trop[l])}</p>`);
+  if (n >= 3) return "trop";
   await env.GUILDES.prepare("INSERT INTO guildes (nom, faction, langue, styles, description, recruteur, discord, ip, cree, statut) VALUES (?,?,?,?,?,?,?,?,?, 'attente')")
     .bind(g.nom, g.faction, g.langue, g.styles.join(","), g.description, g.recruteur, g.discord, ip, new Date().toISOString()).run();
+  return "ok";
+}
+
+// Le formulaire est sur le site : l'ancienne adresse (ouverte par le lanceur) y renvoie, dans la même langue.
+const PAGES_SITE = { fr: "/guildes/inscription/", en: "/en/guilds/register/", de: "/de/gilden/eintragen/", es: "/es/hermandades/inscripcion/",
+  ru: "/ru/gildii/zayavka/", it: "/it/gilde/iscrizione/", pt: "/pt/guildas/inscricao/" };
+function versSite(url) {
+  const c = (url.searchParams.get("l") || "fr").slice(0, 2);
+  return Response.redirect(ORIGINES[0] + (PAGES_SITE[c] || PAGES_SITE.fr), 302);
+}
+
+async function inscrire(request, env, l) {
+  const f = await request.formData();
+  const retour = `<p><a class="bouton" href="/formulaire?l=${LANGUES[l]}">${esc(T.retour[l])}</a></p>`;
+  const r = await enregistrer(request, env, { ...Object.fromEntries(f), styles: f.getAll("styles") });
+  if (r === "erreur") return page(l, `<p class="msg err">${esc(T.erreur[l])}</p>${retour}`);
+  if (r === "trop") return page(l, `<p class="msg err">${esc(T.trop[l])}</p>`);
   return page(l, `<p class="msg">${esc(T.merci[l])}</p>`);
 }
 
@@ -197,6 +212,10 @@ async function corpsJson(request) { try { return await request.json(); } catch {
 async function api(request, env, url) {
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(request) });
   const chemin = url.pathname.slice(4);
+  if (chemin === "/inscrire" && request.method === "POST") {
+    const r = await enregistrer(request, env, await corpsJson(request));
+    return json(request, r === "ok" ? { ok: true } : { erreur: r }, r === "ok" ? 200 : r === "trop" ? 429 : 400);
+  }
   if (chemin === "/connexion" && request.method === "POST") {
     const { identifiant, motdepasse } = await corpsJson(request);
     const ip = await sha((request.headers.get("cf-connecting-ip") || "") + (env.SEL || ""));
@@ -276,7 +295,7 @@ export default {
       if (url.pathname === "/guildes" && request.method === "GET") return await liste(env);
       if (url.pathname === "/inscrire" && request.method === "POST") return await inscrire(request, env, l);
       if (url.pathname === "/admin") return await admin(request, env, url);
-      if (url.pathname === "/" || url.pathname === "/formulaire") return formulaire(l);
+      if (url.pathname === "/" || url.pathname === "/formulaire") return versSite(url);
       return new Response("Introuvable", { status: 404 });
     } catch (e) {
       return new Response("Erreur : " + e.message, { status: 500 });
