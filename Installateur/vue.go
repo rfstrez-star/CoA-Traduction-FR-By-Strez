@@ -55,7 +55,7 @@ type vue struct {
 	voirGuildes                              bool
 	guildes                                  []Guilde
 	guildesEtat                              string
-	filtreFaction, filtreLangue, filtreStyle string
+	filtreFaction, filtreLangue, filtreStyle map[string]bool // choix multiples ; vide = tout
 	defilGuildes                             int
 
 	zones  []zone

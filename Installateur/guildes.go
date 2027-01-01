@@ -83,20 +83,21 @@ func lireGuildes(url string) ([]Guilde, error) {
 	return r.Guildes, nil
 }
 
-// filtrees : guildes qui passent les filtres choisis.
+// filtrees : guildes qui passent les filtres choisis. Plusieurs choix dans un même filtre :
+// la guilde passe si elle correspond à l'un d'eux (aucun choix = toutes).
 func (v *vue) filtrees() []Guilde {
 	var r []Guilde
 	for _, g := range v.guildes {
-		if v.filtreFaction != "" && g.Faction != v.filtreFaction && g.Faction != "deux" {
+		if len(v.filtreFaction) > 0 && !v.filtreFaction[g.Faction] && g.Faction != "deux" {
 			continue
 		}
-		if v.filtreLangue != "" && g.Langue != v.filtreLangue {
+		if len(v.filtreLangue) > 0 && !v.filtreLangue[g.Langue] {
 			continue
 		}
-		if v.filtreStyle != "" {
+		if len(v.filtreStyle) > 0 {
 			ok := false
 			for _, s := range g.Styles {
-				ok = ok || s == v.filtreStyle
+				ok = ok || v.filtreStyle[s]
 			}
 			if !ok {
 				continue
@@ -149,7 +150,7 @@ func (v *vue) panneauGuildes(t *toile, a *actions) {
 	for i, s := range l {
 		t.texte(s, xf, 128+float64(i)*17, normal, 14, cDoux)
 	}
-	choix := func(titreF string, y float64, valeurs []string, noms func(string) string, actuel *string) float64 {
+	choix := func(titreF string, y float64, valeurs []string, noms func(string) string, actuel *map[string]bool) float64 {
 		t.texte(titreF, xf, y, gras, 15, cTexte)
 		x, yy := xf, y+10
 		ligne := func(id, texte string, actif bool, f func()) {
@@ -158,10 +159,22 @@ func (v *vue) panneauGuildes(t *toile, a *actions) {
 			}
 			x += v.puce(t, id, texte, x, yy, actif, f) + 6
 		}
-		ligne(titreF+":", v.t("toutes"), *actuel == "", func() { *actuel = ""; v.defilGuildes = 0; a.redessiner() })
+		ligne(titreF+":", v.t("toutes"), len(*actuel) == 0, func() { *actuel = nil; v.defilGuildes = 0; a.redessiner() })
 		for _, val := range valeurs {
 			val := val
-			ligne(titreF+":"+val, noms(val), *actuel == val, func() { *actuel = val; v.defilGuildes = 0; a.redessiner() })
+			// Un clic ajoute ou retire ce choix ; on peut en cocher plusieurs.
+			ligne(titreF+":"+val, noms(val), (*actuel)[val], func() {
+				if *actuel == nil {
+					*actuel = map[string]bool{}
+				}
+				if (*actuel)[val] {
+					delete(*actuel, val)
+				} else {
+					(*actuel)[val] = true
+				}
+				v.defilGuildes = 0
+				a.redessiner()
+			})
 		}
 		return yy + 52
 	}
