@@ -1,6 +1,6 @@
 {
- "version": "1.5.26",
- "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/6ee2ed21d20091a8643bc21a5e0383413ea12b9b/",
+ "version": "1.5.27",
+ "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/51f9ffffa0800d27b831159e9e9d140d79bee8f2/",
  "lanceur": {
   "version": "2.0.6",
   "url": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/e7afcadf1642631a4488a90016fb98a564416ae2/Telechargement/CoA_Translate_Installateur.exe",
@@ -8,17 +8,17 @@
   "taille": 8798720
  },
  "nouveautes": {
-  "frFR": "1.5.26 : 131 nouveaux textes traduits (Hautes-terres d'Arathi : Stromgarde, le Syndicat, les ogres Rochepoing ; objets, artisanat, Pierres de retraite, Cache du Corbeau…).",
-  "deDE": "1.5.26: 116 neue übersetzte Texte (Arathihochland: Stromgarde, das Syndikat, die Felsfaustoger; Gegenstände, Handwerk, Steine des Rückzugs…).",
-  "esES": "1.5.26: 116 textos nuevos traducidos (Tierras Altas de Arathi: Stromgarde, el Sindicato, los ogros Puño de Roca; objetos, artesanía, Piedras de retiro…).",
-  "ruRU": "1.5.26: 116 новых переведённых текстов (Нагорье Арати: Стромгард, Синдикат, огры Тяжелого Кулака; предметы, ремёсла, Камни отступления…).",
-  "itIT": "1.5.26: 116 nuovi testi tradotti (Altopiani di Arathi: Stromgarde, il Sindacato, gli ogre Pugnopietra; oggetti, artigianato, Pietre del Ritiro…).",
-  "ptBR": "1.5.26: 116 novos textos traduzidos (Planalto Arathi: Stromgarde, o Sindicato, os ogros Punho de Rocha; itens, artesanato, Pedras de Retiro…)."
+  "frFR": "1.5.27 : 2 textes de quête des Hautes-terres d'Arathi (ogres Rochepoing, prince Galen Trollemort) traduits aussi dans le suivi des objectifs.",
+  "deDE": "1.5.27: 2 Questtexte aus dem Arathihochland (Felsfaustoger, Prinz Galen Trollbann) jetzt auch in der Zielverfolgung übersetzt.",
+  "esES": "1.5.27: 2 textos de misión de las Tierras Altas de Arathi (ogros Puño de Roca, príncipe Galen Aterratrols) traducidos también en el seguimiento de objetivos.",
+  "ruRU": "1.5.27: 2 текста заданий Нагорья Арати (огры Тяжелого Кулака, принц Гален Троллебой) теперь переведены и в списке целей.",
+  "itIT": "1.5.27: 2 testi di missione degli Altopiani di Arathi (ogre Pugnopietra, principe Galen) tradotti anche nel tracciamento degli obiettivi.",
+  "ptBR": "1.5.27: 2 textos de missão do Planalto Arathi (ogros Punho de Rocha, príncipe Galen) traduzidos também no rastreamento de objetivos."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "a9a1b4c04504d631630950879f73e2fa34a85dcd0131631cbb54bcf830e20e2d",
+    "sha256": "a32d43396bcc97bb25482b6cd6e27a7e659cadeec4672d951c39a89e01a99ccc",
     "taille": 1007
    },
    "Commandes.lua": {
@@ -38,8 +38,8 @@
     "taille": 10052
    },
    "Donnees/Auto.lua": {
-    "sha256": "f22fd17f84eecacd87bcc0b2a55746d5614c970c385d3df99b1a266b42d3d9fc",
-    "taille": 2854798
+    "sha256": "8891bf9b68fdb3eed918a1ccbe7abd9bb46cf66d269eee6a3792bfb9817fd3c7",
+    "taille": 2856768
    },
    "Donnees/O_desc1.lua": {
     "sha256": "7904af0c4281856c054daa07bd80d416d78759c88749fc49fde358da69e442bd",
@@ -202,11 +202,11 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "a85fac2c3c177fd780c113cb71f7f59901dd9bf75536878e418077b4c7cb87ce",
-    "taille": 47621
+    "sha256": "e6a3287936c3baa366c398a7dbbc1813de3897b7bc247246e23166486269108c",
+    "taille": 48582
    },
    "Noyau.lua": {
-    "sha256": "101684ec1db9dd197ab71d9e84177dd3f932f62f8c9fc1b0bb4ac84694f4815c",
+    "sha256": "8a415af82fe039222eed5c25ef0e7d1978bb7a22c3db2bf6973038991f921ccb",
     "taille": 24552
    },
    "Onglets.lua": {
@@ -228,12 +228,12 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "5a69ac81c62962e865bccad35878cb6681422a2128d06b7b464ed1fd54838186",
+    "sha256": "3b067ecce47020cecad5de8100f08b7d5fcf7a48d889dce1bd49e95ba56f156e",
     "taille": 731
    },
    "Donnees/Auto.lua": {
-    "sha256": "dd0aab3c9aa326353ff95a6a0fe83bd4d1e523f1ea3c5e93cb2714a8bd6bbcdb",
-    "taille": 2762357
+    "sha256": "dc8096d082bc5f9afd9d98f1050b32ef9a7149fe6dfbb9f0ddd109b7c4ea39b1",
+    "taille": 2764283
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "c35aafbc892b7647aee1be8c091cf91be9767c51ad7e0140cb1c83099dfe929f",
@@ -318,12 +318,12 @@
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "159248205b18b66c9ff86ebe109777d71cf70109d759d9eb21ae1e8449e0e4ec",
+    "sha256": "699d93e078f75d64fb4c6ffea1b4e6c62547dad047212accfc3690af0b3c5bdc",
     "taille": 723
    },
    "Donnees/Auto.lua": {
-    "sha256": "2771d982aaf109b6c9b5177c591a135ab4f85b146216436fcc61ac9a461b4a87",
-    "taille": 2738502
+    "sha256": "623954c84f796624ff75a826e6302077a8344dcbe30e6fd8b6f1f169fede51ef",
+    "taille": 2740368
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "4fa0f179861bbe802cbcdbc948b64c3718e0dea6e10e2a228e8e5d60968c7281",
@@ -408,12 +408,12 @@
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "dd10c4342824c7f0f2993ec033f6a77ce26345fb07955fedeb66b1807f6c2ad3",
+    "sha256": "101767295341a3b9ec5ded37f9903461980688554025207dc794a6ba6fd90cd1",
     "taille": 854
    },
    "Donnees/Auto.lua": {
-    "sha256": "903e656da57871b8f94a38198340cd4080b67a7a991b7a7e0dda212cef2ff1fa",
-    "taille": 3598370
+    "sha256": "d5f1804d83d7b9dcf1055e78b0d2e36122f700ea210eeb8011a35997dbb6171e",
+    "taille": 3600868
    },
    "Donnees/O_desc1.lua": {
     "sha256": "8e9257c0cf4ecd92024bc8f007fbe06e7d47f4138df2969da20fa6c559950652",
@@ -518,12 +518,12 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "8d47211ec2eb1a535c7421b71248f70935c05560e7f8e15d09eb75dd8336334b",
+    "sha256": "327f423bf43000d9e929e3d073cf0ec4e984c0f7b267f8c1aeeb527a16a15483",
     "taille": 343
    },
    "Donnees/Auto.lua": {
-    "sha256": "4089d497a7e61f0144ae8f71bc5975b923ab6d7449ef9d89690ee2ac337229f1",
-    "taille": 2727126
+    "sha256": "7888557d930d242f400acf5b6ed43da57e29a258e85bc34860a52104d678fded",
+    "taille": 2729015
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e408453e7c6ca473e32c236afb0b9c2e680ba750695e2d9978eabc2f8f14d60e",
@@ -540,12 +540,12 @@
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "21aa8601b5ad35ca04015e1657a05fe30e8f76d780b7880ec2a8e12ae5843f94",
+    "sha256": "17442cd51da57aee5a450e818ca773303343ddd31b2948af3d34949ca8fdfc47",
     "taille": 478
    },
    "Donnees/Auto.lua": {
-    "sha256": "ceb116d28c15a706ba993ba38d5929a79cce7adee899a8f35b042ceddffcef2c",
-    "taille": 2708509
+    "sha256": "eaaca7309d15cd31d752fd905a9d24b0bea44b5da84e505e072a826e1bdf08e2",
+    "taille": 2710355
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e261894b61c198c7213cbbc1c1f8095b776faaa27e2c0298b9777da52bd0975c",
