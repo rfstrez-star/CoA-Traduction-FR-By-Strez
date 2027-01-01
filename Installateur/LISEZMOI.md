@@ -18,8 +18,14 @@ Essais (sous Windows) : `go test .` ; avec `APERCUS=dossier`, enregistre des ima
 
 ## Publier une nouvelle version du launcher
 
-1. augmenter `versionLanceur` dans `maj.go`, compiler, copier le programme dans `Telechargement/` et envoyer (premier commit) ;
-2. dans `manifest.json`, section `lanceur` : `version`, `sha256`, `taille`, et dans `url` l'identifiant du premier commit ; envoyer (second commit).
+Une seule commande, depuis le dossier du dépôt (il faut Go et git) :
+
+    python3 Installateur/publier.py --envoyer
+
+Elle augmente la version (2.0.2 → 2.0.3 ; ou `publier.py 2.1.0` pour choisir), compile le programme,
+le range dans `Telechargement/`, remplit la section `lanceur` de `manifest.json` (adresse figée sur le commit,
+empreinte, taille) et envoie le tout. Sans `--envoyer`, tout est prêt mais rien n'est envoyé.
+Les launchers installés voient la nouvelle version au démarrage suivant et se mettent à jour seuls.
 
 ## Publier une version d'un addon
 

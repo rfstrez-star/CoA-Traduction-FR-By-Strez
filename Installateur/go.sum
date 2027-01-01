@@ -1,5 +1,9 @@
+github.com/golang/image v0.25.0 h1:AubmlAw9DSTGIjO+hnBnS2aqm1rzZWy2Pwg0A/NA1vs=
+github.com/golang/image v0.25.0/go.mod h1:tCAmOEGthTtkalusGp1g3xa2gke8J6c2N565dTyl9Rs=
 github.com/golang/sys v0.0.0-20201018230417-eeed37f84f13 h1:N0T/xZbiZW0jgUXRO7KQCyN78AMfAFHePGd5j5tpV9Y=
 github.com/golang/sys v0.0.0-20201018230417-eeed37f84f13/go.mod h1:h1NjWce9XRLGQEsW7wpKNCjG9DtNlClVuFLEZdDNbEs=
+github.com/golang/text v0.23.0 h1:CsscJJQbPIC440B+9nPHgBE7ZmV0Irkd2WjIzar25Uw=
+github.com/golang/text v0.23.0/go.mod h1:/BLNzu4aZCJ1+kcD0DNRotWKage4q2rGVAg4o22unh4=
 github.com/lxn/win v0.0.0-20210218163916-a377121e959e h1:H+t6A/QJMbhCSEH5rAuRxh+CtW96g0Or0Fxa9IKr4uc=
 github.com/lxn/win v0.0.0-20210218163916-a377121e959e/go.mod h1:KxxjdtRkfNoYDCUP5ryK7XJJNTnpC8atvtmTheChOtk=
 golang.org/x/image v0.25.0 h1:Y6uW6rH1y5y/LK1J8BPWZtr6yZ7hrsy6hFrXjgsc2fQ=
