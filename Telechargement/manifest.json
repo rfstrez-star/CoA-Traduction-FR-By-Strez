@@ -2,9 +2,9 @@
  "version": "1.5.26",
  "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/6ee2ed21d20091a8643bc21a5e0383413ea12b9b/",
  "lanceur": {
-  "version": "2.0.4",
-  "url": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/485994459fc333e746bd3038cb849b9d9c680162/Telechargement/CoA_Translate_Installateur.exe",
-  "sha256": "4102b8549566421b7e15cd0465eb4c747a9fe8d6ddc1cdffd55a6135666ef289",
+  "version": "2.0.5",
+  "url": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/9bd02ce4ddd911211320340b61fb424e422f72cf/Telechargement/CoA_Translate_Installateur.exe",
+  "sha256": "f654440d77686089e116a58988ae39d63c30b60c99114df63cc8bbe613752d58",
   "taille": 8744960
  },
  "nouveautes": {
