@@ -4,7 +4,7 @@
 local _, ns = ...
 CoAFR = ns
 
-ns.VERSION = "1.5.29"
+ns.VERSION = "1.5.30"
 ns.DATE = "2027-01-01"     -- date de la derniere mise a jour (AAAA-MM-JJ)
 ns.MAX_RELEVE = 20000
 -- Taille maximale du releve d'un joueur : il doit tenir en une seule partie a envoyer
@@ -319,7 +319,7 @@ function ns.Noter(cat, cle)
   local releve = CoAFR_Releve
   if releve.total >= ns.MAX_RELEVE then return end
   local taille = tailleLigne(cat, cle)
-  if not ns.reglages.releveIllimite and (releve.taille or 0) + taille > ns.TAILLE_RELEVE then return end
+  if not (ns.reglages.releveIllimite or ns.sansLimite) and (releve.taille or 0) + taille > ns.TAILLE_RELEVE then return end
   local liste = releve.textes[cat]
   if not liste then
     liste = {}

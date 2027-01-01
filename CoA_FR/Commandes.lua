@@ -62,6 +62,12 @@ actions.fenetres = function()
     end
   end)
 end
+actions.talents = function()
+  if ns.BilanTalents then ns.BilanTalents(true) end
+end
+actions.bilan = function()
+  if ns.DireBilanTalents then ns.DireBilanTalents() end
+end
 actions.erreurs = function()
   if #ns.erreurs == 0 then dire(T("aucune erreur.")) end
   for _, e in ipairs(ns.erreurs) do dire(e) end
@@ -90,6 +96,6 @@ SlashCmdList["COAFR"] = function(msg)
   elseif verbe and avecMot[verbe:lower()] then
     avecMot[verbe:lower()](reste)
   else
-    dire("/coafr config, langue, salon, proposer, lexique <" .. T("mot") .. ">, stats, nouveautes, merci, maj, envoyer, minimap, on, off, erreurs, fenetres, releve on, releve off, vider")
+    dire("/coafr config, langue, salon, proposer, lexique <" .. T("mot") .. ">, stats, nouveautes, merci, maj, envoyer, minimap, on, off, erreurs, fenetres, talents, bilan, releve on, releve off, vider")
   end
 end

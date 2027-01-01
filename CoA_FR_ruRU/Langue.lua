@@ -163,6 +163,11 @@ L["Vous avez gagné %s point(s) de talent."] = "Вы получили очков
 L["Votre %s augmente de %s."] = "Характеристика «%s» увеличивается на %s."
 L["relevé sans limite de taille."] = "сбор без ограничения размера."
 L["relevé limité à une partie à envoyer."] = "сбор ограничен одной частью для отправки."
+L["aucun bilan des talents pour l'instant : tapez /coafr talents."] = "отчёта по талантам пока нет: введите /coafr talents."
+L["bilan des talents (version %s) :"] = "отчёт по талантам (версия %s):"
+L["%s : talents %d %% (%d lignes en anglais), sorts %d %%"] = "%s: таланты %d %% (%d строк на английском), заклинания %d %%"
+L["total : %d %% des lignes de talents traduites."] = "итого: переведено %d %% строк талантов."
+L["bilan des talents en cours (%d sorts et talents)…"] = "идёт проверка талантов (%d заклинаний и талантов)…"
 ns.mots.a = " – "
 ns.mots.recharge = " (восстановление: %s %s)"
 ns.mots.unites = { ["sec"] = "сек.", ["secs"] = "сек.", ["second"] = "сек.", ["seconds"] = "сек.", ["min"] = "мин.", ["mins"] = "мин.", ["minute"] = "мин.", ["minutes"] = "мин.", ["hour"] = "ч.", ["hours"] = "ч.", ["hr"] = "ч.", ["hrs"] = "ч.", ["day"] = "дн.", ["days"] = "дн." }

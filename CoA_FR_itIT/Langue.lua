@@ -163,6 +163,11 @@ L["Vous avez gagné %s point(s) de talent."] = "Hai ottenuto %s punto/i talento.
 L["Votre %s augmente de %s."] = "%s aumenta di %s."
 L["relevé sans limite de taille."] = "raccolta senza limite di dimensione."
 L["relevé limité à une partie à envoyer."] = "raccolta limitata a una parte da inviare."
+L["aucun bilan des talents pour l'instant : tapez /coafr talents."] = "ancora nessun resoconto dei talenti: digita /coafr talents."
+L["bilan des talents (version %s) :"] = "resoconto dei talenti (versione %s):"
+L["%s : talents %d %% (%d lignes en anglais), sorts %d %%"] = "%s: talenti %d %% (%d righe in inglese), incantesimi %d %%"
+L["total : %d %% des lignes de talents traduites."] = "totale: %d %% delle righe dei talenti tradotte."
+L["bilan des talents en cours (%d sorts et talents)…"] = "resoconto dei talenti in corso (%d incantesimi e talenti)…"
 ns.mots.a = " - "
 ns.mots.recharge = " (%s %s di ricarica)"
 ns.mots.unites = { ["sec"] = "s", ["secs"] = "s", ["second"] = "s", ["seconds"] = "s", ["min"] = "min", ["mins"] = "min", ["minute"] = "min", ["minutes"] = "min", ["hour"] = "h", ["hours"] = "h", ["hr"] = "h", ["hrs"] = "h", ["day"] = "giorno/i", ["days"] = "giorno/i" }

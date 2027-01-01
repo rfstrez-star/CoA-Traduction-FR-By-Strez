@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 1.5.30 — 01/01/2027
+
+- Nouvelle commande `/coafr talents` : lit en silence l'infobulle des sorts et talents des 21 classes (liste tirée de CoA Codex) et donne le pourcentage traduit par classe. Les lignes encore en anglais rejoignent le relevé, sans limite de taille pendant le bilan.
+- `/coafr bilan` réaffiche le dernier résultat. Le bilan se lance aussi seul une fois par version quand le relevé est actif.
+
 ## 1.5.29 — 01/01/2027
 
 - Classe Féticheur traduite dans les 6 langues : sorts, talents et passifs des trois spécialisations (Vaudou, Chasse aux ombres, Breuvages), totems, idoles, effigies, guignes, wujus, chaudron, ingrédients et breuvages.
