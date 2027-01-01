@@ -5,7 +5,7 @@
 //   GET  /admin?cle=…       page de validation (clé secrète ADMIN_CLE)
 //   POST /admin             valider / refuser / supprimer
 // API des comptes (site rfstrez-star.github.io, jeton « Authorization: Bearer … ») :
-//   POST /api/connexion  POST /api/deconnexion  GET /api/moi  POST /api/motdepasse
+//   POST /api/connexion  POST /api/deconnexion  GET /api/moi  POST /api/motdepasse  POST /api/profil
 //   GET /api/guildes (modérateur)  POST /api/guildes/action (modérateur)
 //   GET /api/comptes  POST /api/comptes (administrateur)
 
@@ -183,7 +183,7 @@ async function hacher(motdepasse, sel) {
 }
 async function sha(texte) { return hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texte))); }
 const egal = (a, b) => a.length === b.length && [...a].reduce((d, c, i) => d | (c.charCodeAt(0) ^ b.charCodeAt(i)), 0) === 0;
-const public_ = (c) => ({ id: c.id, identifiant: c.identifiant, email: c.email, role: c.role, cree: c.cree });
+const public_ = (c) => ({ id: c.id, identifiant: c.identifiant, email: c.email, pseudo: c.pseudo || "", role: c.role, cree: c.cree });
 
 async function compteDuJeton(request, env) {
   const m = (request.headers.get("authorization") || "").match(/^Bearer ([A-Za-z0-9_-]{20,})$/);
@@ -222,6 +222,13 @@ async function api(request, env, url) {
     const m = request.headers.get("authorization").slice(7);
     await env.GUILDES.prepare("DELETE FROM sessions WHERE jeton = ?").bind(await sha(m)).run();
     return json(request, { ok: true });
+  }
+  if (chemin === "/profil" && request.method === "POST") {
+    const { email, pseudo } = await corpsJson(request);
+    const e = String(email || "").trim().slice(0, 120), p = String(pseudo || "").trim().slice(0, 40);
+    if (e && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) return json(request, { erreur: "email" }, 400);
+    await env.GUILDES.prepare("UPDATE comptes SET email = ?, pseudo = ? WHERE id = ?").bind(e, p, moi.id).run();
+    return json(request, { compte: public_({ ...moi, email: e, pseudo: p }) });
   }
   if (chemin === "/motdepasse" && request.method === "POST") {
     const { ancien, nouveau } = await corpsJson(request);
