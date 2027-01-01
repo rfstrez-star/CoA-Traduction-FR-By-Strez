@@ -1,6 +1,6 @@
 {
- "version": "1.5.30",
- "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/2711559160b50a89ecf39b04c798e60536c3c82d/",
+ "version": "1.5.31",
+ "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/883b4e5b86f4b67b8ba0c220e798b321432b225a/",
  "lanceur": {
   "version": "2.0.6",
   "url": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/e7afcadf1642631a4488a90016fb98a564416ae2/Telechargement/CoA_Translate_Installateur.exe",
@@ -8,17 +8,17 @@
   "taille": 8798720
  },
  "nouveautes": {
-  "frFR": "1.5.30 : nouvelle commande /coafr talents : bilan de traduction des sorts et talents des 21 classes, avec le pourcentage par classe ; les lignes encore en anglais rejoignent votre relevé. /coafr bilan réaffiche le dernier résultat.",
-  "deDE": "1.5.30: Neuer Befehl /coafr talents: Übersetzungsbilanz der Zauber und Talente aller 21 Klassen mit Prozentsatz pro Klasse; noch englische Zeilen kommen in deine Erfassung. /coafr bilan zeigt das letzte Ergebnis erneut.",
-  "esES": "1.5.30: nuevo comando /coafr talents: balance de traducción de los hechizos y talentos de las 21 clases, con el porcentaje por clase; las líneas aún en inglés pasan a tu registro. /coafr bilan vuelve a mostrar el último resultado.",
-  "ruRU": "1.5.30: новая команда /coafr talents: отчёт о переводе заклинаний и талантов всех 21 класса с процентом по каждому классу; строки на английском попадают в ваш сбор. /coafr bilan снова покажет последний результат.",
-  "itIT": "1.5.30: nuovo comando /coafr talents: resoconto della traduzione di incantesimi e talenti delle 21 classi, con la percentuale per classe; le righe ancora in inglese finiscono nella tua raccolta. /coafr bilan mostra di nuovo l'ultimo risultato.",
-  "ptBR": "1.5.30: novo comando /coafr talents: balanço da tradução dos feitiços e talentos das 21 classes, com a porcentagem por classe; as linhas ainda em inglês vão para a sua coleta. /coafr bilan mostra de novo o último resultado."
+  "frFR": "1.5.31 : nouveau Maître des runes traduit (gravures d'arme, tatouages runiques, sceaux palmaires, harmonisations) avec sa quête de départ, plus les derniers talents signalés par le bilan (Faucheur, Bricoleur…) et des pages d'aide (Hurlevent, couture, familiers, Tiraxis) : 330 textes. Bilan des talents : 99,4 % traduits.",
+  "deDE": "1.5.31: Neuer Runenmeister übersetzt (Waffengravuren, Runentätowierungen, Handflächensiegel, Einstimmungen) mit seiner Startquest, dazu die letzten von der Bilanz gemeldeten Talente (Schnitter, Tüftler…) und Hilfeseiten (Sturmwind, Schneiderei, Begleiter, Tiraxis): 330 Texte. Talentbilanz: 99,4 % übersetzt.",
+  "esES": "1.5.31: nuevo Maestro de runas traducido (grabados de arma, tatuajes rúnicos, sellos de palma, armonizaciones) con su misión inicial, más los últimos talentos señalados por el balance (Segador, Manitas…) y páginas de ayuda (Ventormenta, sastrería, mascotas, Tiraxis): 330 textos. Balance de talentos: 99,4 % traducido.",
+  "ruRU": "1.5.31: переведен обновленный Мастер рун (гравировки оружия, рунические татуировки, печати на ладони, настройки) с его начальным заданием, а также последние таланты из отчета (Жнец, Механик…) и страницы справки (Штормград, портняжное дело, питомцы, Тираксис): 330 текстов. Отчет по талантам: переведено 99,4 %.",
+  "itIT": "1.5.31: nuovo Maestro delle Rune tradotto (incisioni d'arma, tatuaggi runici, sigilli palmari, sintonie) con la sua missione iniziale, più gli ultimi talenti segnalati dal resoconto (Mietitore, Inventore…) e pagine di aiuto (Roccavento, sartoria, famigli, Tiraxis): 330 testi. Resoconto dei talenti: 99,4 % tradotto.",
+  "ptBR": "1.5.31: novo Mestre das Runas traduzido (gravuras de arma, tatuagens rúnicas, selos da palma, sintonizações) com sua missão inicial, além dos últimos talentos apontados pelo balanço (Ceifador, Faz-Tudo…) e páginas de ajuda (Ventobravo, alfaiataria, ajudantes, Tiraxis): 330 textos. Balanço de talentos: 99,4 % traduzido."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "a7fca53cf8a4709f5403ce3ddb99f26f07e9ed2a6f46420672dc5a80e94b1a0f",
+    "sha256": "8ff7f2193bc7b10dd37fb4b6249c720ab1ea14026a9b6aaf8b333d21aca229a7",
     "taille": 1043
    },
    "Commandes.lua": {
@@ -38,8 +38,8 @@
     "taille": 10052
    },
    "Donnees/Auto.lua": {
-    "sha256": "6710014223df185a65fcbf9c65c6928253285c08e9ac346fd2ecae6b3da11942",
-    "taille": 2958721
+    "sha256": "30dc7f70cef0c4dc4265a148154adbd16b60acae88014b0c11a004090753bfe5",
+    "taille": 3036464
    },
    "Donnees/O_desc1.lua": {
     "sha256": "7904af0c4281856c054daa07bd80d416d78759c88749fc49fde358da69e442bd",
@@ -206,11 +206,11 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "58fe5f7bd30aa0a7795542c17a4407e0ec4b59a60556f945f527b07609dde5eb",
-    "taille": 53010
+    "sha256": "f1d8135dd07267634320d24d3a6cf5c4c83dcfe2a192d30eb69e5e82c5f102c2",
+    "taille": 55225
    },
    "Noyau.lua": {
-    "sha256": "22d0dec96d3f5e595ecd6d2f57c18a712dcace0524fec46d6b5f54407cca484e",
+    "sha256": "bcfe3759e39978cf2ab9f1b6746807d4cb3084f788ee2c2469da3dacfb69dd68",
     "taille": 24571
    },
    "Onglets.lua": {
@@ -236,12 +236,12 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "d0d30a2f41329e0b42e338e1cf4849c176b83754d612caa7e6d7fd1143db9285",
+    "sha256": "b1036a7715f624213242c3ada29700339c276903e74b9b3e2b5086eff62c097c",
     "taille": 731
    },
    "Donnees/Auto.lua": {
-    "sha256": "375ba07048b0952de8295c01425093f4c621a94e3e6c4d0fa75932933e4e08f5",
-    "taille": 2864727
+    "sha256": "af4c7e070eeeb2e63a151fdc372c55c04d417ad33ed477beb1647bbb85ad84c0",
+    "taille": 2939177
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "c35aafbc892b7647aee1be8c091cf91be9767c51ad7e0140cb1c83099dfe929f",
@@ -326,12 +326,12 @@
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "97cea665d14a15cc5687f53972240ff0e7077ef1af6342f0d5322321240aec95",
+    "sha256": "93bdd8529f812e0eb2f6679f2e3deb023d95d7a90f9b73399cdbf21e38702b2a",
     "taille": 723
    },
    "Donnees/Auto.lua": {
-    "sha256": "3c2dfa328ea8e91cec6e8b1ade37489b35661ac10a1583083d75efb4dd3179c8",
-    "taille": 2839785
+    "sha256": "0649ed979e93cf8d2ed88c4f0ab541952855a231b010c1794dba1a5ec5193f8b",
+    "taille": 2914379
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "4fa0f179861bbe802cbcdbc948b64c3718e0dea6e10e2a228e8e5d60968c7281",
@@ -416,12 +416,12 @@
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "2cf5c93da44d86e9a88cdda044e68eac1e781ae62bda41ec39ec16fe6c2de8b0",
+    "sha256": "57d60a919e40cfd6a3d167e8475adf3653f89a04877d3989310a7e30b0ed19fc",
     "taille": 854
    },
    "Donnees/Auto.lua": {
-    "sha256": "689071be139b7781e578519476d0d2c0aac43202384778e586976b86513ba491",
-    "taille": 3730348
+    "sha256": "20fea2e83baaf11b8656f7f5f63a4a79c8de859760709121dc2058c634ec6be3",
+    "taille": 3825918
    },
    "Donnees/O_desc1.lua": {
     "sha256": "8e9257c0cf4ecd92024bc8f007fbe06e7d47f4138df2969da20fa6c559950652",
@@ -526,12 +526,12 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "6606cc2f2f2386babafa5805e8682fc2b323139126ce7aa71c8a7f3a8d6f426c",
+    "sha256": "db012124a9306eee74a2f1f9093aef2790ab61b11c8bade834a1480873fac139",
     "taille": 343
    },
    "Donnees/Auto.lua": {
-    "sha256": "dbb8001b35593833a5d15f99594f97987df1ae8db81d03d7ab4e21f2031bfd53",
-    "taille": 2827696
+    "sha256": "3988e59d3386a38136dc008837dd45a7051c3784f1099148b9dd72246861491d",
+    "taille": 2901848
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e408453e7c6ca473e32c236afb0b9c2e680ba750695e2d9978eabc2f8f14d60e",
@@ -548,12 +548,12 @@
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "5da464c85a124fdaf24ed15e473a76c01e50a91ec948ab3f618f24081202a6f2",
+    "sha256": "f4fbf7a7e398b5ceda861590498c9d41e296e0dd4c595e1179b24dad294f3e58",
     "taille": 478
    },
    "Donnees/Auto.lua": {
-    "sha256": "c18f9450a237bed60b1179b63cf2e7b3662109dcfd4cf2f2ac0bdc438a27d2c2",
-    "taille": 2808121
+    "sha256": "54ef356118d63426e6216e48b555f7477747ec8c6f6a113b69af09f42b785813",
+    "taille": 2881409
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e261894b61c198c7213cbbc1c1f8095b776faaa27e2c0298b9777da52bd0975c",
