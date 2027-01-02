@@ -1,6 +1,6 @@
 {
- "version": "1.5.34",
- "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/b4f21d23f18cf119cb84614fbdbdffc119fc1232/",
+ "version": "1.5.35",
+ "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/86d3ff2ec47d6d3ae3cb71dc147e276ca92968c3/",
  "lanceur": {
   "version": "2.0.6",
   "url": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/e7afcadf1642631a4488a90016fb98a564416ae2/Telechargement/CoA_Translate_Installateur.exe",
@@ -8,22 +8,22 @@
   "taille": 8798720
  },
  "nouveautes": {
-  "frFR": "1.5.34 : 151 textes : nombreux objets à suffixe (… de puissance des sorts, de sorts rapides, de précision arcanique…), familiers du nécromancien (gargouille, zombies), enchantements, recettes de couture, effets de sorts et quêtes de bas niveau.",
-  "deDE": "1.5.34: 151 Texte: viele Gegenstände mit Suffix (… der Zaubermacht, der schnellen Zauber, der arkanen Präzision…), Diener des Nekromanten (Gargoyle, Zombies), Verzauberungen, Schneiderrezepte, Zaubereffekte und Quests niedriger Stufe.",
-  "esES": "1.5.34: 151 textos: muchos objetos con sufijo (… de poder con hechizos, de hechizos veloces, de precisión Arcana…), esbirros del nigromante (gárgola, zombis), encantamientos, recetas de sastrería, efectos de hechizos y misiones de nivel bajo.",
-  "ruRU": "1.5.34: 151 текст: много предметов с суффиксами (… силы заклинаний, быстрых заклинаний, тайной точности…), прислужники некроманта (горгулья, зомби), чары, рецепты портного, эффекты заклинаний и задания низкого уровня.",
-  "itIT": "1.5.34: 151 testi: molti oggetti con suffisso (… del Potere Magico, degli Incantesimi Rapidi, della Precisione Arcana…), servitori del Negromante (gargoyle, zombi), incantamenti, ricette di sartoria, effetti degli incantesimi e missioni di basso livello.",
-  "ptBR": "1.5.34: 151 textos: muitos itens com sufixo (… do Poder Mágico, dos Feitiços Velozes, da Precisão Arcana…), lacaios do Necromante (gárgula, zumbis), encantamentos, receitas de alfaiataria, efeitos de feitiços e missões de nível baixo."
+  "frFR": "1.5.35 : le Cultiste est enfin traduit dans les 6 langues (talents, passifs, Présences, Tentacules, Démence, arbres Corruption, Cuirassé, Lame divine, Hérétique, 75 hauts faits), restés en anglais par erreur depuis la 1.3.5. Nouveau : en ouvrant une fenêtre (arbre de talents…), l'addon lit en silence les infobulles de ses boutons et note ce qui manque dans le relevé, sans avoir à tout survoler. /coafr recolte pour relancer, /coafr recolte off pour couper.",
+  "deDE": "1.5.35: Der Kultist ist endlich übersetzt (Talente, Passive, Präsenzen, Tentakel, Irrsinn, 75 Erfolge). Neu: Beim Öffnen eines Fensters (Talentbaum…) liest das Addon still die Tooltips seiner Schaltflächen und notiert, was fehlt. /coafr recolte zum Wiederholen, /coafr recolte off zum Abschalten.",
+  "esES": "1.5.35: ¡el Cultista por fin está traducido (talentos, pasivos, Presencias, Tentáculos, Demencia, 75 logros)! Nuevo: al abrir una ventana (árbol de talentos…), el addon lee en silencio las descripciones de sus botones y anota lo que falta. /coafr recolte para repetir, /coafr recolte off para desactivarlo.",
+  "ruRU": "1.5.35: Культист наконец переведен (таланты, пассивные способности, Присутствия, Щупальца, Безумие, 75 достижений). Новое: при открытии окна (дерево талантов…) аддон незаметно читает подсказки его кнопок и записывает недостающее. /coafr recolte – повторить, /coafr recolte off – отключить.",
+  "itIT": "1.5.35: il Cultista è finalmente tradotto (talenti, passivi, Presenze, Tentacoli, Demenza, 75 imprese)! Novità: aprendo una finestra (albero dei talenti…), l'addon legge in silenzio i tooltip dei suoi pulsanti e annota ciò che manca. /coafr recolte per ripetere, /coafr recolte off per disattivarla.",
+  "ptBR": "1.5.35: o Cultista finalmente está traduzido (talentos, passivas, Presenças, Tentáculos, Insanidade, 75 conquistas)! Novo: ao abrir uma janela (árvore de talentos…), o addon lê em silêncio as dicas dos botões e anota o que falta. /coafr recolte para repetir, /coafr recolte off para desativar."
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "82c031b34ef9691890d920b152d65dd72611c4ab2fddbc7cae6ad0efacd4c9e6",
-    "taille": 1043
+    "sha256": "c77580600b9a143d2588e7ae3514539ab058e436e13bd098260ee7d017171b05",
+    "taille": 1055
    },
    "Commandes.lua": {
-    "sha256": "1c0a2faf46f69811f92c6fe6d2ae27b374a8a16747c6403b9950d3f2ba01aae4",
-    "taille": 3808
+    "sha256": "a7a0745f2ef9787c6c63b3a91c1a8099bbf47390652463231d1f1a7e332d5959",
+    "taille": 4184
    },
    "Config.lua": {
     "sha256": "aa31f834505836d9139e1ae7ef26c2aa3e66ade26d47ee6a4ef42bf7aac75473",
@@ -38,8 +38,8 @@
     "taille": 10052
    },
    "Donnees/Auto.lua": {
-    "sha256": "83848101254ed4e219cc74b187276436b2791669b731adf00f067befe1b2895e",
-    "taille": 3136920
+    "sha256": "66cae4e88f6377abd3fbd36676b10d23be135e72827bbdf92f2cd02daf2f5507",
+    "taille": 3187668
    },
    "Donnees/O_desc1.lua": {
     "sha256": "7904af0c4281856c054daa07bd80d416d78759c88749fc49fde358da69e442bd",
@@ -154,8 +154,8 @@
     "taille": 12374
    },
    "Interface.lua": {
-    "sha256": "cfbd175c0f8a33e7da16404bed025363c0d738372241bb36287578689b8ac54b",
-    "taille": 18190
+    "sha256": "e19c599168f23802066a2450de7fbfcb4a19c024a5c39fc9756a7a0905beb77e",
+    "taille": 18292
    },
    "Media/buffs.tga": {
     "sha256": "4f2d74318eaadbf64e040b61076b2f2cd696267f8875ac895dbd1db27a1e260c",
@@ -206,11 +206,11 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "4058b42e499a752a398f15c854fd5ab2912e582d9dbdd09ebb13207d6c63373b",
-    "taille": 59971
+    "sha256": "705c0da2ac8e64aaf90ee28074aa5369147899dcfdcd044eb2d635b629682b7c",
+    "taille": 62203
    },
    "Noyau.lua": {
-    "sha256": "1720bfdeb65362a10e745f84dc1011874ef4a74f26b23ed97466f1d03c22314a",
+    "sha256": "f7b108396dbba29d84d282b305d2b5d2a153dc793dd1b3e281c3b1baf6020778",
     "taille": 24571
    },
    "Onglets.lua": {
@@ -225,6 +225,10 @@
     "sha256": "984bc50ce64d627def8230b4967e3f3543f32081a9c8588963675cef2eefb71e",
     "taille": 6892
    },
+   "Recolte.lua": {
+    "sha256": "ca7a7f230f68fe2367db89c91d28e9bccbe0f0a2abeeed876d936710e4884ac8",
+    "taille": 4777
+   },
    "Strez.lua": {
     "sha256": "d6391cca940a6f45396e2ac48e8212ca0d2dd5423d73fc8fef0a6d9f47a20797",
     "taille": 3277
@@ -236,12 +240,12 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "f03cac3c758eaf82e6fb5c4d1eb7e823adbaa01c127afeae83b0466ece7a0565",
+    "sha256": "9de2227346e1c60cf6e8df6f1a15f796d61039a9e86c20ca71ff35d8e88bad10",
     "taille": 731
    },
    "Donnees/Auto.lua": {
-    "sha256": "fc0150cd320f560bd54e6818509e553e914eb8844e01e116fb359db59fd03c7e",
-    "taille": 3035070
+    "sha256": "ebf459995fded102bb2657135d39afa9d850e31cae16f5328909727593abc437",
+    "taille": 3135149
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "c35aafbc892b7647aee1be8c091cf91be9767c51ad7e0140cb1c83099dfe929f",
@@ -320,18 +324,18 @@
     "taille": 841062
    },
    "Langue.lua": {
-    "sha256": "6eaddf474bc32568039af1e07b1fac87629b8e7a466213175f6dbb4a6d388f44",
-    "taille": 150426
+    "sha256": "b232b486df35009fdf0f54fb8957320e79be5ab3c2f879ef5d61628f0b521902",
+    "taille": 150854
    }
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "a3b611d5a31b1693945a7dca720dd8607be1a624fe6c5e309fb6a316c021b388",
+    "sha256": "995e9c4bef08927e86abb8b6a1b5efe239fdd6b54a09a9e2109cfae8dbada1b3",
     "taille": 723
    },
    "Donnees/Auto.lua": {
-    "sha256": "d431c69cc8e9ae7c918523c9944a3f32ce60b92e86b2ba0552c48a2f73e4a354",
-    "taille": 3009985
+    "sha256": "0daf8861fa33fa61f857af71f8efdd282f0b0e14b3809cd3ecfc6b63f9b2cacc",
+    "taille": 3109023
    },
    "Donnees/O_dialogue1.lua": {
     "sha256": "4fa0f179861bbe802cbcdbc948b64c3718e0dea6e10e2a228e8e5d60968c7281",
@@ -410,18 +414,18 @@
     "taille": 839515
    },
    "Langue.lua": {
-    "sha256": "8f1fbcdbc5136f27494129b067e760a76179d392efac52425dbc013d1f32c57a",
-    "taille": 141998
+    "sha256": "7262ee77c4ba90ab8f6bd8fc8872523527017ea04d3a6eebf65359214f4793fc",
+    "taille": 142469
    }
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "6743b70f0ce1c03ee9606fc984742c9771c2d9b2b83a2f2f09a511c9723413a1",
+    "sha256": "682b46b99a4fc09441a8c855c291edeeb4b9143798e405928cb5c2eb7fb87960",
     "taille": 854
    },
    "Donnees/Auto.lua": {
-    "sha256": "9725c4acc0022ab80b2a3ee4a679754d3c2dc956456e2911ede554a74781c133",
-    "taille": 3950790
+    "sha256": "2b65d5f18f7a45a5c99202b9231ec4f2a866e94efa2c3279fd9a587785a7cbd4",
+    "taille": 4082551
    },
    "Donnees/O_desc1.lua": {
     "sha256": "8e9257c0cf4ecd92024bc8f007fbe06e7d47f4138df2969da20fa6c559950652",
@@ -512,8 +516,8 @@
     "taille": 1155285
    },
    "Langue.lua": {
-    "sha256": "bf3f29126a1bb97e4087a72fc416d528503cad8e49ab448b324cf19435b6542a",
-    "taille": 197140
+    "sha256": "a26557604f3e2eabde6758e3fff9563ae4d89d0ad637a1cac174d400e4c7ee7a",
+    "taille": 197636
    },
    "Polices/DejaVuSansCondensed.ttf": {
     "sha256": "8b4d7f13947aa922594024f078cc9e89e8aa1ae6172150cbfe83f234be4f8985",
@@ -526,12 +530,12 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "903dfdaedcba9a4ebfac698d93c7d542026db81e2795cbab6f398d16f7106acc",
+    "sha256": "6f43070f6e11b3f13060f3304675a5fa3018b841d6d637b717aa7d9702273093",
     "taille": 343
    },
    "Donnees/Auto.lua": {
-    "sha256": "21fed3455d556e008c1935072042f91ad4d555b8e14a1979e2c40f1ede1acb49",
-    "taille": 2996876
+    "sha256": "e08146295ac30915974bc54f2999374699c58fd59ce280f42211c5fec4aeabce",
+    "taille": 3094470
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e408453e7c6ca473e32c236afb0b9c2e680ba750695e2d9978eabc2f8f14d60e",
@@ -542,18 +546,18 @@
     "taille": 833626
    },
    "Langue.lua": {
-    "sha256": "b6ea308409fa40f49a3d0a4d14fc6e5c89d3b7382483cc1ce76b61d5c74427d4",
-    "taille": 143180
+    "sha256": "79f9ba95d425d37e7ddc340e81c8763f82cf3e02d56a71a47a841a9fc3e8f48a",
+    "taille": 143627
    }
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "869acf9c06e61f1489e847e02413d0944136db94a13a382a08401be622640dfc",
+    "sha256": "117fa86745a7cc12b08e354d4c301a62f262d92b83c55c99bb4038f4af34e8ac",
     "taille": 478
    },
    "Donnees/Auto.lua": {
-    "sha256": "3d9eca23ed79776a6897fe3bf9c92e653c33251909a4bf2f5c59ff8926234379",
-    "taille": 2975810
+    "sha256": "8d4ae23234f39060dc44ffb5f30eb944c5467127eba4b92cc39b1d29dee39ee3",
+    "taille": 3073150
    },
    "Donnees/O_interface1.lua": {
     "sha256": "e261894b61c198c7213cbbc1c1f8095b776faaa27e2c0298b9777da52bd0975c",
@@ -588,8 +592,8 @@
     "taille": 815304
    },
    "Langue.lua": {
-    "sha256": "8f80f38667ce67b39f6cd3df810140ad6b4f7c2d27d5b7f90f584a5e37fefa06",
-    "taille": 143159
+    "sha256": "1927978f710eb87be5d27393446b4a5820192cbec0f9a394db4feb58cdfbc93a",
+    "taille": 143598
    }
   }
  },
