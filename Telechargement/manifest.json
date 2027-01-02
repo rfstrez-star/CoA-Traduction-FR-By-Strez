@@ -1,6 +1,6 @@
 {
- "version": "1.5.36",
- "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/9955ab6aded56688633833edbce774b9b27cd6a4/",
+ "version": "2.0.0",
+ "base": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/c0f74fa67f76289f347c4fd8c0106ae57aa3ba0c/",
  "lanceur": {
   "version": "2.0.6",
   "url": "https://raw.githubusercontent.com/rfstrez-star/CoA-Traduction-FR-By-Strez/e7afcadf1642631a4488a90016fb98a564416ae2/Telechargement/CoA_Translate_Installateur.exe",
@@ -8,18 +8,18 @@
   "taille": 8798720
  },
  "nouveautes": {
-  "frFR": "1.5.36 : 11 derniers textes anglais figés par erreur traduits (Défias et Marche de l'Ouest, Étoiles éparses…). Garde-fou ajouté : une phrase anglaise ne peut plus être enregistrée « à laisser en anglais ».",
-  "deDE": "1.5.36: 11 letzte irrtümlich auf Englisch belassene Texte übersetzt (Defias, Westfall, Verstreute Sterne…).",
-  "esES": "1.5.36: traducidos los 11 últimos textos dejados en inglés por error (Defias, Páramos de Poniente, Estrellas dispersas…).",
-  "ruRU": "1.5.36: переведены 11 последних текстов, по ошибке оставленных на английском (Братство Справедливости, Западный Край, Рассеянные звезды…).",
-  "itIT": "1.5.36: tradotti gli ultimi 11 testi lasciati in inglese per errore (Defias, Marche Occidentali, Stelle Sparse…).",
-  "ptBR": "1.5.36: traduzidos os últimos 11 textos deixados em inglês por engano (Defias, Cerro Oeste, Estrelas Dispersas…)."
+  "frFR": "2.0.0 : CoA Translate passe en V2 ! Depuis la 1.0 : 6 langues (français, allemand, espagnol, russe, italien, portugais), les 21 classes de CoA traduites (sorts, talents, passifs), les panneaux Voie de la Descension et Épreuves, les noms des PNJ, le courrier, le calendrier, le relevé à envoyer en un clic, la récolte automatique des infobulles et l'installateur qui met tout à jour. Merci à tous ceux qui envoient leur relevé !",
+  "deDE": "2.0.0: CoA Translate ist jetzt V2! Seit 1.0: 6 Sprachen, alle 21 Klassen von CoA übersetzt (Zauber, Talente, Passive), die Fenster Weg der Descension und Prüfungen, NPC-Namen, Post, Kalender, Erfassung per Klick senden, automatische Tooltip-Ernte und ein Installationsprogramm, das alles aktualisiert. Danke an alle, die ihre Erfassung schicken!",
+  "esES": "2.0.0: ¡CoA Translate pasa a la V2! Desde la 1.0: 6 idiomas, las 21 clases de CoA traducidas (hechizos, talentos, pasivos), los paneles Camino de la Descensión y Pruebas, nombres de PNJ, correo, calendario, registro enviado con un clic, recolección automática de descripciones y un instalador que lo actualiza todo. ¡Gracias a todos los que envían su registro!",
+  "ruRU": "2.0.0: CoA Translate переходит на V2! С версии 1.0: 6 языков, все 21 класс CoA переведены (заклинания, таланты, пассивные способности), окна «Путь Десценсии» и «Испытания», имена НИП, почта, календарь, отправка записи в один клик, автоматический сбор подсказок и установщик, который все обновляет. Спасибо всем, кто присылает свои записи!",
+  "itIT": "2.0.0: CoA Translate passa alla V2! Dalla 1.0: 6 lingue, tutte le 21 classi di CoA tradotte (incantesimi, talenti, passivi), i pannelli Cammino della Descensione e Prove, nomi dei PNG, posta, calendario, rilevamento inviato con un clic, raccolta automatica dei tooltip e un installatore che aggiorna tutto. Grazie a tutti quelli che inviano il loro rilevamento!",
+  "ptBR": "2.0.0: o CoA Translate chega à V2! Desde a 1.0: 6 idiomas, todas as 21 classes de CoA traduzidas (feitiços, talentos, passivas), os painéis Caminho da Descensão e Provações, nomes de PNJs, correio, calendário, registro enviado com um clique, coleta automática de dicas e um instalador que atualiza tudo. Obrigado a todos que enviam o seu registro!"
  },
  "dossiers": {
   "CoA_FR": {
    "CoA_FR.toc": {
-    "sha256": "92ff1dd98d5e4f3e5339e0a2112e189dcc71144c986b11871ffa476d0e1ce68c",
-    "taille": 1055
+    "sha256": "f6fdee65ca2283149eb79a4299967f9a6f1fc69cee420168141b13a97117bab6",
+    "taille": 1054
    },
    "Commandes.lua": {
     "sha256": "a7a0745f2ef9787c6c63b3a91c1a8099bbf47390652463231d1f1a7e332d5959",
@@ -206,12 +206,12 @@
     "taille": 3456
    },
    "Nouveautes.lua": {
-    "sha256": "cafb6e6387b61a3512596ee18f1478e746d916c3c053263772defc99ecadafc1",
-    "taille": 63184
+    "sha256": "e699be89f2ce7e03ad324ac88e709e2cdb58f7ab46e9e1ae793d6b733909ab93",
+    "taille": 65679
    },
    "Noyau.lua": {
-    "sha256": "1228bc32fd0168420517dd11409109bc23a986e9dbbe26ce31e225c5a5fbed2e",
-    "taille": 24571
+    "sha256": "ee5adc11f0376b5a3bdf257b0d840a5568ae146ae1088a8abbdb3c2c817fcc7b",
+    "taille": 24570
    },
    "Onglets.lua": {
     "sha256": "341416d26b778cb028186f534a5ee501bef302ac08f0ebb555279e3504cf636a",
@@ -240,8 +240,8 @@
   },
   "CoA_FR_deDE": {
    "CoA_FR_deDE.toc": {
-    "sha256": "d56e16b36148b5608e176f52c5e2eca64103270118e3bce146c2dcb8279a4bbf",
-    "taille": 731
+    "sha256": "cbbd9bee0490cb8d1cf296f8ee4238c4fd7f4b3395e6906414532296827e60bc",
+    "taille": 730
    },
    "Donnees/Auto.lua": {
     "sha256": "2fce22c76b84fa27415c2f5dabcc9836b46a9dea2cad8644b41d7eb69277755c",
@@ -330,8 +330,8 @@
   },
   "CoA_FR_esES": {
    "CoA_FR_esES.toc": {
-    "sha256": "20b29660ad4e1a0dd6e6c9ddcdc80aac734c9b64af7e467f4c0fcf6578296386",
-    "taille": 723
+    "sha256": "54c04704f9e86f8fbcbc9d7638d680ded5441c6dd999a6cb4546ee5a82be9a9e",
+    "taille": 722
    },
    "Donnees/Auto.lua": {
     "sha256": "fc1ae2bb74d6b754dbadf2692016a4b6020583f19f4e3e3da7d92e4436ec68c6",
@@ -420,8 +420,8 @@
   },
   "CoA_FR_ruRU": {
    "CoA_FR_ruRU.toc": {
-    "sha256": "ab75c949b710cfca3468d2bfec6470f87a3c1a6ffa72f471ec39e52b787b49a6",
-    "taille": 854
+    "sha256": "dbd066d9fbc5a83fc946aa5fed9a343ecee245a1bce13156c6e256856ab8e230",
+    "taille": 853
    },
    "Donnees/Auto.lua": {
     "sha256": "53b76782eef1ea585e3f718a26cf1b96c752ba0c0ece6e0862b383e20546a4ed",
@@ -530,8 +530,8 @@
   },
   "CoA_FR_itIT": {
    "CoA_FR_itIT.toc": {
-    "sha256": "1d8e8114027e1f57f54a46e9b494f2321551a555aa8ff784e57f917711f9f13c",
-    "taille": 343
+    "sha256": "73600a657e94cc452f18a6928e1fd5b5db931b02db326e6d4066b23cf872b87a",
+    "taille": 342
    },
    "Donnees/Auto.lua": {
     "sha256": "624de2addeb691146c4ae3521b4df97d8480e198dde8bf301f0bed1ca1e649d4",
@@ -552,8 +552,8 @@
   },
   "CoA_FR_ptBR": {
    "CoA_FR_ptBR.toc": {
-    "sha256": "f66f55deb322df3b0dad1127617e2c39564e427f96ae77859f738b49187be358",
-    "taille": 478
+    "sha256": "63bf0510405d89575ca3ff834910f3bf0d6ec56684ee39cb982c9e943f8f811b",
+    "taille": 477
    },
    "Donnees/Auto.lua": {
     "sha256": "a9d8c12e77d9d0080d970308b1494b3560636e213e7f0b4e5286c7f2d7fcbfb6",
