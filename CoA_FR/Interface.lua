@@ -205,7 +205,8 @@ local function infobulle(bulle)
   if proprio and proprio ~= UIParent then
     local sorte = ns.SorteDeCadre(proprio)
     local nom = proprio:GetName()
-    muet = sorte ~= "normal" or nom == nil
+    -- Pendant la recolte, le bouton vient d'une fenetre du jeu deja verifiee.
+    muet = sorte ~= "normal" or (nom == nil and not ns.enRecolte)
   end
   ns.muet = muet
   ns.LignesInfobulle(bulle, "interface", "interface")

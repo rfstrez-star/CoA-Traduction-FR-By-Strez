@@ -62,6 +62,12 @@ actions.fenetres = function()
     end
   end)
 end
+actions.recolte = function()
+  if not ns.reglages.releve then dire(T("le relevé est coupé : /coafr releve on")) return end
+  ns.Recolter(true)
+end
+actions["recolte off"] = function() ns.reglages.recolteAuto = false; dire(T("récolte automatique coupée.")) end
+actions["recolte on"] = function() ns.reglages.recolteAuto = true; dire(T("récolte automatique activée.")) end
 actions.talents = function()
   if ns.BilanTalents then ns.BilanTalents(true) end
 end

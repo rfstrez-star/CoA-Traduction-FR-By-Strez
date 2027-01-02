@@ -2,6 +2,7 @@
 local _, ns = ...
 ns.NOUVEAUTES = {
   frFR = {
+    "1.5.35 : le Cultiste est enfin traduit dans les 6 langues (talents, passifs, Présences, Tentacules, Démence, arbres Corruption, Cuirassé, Lame divine, Hérétique, 75 hauts faits), restés en anglais par erreur depuis la 1.3.5. Nouveau : en ouvrant une fenêtre (arbre de talents…), l'addon lit en silence les infobulles de ses boutons et note ce qui manque dans le relevé, sans avoir à tout survoler. /coafr recolte pour relancer, /coafr recolte off pour couper.",
     "1.5.34 : 151 textes : nombreux objets à suffixe (… de puissance des sorts, de sorts rapides, de précision arcanique…), familiers du nécromancien (gargouille, zombies), enchantements, recettes de couture, effets de sorts et quêtes de bas niveau.",
     "1.5.33 : suite de l'histoire de Stromgarde traduite : la chute de Stromgarde, la traque de Zengu et de Trol'kalar, la reine Sybell, le régent Vaillehuche et la lettre pour Hurlevent : 157 textes.",
     "1.5.32 : suite du nouveau Maître des runes : ses trois spécialisations (Gravure, Glyphique, Lame de faille) avec tous leurs talents, glyphes surchargés, Zénith, Bouclier de granit, Transcription… et la quête des trolls de l'île de l'Écho : 199 textes.",
@@ -70,6 +71,7 @@ ns.NOUVEAUTES = {
     "Statistiques par catégorie : /coafr stats.",
   },
   deDE = {
+    "1.5.35: Der Kultist ist endlich übersetzt (Talente, Passive, Präsenzen, Tentakel, Irrsinn, 75 Erfolge). Neu: Beim Öffnen eines Fensters (Talentbaum…) liest das Addon still die Tooltips seiner Schaltflächen und notiert, was fehlt. /coafr recolte zum Wiederholen, /coafr recolte off zum Abschalten.",
     "1.5.34: 151 Texte: viele Gegenstände mit Suffix (… der Zaubermacht, der schnellen Zauber, der arkanen Präzision…), Diener des Nekromanten (Gargoyle, Zombies), Verzauberungen, Schneiderrezepte, Zaubereffekte und Quests niedriger Stufe.",
     "1.5.33: Fortsetzung der Geschichte von Stromgarde übersetzt: der Fall Stromgardes, die Jagd nach Zengu und Trol'kalar, Königin Sybell, Regent Heldenruf und der Brief nach Sturmwind: 157 Texte.",
     "1.5.32: Fortsetzung des neuen Runenmeisters: seine drei Spezialisierungen (Gravur, Glyphisch, Rissklinge) mit allen Talenten, überladene Glyphen, Zenit, Granitschild, Transkription… und die Quest der Trolle der Echoinseln: 199 Texte.",
@@ -133,6 +135,7 @@ ns.NOUVEAUTES = {
     "Statistik nach Kategorien: /coafr stats.",
   },
   esES = {
+    "1.5.35: ¡el Cultista por fin está traducido (talentos, pasivos, Presencias, Tentáculos, Demencia, 75 logros)! Nuevo: al abrir una ventana (árbol de talentos…), el addon lee en silencio las descripciones de sus botones y anota lo que falta. /coafr recolte para repetir, /coafr recolte off para desactivarlo.",
     "1.5.34: 151 textos: muchos objetos con sufijo (… de poder con hechizos, de hechizos veloces, de precisión Arcana…), esbirros del nigromante (gárgola, zombis), encantamientos, recetas de sastrería, efectos de hechizos y misiones de nivel bajo.",
     "1.5.33: traducida la continuación de la historia de Stromgarde: la caída de Stromgarde, la persecución de Zengu y Trol'kalar, la reina Sybell, el regente Valeroso y la carta para Ventormenta: 157 textos.",
     "1.5.32: continuación del nuevo Maestro de runas: sus tres especializaciones (Grabado, Glífico, Hojafalla) con todos sus talentos, glifos sobrecargados, Cénit, Escudo de granito, Transcripción… y la misión de los trols de las Islas del Eco: 199 textos.",
@@ -195,6 +198,7 @@ ns.NOUVEAUTES = {
     "Estadísticas por categoría: /coafr stats.",
   },
   ruRU = {
+    "1.5.35: Культист наконец переведен (таланты, пассивные способности, Присутствия, Щупальца, Безумие, 75 достижений). Новое: при открытии окна (дерево талантов…) аддон незаметно читает подсказки его кнопок и записывает недостающее. /coafr recolte – повторить, /coafr recolte off – отключить.",
     "1.5.34: 151 текст: много предметов с суффиксами (… силы заклинаний, быстрых заклинаний, тайной точности…), прислужники некроманта (горгулья, зомби), чары, рецепты портного, эффекты заклинаний и задания низкого уровня.",
     "1.5.33: переведено продолжение истории Стромгарда: падение Стромгарда, погоня за Зенгу и Трол'каларом, королева Сибелла, регент Храброглас и письмо в Штормград: 157 текстов.",
     "1.5.32: продолжение обновленного Мастера рун: три его специализации (Гравировка, Символика, Клинок разлома) со всеми талантами, перегруженные символы, Зенит, Гранитный щит, Переписывание… и задание троллей Островов Эха: 199 текстов.",
@@ -257,6 +261,7 @@ ns.NOUVEAUTES = {
     "Статистика по категориям: /coafr stats.",
   },
   itIT = {
+    "1.5.35: il Cultista è finalmente tradotto (talenti, passivi, Presenze, Tentacoli, Demenza, 75 imprese)! Novità: aprendo una finestra (albero dei talenti…), l'addon legge in silenzio i tooltip dei suoi pulsanti e annota ciò che manca. /coafr recolte per ripetere, /coafr recolte off per disattivarla.",
     "1.5.34: 151 testi: molti oggetti con suffisso (… del Potere Magico, degli Incantesimi Rapidi, della Precisione Arcana…), servitori del Negromante (gargoyle, zombi), incantamenti, ricette di sartoria, effetti degli incantesimi e missioni di basso livello.",
     "1.5.33: tradotto il seguito della storia di Stromgarde: la caduta di Stromgarde, la caccia a Zengu e Trol'kalar, la regina Sybell, il reggente Valorcall e la lettera per Roccavento: 157 testi.",
     "1.5.32: seguito del nuovo Maestro delle Rune: le sue tre specializzazioni (Incisione, Glifico, Lama di faglia) con tutti i talenti, glifi sovraccarichi, Zenit, Scudo di Granito, Trascrizione… e la missione dei troll delle Isole dell'Eco: 199 testi.",
@@ -320,6 +325,7 @@ ns.NOUVEAUTES = {
     "Statistiche per categoria: /coafr stats.",
   },
   ptBR = {
+    "1.5.35: o Cultista finalmente está traduzido (talentos, passivas, Presenças, Tentáculos, Insanidade, 75 conquistas)! Novo: ao abrir uma janela (árvore de talentos…), o addon lê em silêncio as dicas dos botões e anota o que falta. /coafr recolte para repetir, /coafr recolte off para desativar.",
     "1.5.34: 151 textos: muitos itens com sufixo (… do Poder Mágico, dos Feitiços Velozes, da Precisão Arcana…), lacaios do Necromante (gárgula, zumbis), encantamentos, receitas de alfaiataria, efeitos de feitiços e missões de nível baixo.",
     "1.5.33: traduzida a continuação da história de Stromgarde: a queda de Stromgarde, a caçada a Zengu e Trol'kalar, a rainha Sybell, o regente Valorcall e a carta para Ventobravo: 157 textos.",
     "1.5.32: continuação do novo Mestre das Runas: suas três especializações (Gravação, Glífico, Lâmina da Fenda) com todos os talentos, glifos sobrecarregados, Zênite, Escudo de Granito, Transcrição… e a missão dos trolls das Ilhas do Eco: 199 textos.",

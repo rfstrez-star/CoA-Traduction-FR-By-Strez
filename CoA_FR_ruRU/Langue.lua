@@ -168,6 +168,11 @@ L["bilan des talents (version %s) :"] = "отчёт по талантам (ве�
 L["%s : talents %d %% (%d lignes en anglais), sorts %d %%"] = "%s: таланты %d %% (%d строк на английском), заклинания %d %%"
 L["total : %d %% des lignes de talents traduites."] = "итого: переведено %d %% строк талантов."
 L["bilan des talents en cours (%d sorts et talents)…"] = "идёт проверка талантов (%d заклинаний и талантов)…"
+L["récolte terminée : %d nouveaux textes notés."] = "сбор завершён: записано новых текстов: %d."
+L["récolte des infobulles en cours (%d boutons)…"] = "идёт сбор подсказок (кнопок: %d)…"
+L["le relevé est coupé : /coafr releve on"] = "запись отключена: /coafr releve on"
+L["récolte automatique coupée."] = "автосбор отключён."
+L["récolte automatique activée."] = "автосбор включён."
 ns.mots.a = " – "
 ns.mots.recharge = " (восстановление: %s %s)"
 ns.mots.unites = { ["sec"] = "сек.", ["secs"] = "сек.", ["second"] = "сек.", ["seconds"] = "сек.", ["min"] = "мин.", ["mins"] = "мин.", ["minute"] = "мин.", ["minutes"] = "мин.", ["hour"] = "ч.", ["hours"] = "ч.", ["hr"] = "ч.", ["hrs"] = "ч.", ["day"] = "дн.", ["days"] = "дн." }

@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 1.5.35 — 02/01/2027
+
+- Correctif : les ~550 textes du Cultiste (talents, passifs de niveau, Présences, Tentacules, Démence et Folie, arbres Corruption, Cuirassé, Lame divine et Hérétique, en-têtes CULTISTE et CORRUPTION) et 75 hauts faits avaient été enregistrés par erreur comme « à laisser en anglais » en 1.3.5. Ils sont maintenant traduits dans les 6 langues (521 textes de plus pour deDE, esES, ruRU, itIT et ptBR).
+- Nouveau : récolte des infobulles. Quand une fenêtre du jeu s'ouvre (arbre de talents, livre de sorts…), l'addon survole en silence chacun de ses boutons, hors combat, et note dans le relevé les infobulles encore en anglais. `/coafr recolte` relance sur les fenêtres ouvertes, `/coafr recolte off` / `on` coupe ou rétablit la récolte automatique.
+
 ## 1.5.34 — 02/01/2027
 
 - 151 textes traduits dans les 6 langues : objets à suffixe aléatoire (de puissance des sorts, de sorts rapides, de précision et de domination arcaniques, de destruction rapide, du sage, du devin…), familiers du nécromancien (gargouille relevée, zombies, abomination), enchantements, recettes de couture, effets de sorts (Lame runique, Dons, Coup de soleil), bonus d'objets et quêtes de bas niveau.
