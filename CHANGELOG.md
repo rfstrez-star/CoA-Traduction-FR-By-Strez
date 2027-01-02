@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 1.5.34 — 02/01/2027
+
+- 151 textes traduits dans les 6 langues : objets à suffixe aléatoire (de puissance des sorts, de sorts rapides, de précision et de domination arcaniques, de destruction rapide, du sage, du devin…), familiers du nécromancien (gargouille relevée, zombies, abomination), enchantements, recettes de couture, effets de sorts (Lame runique, Dons, Coup de soleil), bonus d'objets et quêtes de bas niveau.
+
 ## 1.5.33 — 01/01/2027
 
 - Suite de l'histoire de Stromgarde traduite dans les 6 langues : « Stromgarde est tombé », la traque de Zengu jusqu'au viaduc de Thandol et le retour de Trol'kalar, le choc des volontés avec la reine Sybell, la régence de Lionel Vaillehuche et sa lettre pour Hurlevent.

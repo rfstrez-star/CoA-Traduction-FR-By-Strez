@@ -2,6 +2,7 @@
 local _, ns = ...
 ns.NOUVEAUTES = {
   frFR = {
+    "1.5.34 : 151 textes : nombreux objets à suffixe (… de puissance des sorts, de sorts rapides, de précision arcanique…), familiers du nécromancien (gargouille, zombies), enchantements, recettes de couture, effets de sorts et quêtes de bas niveau.",
     "1.5.33 : suite de l'histoire de Stromgarde traduite : la chute de Stromgarde, la traque de Zengu et de Trol'kalar, la reine Sybell, le régent Vaillehuche et la lettre pour Hurlevent : 157 textes.",
     "1.5.32 : suite du nouveau Maître des runes : ses trois spécialisations (Gravure, Glyphique, Lame de faille) avec tous leurs talents, glyphes surchargés, Zénith, Bouclier de granit, Transcription… et la quête des trolls de l'île de l'Écho : 199 textes.",
     "1.5.31 : nouveau Maître des runes traduit (gravures d'arme, tatouages runiques, sceaux palmaires, harmonisations) avec sa quête de départ, plus les derniers talents signalés par le bilan (Faucheur, Bricoleur…) et des pages d'aide (Hurlevent, couture, familiers, Tiraxis) : 330 textes. Bilan des talents : 99,4 % traduits.",
@@ -69,6 +70,7 @@ ns.NOUVEAUTES = {
     "Statistiques par catégorie : /coafr stats.",
   },
   deDE = {
+    "1.5.34: 151 Texte: viele Gegenstände mit Suffix (… der Zaubermacht, der schnellen Zauber, der arkanen Präzision…), Diener des Nekromanten (Gargoyle, Zombies), Verzauberungen, Schneiderrezepte, Zaubereffekte und Quests niedriger Stufe.",
     "1.5.33: Fortsetzung der Geschichte von Stromgarde übersetzt: der Fall Stromgardes, die Jagd nach Zengu und Trol'kalar, Königin Sybell, Regent Heldenruf und der Brief nach Sturmwind: 157 Texte.",
     "1.5.32: Fortsetzung des neuen Runenmeisters: seine drei Spezialisierungen (Gravur, Glyphisch, Rissklinge) mit allen Talenten, überladene Glyphen, Zenit, Granitschild, Transkription… und die Quest der Trolle der Echoinseln: 199 Texte.",
     "1.5.31: Neuer Runenmeister übersetzt (Waffengravuren, Runentätowierungen, Handflächensiegel, Einstimmungen) mit seiner Startquest, dazu die letzten von der Bilanz gemeldeten Talente (Schnitter, Tüftler…) und Hilfeseiten (Sturmwind, Schneiderei, Begleiter, Tiraxis): 330 Texte. Talentbilanz: 99,4 % übersetzt.",
@@ -131,6 +133,7 @@ ns.NOUVEAUTES = {
     "Statistik nach Kategorien: /coafr stats.",
   },
   esES = {
+    "1.5.34: 151 textos: muchos objetos con sufijo (… de poder con hechizos, de hechizos veloces, de precisión Arcana…), esbirros del nigromante (gárgola, zombis), encantamientos, recetas de sastrería, efectos de hechizos y misiones de nivel bajo.",
     "1.5.33: traducida la continuación de la historia de Stromgarde: la caída de Stromgarde, la persecución de Zengu y Trol'kalar, la reina Sybell, el regente Valeroso y la carta para Ventormenta: 157 textos.",
     "1.5.32: continuación del nuevo Maestro de runas: sus tres especializaciones (Grabado, Glífico, Hojafalla) con todos sus talentos, glifos sobrecargados, Cénit, Escudo de granito, Transcripción… y la misión de los trols de las Islas del Eco: 199 textos.",
     "1.5.31: nuevo Maestro de runas traducido (grabados de arma, tatuajes rúnicos, sellos de palma, armonizaciones) con su misión inicial, más los últimos talentos señalados por el balance (Segador, Manitas…) y páginas de ayuda (Ventormenta, sastrería, mascotas, Tiraxis): 330 textos. Balance de talentos: 99,4 % traducido.",
@@ -192,6 +195,7 @@ ns.NOUVEAUTES = {
     "Estadísticas por categoría: /coafr stats.",
   },
   ruRU = {
+    "1.5.34: 151 текст: много предметов с суффиксами (… силы заклинаний, быстрых заклинаний, тайной точности…), прислужники некроманта (горгулья, зомби), чары, рецепты портного, эффекты заклинаний и задания низкого уровня.",
     "1.5.33: переведено продолжение истории Стромгарда: падение Стромгарда, погоня за Зенгу и Трол'каларом, королева Сибелла, регент Храброглас и письмо в Штормград: 157 текстов.",
     "1.5.32: продолжение обновленного Мастера рун: три его специализации (Гравировка, Символика, Клинок разлома) со всеми талантами, перегруженные символы, Зенит, Гранитный щит, Переписывание… и задание троллей Островов Эха: 199 текстов.",
     "1.5.31: переведен обновленный Мастер рун (гравировки оружия, рунические татуировки, печати на ладони, настройки) с его начальным заданием, а также последние таланты из отчета (Жнец, Механик…) и страницы справки (Штормград, портняжное дело, питомцы, Тираксис): 330 текстов. Отчет по талантам: переведено 99,4 %.",
@@ -253,6 +257,7 @@ ns.NOUVEAUTES = {
     "Статистика по категориям: /coafr stats.",
   },
   itIT = {
+    "1.5.34: 151 testi: molti oggetti con suffisso (… del Potere Magico, degli Incantesimi Rapidi, della Precisione Arcana…), servitori del Negromante (gargoyle, zombi), incantamenti, ricette di sartoria, effetti degli incantesimi e missioni di basso livello.",
     "1.5.33: tradotto il seguito della storia di Stromgarde: la caduta di Stromgarde, la caccia a Zengu e Trol'kalar, la regina Sybell, il reggente Valorcall e la lettera per Roccavento: 157 testi.",
     "1.5.32: seguito del nuovo Maestro delle Rune: le sue tre specializzazioni (Incisione, Glifico, Lama di faglia) con tutti i talenti, glifi sovraccarichi, Zenit, Scudo di Granito, Trascrizione… e la missione dei troll delle Isole dell'Eco: 199 testi.",
     "1.5.31: nuovo Maestro delle Rune tradotto (incisioni d'arma, tatuaggi runici, sigilli palmari, sintonie) con la sua missione iniziale, più gli ultimi talenti segnalati dal resoconto (Mietitore, Inventore…) e pagine di aiuto (Roccavento, sartoria, famigli, Tiraxis): 330 testi. Resoconto dei talenti: 99,4 % tradotto.",
@@ -315,6 +320,7 @@ ns.NOUVEAUTES = {
     "Statistiche per categoria: /coafr stats.",
   },
   ptBR = {
+    "1.5.34: 151 textos: muitos itens com sufixo (… do Poder Mágico, dos Feitiços Velozes, da Precisão Arcana…), lacaios do Necromante (gárgula, zumbis), encantamentos, receitas de alfaiataria, efeitos de feitiços e missões de nível baixo.",
     "1.5.33: traduzida a continuação da história de Stromgarde: a queda de Stromgarde, a caçada a Zengu e Trol'kalar, a rainha Sybell, o regente Valorcall e a carta para Ventobravo: 157 textos.",
     "1.5.32: continuação do novo Mestre das Runas: suas três especializações (Gravação, Glífico, Lâmina da Fenda) com todos os talentos, glifos sobrecarregados, Zênite, Escudo de Granito, Transcrição… e a missão dos trolls das Ilhas do Eco: 199 textos.",
     "1.5.31: novo Mestre das Runas traduzido (gravuras de arma, tatuagens rúnicas, selos da palma, sintonizações) com sua missão inicial, além dos últimos talentos apontados pelo balanço (Ceifador, Faz-Tudo…) e páginas de ajuda (Ventobravo, alfaiataria, ajudantes, Tiraxis): 330 textos. Balanço de talentos: 99,4 % traduzido.",
