@@ -2,6 +2,7 @@
 local _, ns = ...
 ns.NOUVEAUTES = {
   frFR = {
+    "1.5.36 : 11 derniers textes anglais figés par erreur traduits (Défias et Marche de l'Ouest, Étoiles éparses…). Garde-fou ajouté : une phrase anglaise ne peut plus être enregistrée « à laisser en anglais ».",
     "1.5.35 : le Cultiste est enfin traduit dans les 6 langues (talents, passifs, Présences, Tentacules, Démence, arbres Corruption, Cuirassé, Lame divine, Hérétique, 75 hauts faits), restés en anglais par erreur depuis la 1.3.5. Nouveau : en ouvrant une fenêtre (arbre de talents…), l'addon lit en silence les infobulles de ses boutons et note ce qui manque dans le relevé, sans avoir à tout survoler. /coafr recolte pour relancer, /coafr recolte off pour couper.",
     "1.5.34 : 151 textes : nombreux objets à suffixe (… de puissance des sorts, de sorts rapides, de précision arcanique…), familiers du nécromancien (gargouille, zombies), enchantements, recettes de couture, effets de sorts et quêtes de bas niveau.",
     "1.5.33 : suite de l'histoire de Stromgarde traduite : la chute de Stromgarde, la traque de Zengu et de Trol'kalar, la reine Sybell, le régent Vaillehuche et la lettre pour Hurlevent : 157 textes.",
@@ -71,6 +72,7 @@ ns.NOUVEAUTES = {
     "Statistiques par catégorie : /coafr stats.",
   },
   deDE = {
+    "1.5.36: 11 letzte irrtümlich auf Englisch belassene Texte übersetzt (Defias, Westfall, Verstreute Sterne…).",
     "1.5.35: Der Kultist ist endlich übersetzt (Talente, Passive, Präsenzen, Tentakel, Irrsinn, 75 Erfolge). Neu: Beim Öffnen eines Fensters (Talentbaum…) liest das Addon still die Tooltips seiner Schaltflächen und notiert, was fehlt. /coafr recolte zum Wiederholen, /coafr recolte off zum Abschalten.",
     "1.5.34: 151 Texte: viele Gegenstände mit Suffix (… der Zaubermacht, der schnellen Zauber, der arkanen Präzision…), Diener des Nekromanten (Gargoyle, Zombies), Verzauberungen, Schneiderrezepte, Zaubereffekte und Quests niedriger Stufe.",
     "1.5.33: Fortsetzung der Geschichte von Stromgarde übersetzt: der Fall Stromgardes, die Jagd nach Zengu und Trol'kalar, Königin Sybell, Regent Heldenruf und der Brief nach Sturmwind: 157 Texte.",
@@ -135,6 +137,7 @@ ns.NOUVEAUTES = {
     "Statistik nach Kategorien: /coafr stats.",
   },
   esES = {
+    "1.5.36: traducidos los 11 últimos textos dejados en inglés por error (Defias, Páramos de Poniente, Estrellas dispersas…).",
     "1.5.35: ¡el Cultista por fin está traducido (talentos, pasivos, Presencias, Tentáculos, Demencia, 75 logros)! Nuevo: al abrir una ventana (árbol de talentos…), el addon lee en silencio las descripciones de sus botones y anota lo que falta. /coafr recolte para repetir, /coafr recolte off para desactivarlo.",
     "1.5.34: 151 textos: muchos objetos con sufijo (… de poder con hechizos, de hechizos veloces, de precisión Arcana…), esbirros del nigromante (gárgola, zombis), encantamientos, recetas de sastrería, efectos de hechizos y misiones de nivel bajo.",
     "1.5.33: traducida la continuación de la historia de Stromgarde: la caída de Stromgarde, la persecución de Zengu y Trol'kalar, la reina Sybell, el regente Valeroso y la carta para Ventormenta: 157 textos.",
@@ -198,6 +201,7 @@ ns.NOUVEAUTES = {
     "Estadísticas por categoría: /coafr stats.",
   },
   ruRU = {
+    "1.5.36: переведены 11 последних текстов, по ошибке оставленных на английском (Братство Справедливости, Западный Край, Рассеянные звезды…).",
     "1.5.35: Культист наконец переведен (таланты, пассивные способности, Присутствия, Щупальца, Безумие, 75 достижений). Новое: при открытии окна (дерево талантов…) аддон незаметно читает подсказки его кнопок и записывает недостающее. /coafr recolte – повторить, /coafr recolte off – отключить.",
     "1.5.34: 151 текст: много предметов с суффиксами (… силы заклинаний, быстрых заклинаний, тайной точности…), прислужники некроманта (горгулья, зомби), чары, рецепты портного, эффекты заклинаний и задания низкого уровня.",
     "1.5.33: переведено продолжение истории Стромгарда: падение Стромгарда, погоня за Зенгу и Трол'каларом, королева Сибелла, регент Храброглас и письмо в Штормград: 157 текстов.",
@@ -261,6 +265,7 @@ ns.NOUVEAUTES = {
     "Статистика по категориям: /coafr stats.",
   },
   itIT = {
+    "1.5.36: tradotti gli ultimi 11 testi lasciati in inglese per errore (Defias, Marche Occidentali, Stelle Sparse…).",
     "1.5.35: il Cultista è finalmente tradotto (talenti, passivi, Presenze, Tentacoli, Demenza, 75 imprese)! Novità: aprendo una finestra (albero dei talenti…), l'addon legge in silenzio i tooltip dei suoi pulsanti e annota ciò che manca. /coafr recolte per ripetere, /coafr recolte off per disattivarla.",
     "1.5.34: 151 testi: molti oggetti con suffisso (… del Potere Magico, degli Incantesimi Rapidi, della Precisione Arcana…), servitori del Negromante (gargoyle, zombi), incantamenti, ricette di sartoria, effetti degli incantesimi e missioni di basso livello.",
     "1.5.33: tradotto il seguito della storia di Stromgarde: la caduta di Stromgarde, la caccia a Zengu e Trol'kalar, la regina Sybell, il reggente Valorcall e la lettera per Roccavento: 157 testi.",
@@ -325,6 +330,7 @@ ns.NOUVEAUTES = {
     "Statistiche per categoria: /coafr stats.",
   },
   ptBR = {
+    "1.5.36: traduzidos os últimos 11 textos deixados em inglês por engano (Defias, Cerro Oeste, Estrelas Dispersas…).",
     "1.5.35: o Cultista finalmente está traduzido (talentos, passivas, Presenças, Tentáculos, Insanidade, 75 conquistas)! Novo: ao abrir uma janela (árvore de talentos…), o addon lê em silêncio as dicas dos botões e anota o que falta. /coafr recolte para repetir, /coafr recolte off para desativar.",
     "1.5.34: 151 textos: muitos itens com sufixo (… do Poder Mágico, dos Feitiços Velozes, da Precisão Arcana…), lacaios do Necromante (gárgula, zumbis), encantamentos, receitas de alfaiataria, efeitos de feitiços e missões de nível baixo.",
     "1.5.33: traduzida a continuação da história de Stromgarde: a queda de Stromgarde, a caçada a Zengu e Trol'kalar, a rainha Sybell, o regente Valorcall e a carta para Ventobravo: 157 textos.",

@@ -4,7 +4,7 @@
 local _, ns = ...
 CoAFR = ns
 
-ns.VERSION = "1.5.35"
+ns.VERSION = "1.5.36"
 ns.DATE = "2027-01-01"     -- date de la derniere mise a jour (AAAA-MM-JJ)
 ns.MAX_RELEVE = 20000
 -- Taille maximale du releve d'un joueur : il doit tenir en une seule partie a envoyer

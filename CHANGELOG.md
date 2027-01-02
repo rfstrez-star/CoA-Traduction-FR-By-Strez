@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 1.5.36 — 02/01/2027
+
+- Vérification des exclusions : en dehors des noms de joueurs, des autres addons et des lignes en langue inventée, 11 textes du jeu restaient figés en anglais (objectifs Défias, objets de la Marche de l'Ouest, Étoiles éparses, Monte de voyage…). Ils sont traduits dans les 6 langues.
+- Garde-fou dans l'outil de traduction : une phrase anglaise ne peut plus être enregistrée « à laisser en anglais » (l'erreur qui avait figé le Cultiste en 1.3.5) ; elle reste à traduire.
+
 ## 1.5.35 — 02/01/2027
 
 - Correctif : les ~550 textes du Cultiste (talents, passifs de niveau, Présences, Tentacules, Démence et Folie, arbres Corruption, Cuirassé, Lame divine et Hérétique, en-têtes CULTISTE et CORRUPTION) et 75 hauts faits avaient été enregistrés par erreur comme « à laisser en anglais » en 1.3.5. Ils sont maintenant traduits dans les 6 langues (521 textes de plus pour deDE, esES, ruRU, itIT et ptBR).
