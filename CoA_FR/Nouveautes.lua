@@ -2,6 +2,7 @@
 local _, ns = ...
 ns.NOUVEAUTES = {
   frFR = {
+    "2.0.0 : CoA Translate passe en V2 ! Depuis la 1.0 : 6 langues (français, allemand, espagnol, russe, italien, portugais), les 21 classes de CoA traduites (sorts, talents, passifs), les panneaux Voie de la Descension et Épreuves, les noms des PNJ, le courrier, le calendrier, le relevé à envoyer en un clic, la récolte automatique des infobulles et l'installateur qui met tout à jour. Merci à tous ceux qui envoient leur relevé !",
     "1.5.36 : 11 derniers textes anglais figés par erreur traduits (Défias et Marche de l'Ouest, Étoiles éparses…). Garde-fou ajouté : une phrase anglaise ne peut plus être enregistrée « à laisser en anglais ».",
     "1.5.35 : le Cultiste est enfin traduit dans les 6 langues (talents, passifs, Présences, Tentacules, Démence, arbres Corruption, Cuirassé, Lame divine, Hérétique, 75 hauts faits), restés en anglais par erreur depuis la 1.3.5. Nouveau : en ouvrant une fenêtre (arbre de talents…), l'addon lit en silence les infobulles de ses boutons et note ce qui manque dans le relevé, sans avoir à tout survoler. /coafr recolte pour relancer, /coafr recolte off pour couper.",
     "1.5.34 : 151 textes : nombreux objets à suffixe (… de puissance des sorts, de sorts rapides, de précision arcanique…), familiers du nécromancien (gargouille, zombies), enchantements, recettes de couture, effets de sorts et quêtes de bas niveau.",
@@ -72,6 +73,7 @@ ns.NOUVEAUTES = {
     "Statistiques par catégorie : /coafr stats.",
   },
   deDE = {
+    "2.0.0: CoA Translate ist jetzt V2! Seit 1.0: 6 Sprachen, alle 21 Klassen von CoA übersetzt (Zauber, Talente, Passive), die Fenster Weg der Descension und Prüfungen, NPC-Namen, Post, Kalender, Erfassung per Klick senden, automatische Tooltip-Ernte und ein Installationsprogramm, das alles aktualisiert. Danke an alle, die ihre Erfassung schicken!",
     "1.5.36: 11 letzte irrtümlich auf Englisch belassene Texte übersetzt (Defias, Westfall, Verstreute Sterne…).",
     "1.5.35: Der Kultist ist endlich übersetzt (Talente, Passive, Präsenzen, Tentakel, Irrsinn, 75 Erfolge). Neu: Beim Öffnen eines Fensters (Talentbaum…) liest das Addon still die Tooltips seiner Schaltflächen und notiert, was fehlt. /coafr recolte zum Wiederholen, /coafr recolte off zum Abschalten.",
     "1.5.34: 151 Texte: viele Gegenstände mit Suffix (… der Zaubermacht, der schnellen Zauber, der arkanen Präzision…), Diener des Nekromanten (Gargoyle, Zombies), Verzauberungen, Schneiderrezepte, Zaubereffekte und Quests niedriger Stufe.",
@@ -137,6 +139,7 @@ ns.NOUVEAUTES = {
     "Statistik nach Kategorien: /coafr stats.",
   },
   esES = {
+    "2.0.0: ¡CoA Translate pasa a la V2! Desde la 1.0: 6 idiomas, las 21 clases de CoA traducidas (hechizos, talentos, pasivos), los paneles Camino de la Descensión y Pruebas, nombres de PNJ, correo, calendario, registro enviado con un clic, recolección automática de descripciones y un instalador que lo actualiza todo. ¡Gracias a todos los que envían su registro!",
     "1.5.36: traducidos los 11 últimos textos dejados en inglés por error (Defias, Páramos de Poniente, Estrellas dispersas…).",
     "1.5.35: ¡el Cultista por fin está traducido (talentos, pasivos, Presencias, Tentáculos, Demencia, 75 logros)! Nuevo: al abrir una ventana (árbol de talentos…), el addon lee en silencio las descripciones de sus botones y anota lo que falta. /coafr recolte para repetir, /coafr recolte off para desactivarlo.",
     "1.5.34: 151 textos: muchos objetos con sufijo (… de poder con hechizos, de hechizos veloces, de precisión Arcana…), esbirros del nigromante (gárgola, zombis), encantamientos, recetas de sastrería, efectos de hechizos y misiones de nivel bajo.",
@@ -201,6 +204,7 @@ ns.NOUVEAUTES = {
     "Estadísticas por categoría: /coafr stats.",
   },
   ruRU = {
+    "2.0.0: CoA Translate переходит на V2! С версии 1.0: 6 языков, все 21 класс CoA переведены (заклинания, таланты, пассивные способности), окна «Путь Десценсии» и «Испытания», имена НИП, почта, календарь, отправка записи в один клик, автоматический сбор подсказок и установщик, который все обновляет. Спасибо всем, кто присылает свои записи!",
     "1.5.36: переведены 11 последних текстов, по ошибке оставленных на английском (Братство Справедливости, Западный Край, Рассеянные звезды…).",
     "1.5.35: Культист наконец переведен (таланты, пассивные способности, Присутствия, Щупальца, Безумие, 75 достижений). Новое: при открытии окна (дерево талантов…) аддон незаметно читает подсказки его кнопок и записывает недостающее. /coafr recolte – повторить, /coafr recolte off – отключить.",
     "1.5.34: 151 текст: много предметов с суффиксами (… силы заклинаний, быстрых заклинаний, тайной точности…), прислужники некроманта (горгулья, зомби), чары, рецепты портного, эффекты заклинаний и задания низкого уровня.",
@@ -265,6 +269,7 @@ ns.NOUVEAUTES = {
     "Статистика по категориям: /coafr stats.",
   },
   itIT = {
+    "2.0.0: CoA Translate passa alla V2! Dalla 1.0: 6 lingue, tutte le 21 classi di CoA tradotte (incantesimi, talenti, passivi), i pannelli Cammino della Descensione e Prove, nomi dei PNG, posta, calendario, rilevamento inviato con un clic, raccolta automatica dei tooltip e un installatore che aggiorna tutto. Grazie a tutti quelli che inviano il loro rilevamento!",
     "1.5.36: tradotti gli ultimi 11 testi lasciati in inglese per errore (Defias, Marche Occidentali, Stelle Sparse…).",
     "1.5.35: il Cultista è finalmente tradotto (talenti, passivi, Presenze, Tentacoli, Demenza, 75 imprese)! Novità: aprendo una finestra (albero dei talenti…), l'addon legge in silenzio i tooltip dei suoi pulsanti e annota ciò che manca. /coafr recolte per ripetere, /coafr recolte off per disattivarla.",
     "1.5.34: 151 testi: molti oggetti con suffisso (… del Potere Magico, degli Incantesimi Rapidi, della Precisione Arcana…), servitori del Negromante (gargoyle, zombi), incantamenti, ricette di sartoria, effetti degli incantesimi e missioni di basso livello.",
@@ -330,6 +335,7 @@ ns.NOUVEAUTES = {
     "Statistiche per categoria: /coafr stats.",
   },
   ptBR = {
+    "2.0.0: o CoA Translate chega à V2! Desde a 1.0: 6 idiomas, todas as 21 classes de CoA traduzidas (feitiços, talentos, passivas), os painéis Caminho da Descensão e Provações, nomes de PNJs, correio, calendário, registro enviado com um clique, coleta automática de dicas e um instalador que atualiza tudo. Obrigado a todos que enviam o seu registro!",
     "1.5.36: traduzidos os últimos 11 textos deixados em inglês por engano (Defias, Cerro Oeste, Estrelas Dispersas…).",
     "1.5.35: o Cultista finalmente está traduzido (talentos, passivas, Presenças, Tentáculos, Insanidade, 75 conquistas)! Novo: ao abrir uma janela (árvore de talentos…), o addon lê em silêncio as dicas dos botões e anota o que falta. /coafr recolte para repetir, /coafr recolte off para desativar.",
     "1.5.34: 151 textos: muitos itens com sufixo (… do Poder Mágico, dos Feitiços Velozes, da Precisão Arcana…), lacaios do Necromante (gárgula, zumbis), encantamentos, receitas de alfaiataria, efeitos de feitiços e missões de nível baixo.",

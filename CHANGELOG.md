@@ -1,5 +1,18 @@
 # Historique des versions
 
+## 2.0.0 — 02/01/2027 — la V2
+
+CoA Translate passe en V2 : l'addon a beaucoup changé depuis la 1.0. En résumé :
+
+- **6 langues** : français, allemand, espagnol, russe, italien et portugais, avec les textes officiels de WoW et le contenu propre à CoA traduit au fil des relevés (plus de 17 700 textes CoA dans chaque langue).
+- **Les 21 classes de CoA** : noms et descriptions des sorts, talents et passifs, dont le Cultiste, enfin complet.
+- **Panneaux de CoA** : Voie de la Descension, Épreuves, guides HTML, barres d'incantation.
+- **Monde** : noms des PNJ et des monstres, courrier du jeu, calendrier, objets du décor.
+- **Relevé** : les textes encore en anglais sont notés et s'envoient en un clic (`/coafr envoyer`) ; la récolte automatique lit les infobulles d'une fenêtre dès qu'on l'ouvre.
+- **Installateur** : installe et met à jour l'addon et les autres addons de Strez en ne téléchargeant que ce qui a changé.
+
+Rien à changer de votre côté : vos réglages sont conservés.
+
 ## 1.5.36 — 02/01/2027
 
 - Vérification des exclusions : en dehors des noms de joueurs, des autres addons et des lignes en langue inventée, 11 textes du jeu restaient figés en anglais (objectifs Défias, objets de la Marche de l'Ouest, Étoiles éparses, Monte de voyage…). Ils sont traduits dans les 6 langues.
